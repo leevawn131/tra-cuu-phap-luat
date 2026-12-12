@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cẩm Nang Tra Cứu Hợp Đồng - VNeLaw</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-container": "#00352e",
+            "error": "#ba1a1a",
+            "inverse-primary": "#59dbc7",
+            "tertiary-fixed": "#d9e6dd",
+            "on-background": "#111c2d",
+            "surface-container": "#e7eeff",
+            "on-secondary": "#ffffff",
+            "tertiary-container": "#8c9891",
+            "primary-fixed": "#79f7e3",
+            "on-tertiary-fixed-variant": "#3e4943",
+            "outline": "#6c7a76",
+            "secondary-fixed-dim": "#77d4e5",
+            "inverse-surface": "#263143",
+            "inverse-on-surface": "#ecf1ff",
+            "surface-tint": "#006b5f",
+            "surface-container-low": "#f0f3ff",
+            "on-primary-fixed": "#00201c",
+            "on-tertiary": "#ffffff",
+            "surface": "#f9f9ff",
+            "on-primary": "#ffffff",
+            "secondary": "#006876",
+            "surface-bright": "#f9f9ff",
+            "on-primary-fixed-variant": "#005047",
+            "background": "#f9f9ff",
+            "on-tertiary-container": "#25302b",
+            "on-surface": "#111c2d",
+            "primary-fixed-dim": "#59dbc7",
+            "primary-container": "#00a896",
+            "secondary-fixed": "#9eefff",
+            "surface-container-highest": "#d8e3fb",
+            "surface-container-high": "#dee8ff",
+            "on-error-container": "#93000a",
+            "on-tertiary-fixed": "#131e19",
+            "on-surface-variant": "#3c4946",
+            "tertiary": "#55615a",
+            "surface-container-lowest": "#ffffff",
+            "on-error": "#ffffff",
+            "on-secondary-container": "#006d7b",
+            "error-container": "#ffdad6",
+            "tertiary-fixed-dim": "#bdcac1",
+            "secondary-container": "#92edff",
+            "surface-dim": "#cfdaf2",
+            "on-secondary-fixed-variant": "#004e59",
+            "outline-variant": "#bbcac5",
+            "on-secondary-fixed": "#001f24",
+            "primary": "#006b5f",
+            "surface-variant": "#d8e3fb"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "0.75rem",
+            "gutter": "1rem",
+            "margin-lg": "1.25rem",
+            "space-lg": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "gutter-sm": "0.75rem"
+          },
+          "fontFamily": {
+            "title-md": ["Be Vietnam Pro"],
+            "body-sm": ["Be Vietnam Pro"],
+            "headline-sm": ["Be Vietnam Pro"],
+            "headline-lg": ["Be Vietnam Pro"],
+            "label-lg": ["Be Vietnam Pro"],
+            "headline-md": ["Be Vietnam Pro"],
+            "label-sm": ["Be Vietnam Pro"],
+            "title-sm": ["Be Vietnam Pro"],
+            "body-md": ["Be Vietnam Pro"],
+            "body-lg": ["Be Vietnam Pro"],
+            "display-lg": ["Be Vietnam Pro"],
+            "label-md": ["Be Vietnam Pro"]
+          },
+          "fontSize": {
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "title-sm": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .material-symbols-outlined.fill {
+      font-variation-settings: 'FILL' 1;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased flex flex-col items-center min-h-screen">
+<!-- Mobile Viewport Container (Max 430px) -->
+<div class="w-full max-w-md bg-surface min-h-screen flex flex-col relative pb-32 shadow-xl border-x border-outline-variant/10">
+<!-- Top App Bar (Shared Component Anchor) -->
+<header class="sticky top-0 z-40 bg-surface-container-lowest/95 backdrop-blur-md shadow-sm">
+<div class="flex justify-between items-center w-full px-margin h-16 max-w-md mx-auto">
+<div class="flex items-center space-x-3">
+<button aria-label="Quay lại" class="p-2 -ml-2 rounded-full text-on-surface-variant hover:bg-surface-container-low active:scale-95 transition-transform duration-150 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[24px]">arrow_back</span>
+</button>
+<div>
+<div class="flex items-center space-x-1.5">
+<span class="text-label-sm font-label-sm bg-primary/10 text-primary px-1.5 py-0.5 rounded font-bold">Mục 1.3 &amp; 5.1</span>
+<span class="text-body-sm font-body-sm text-outline">Đồ án VNeLaw</span>
+</div>
+<h1 class="text-headline-sm font-headline-sm font-bold text-on-surface truncate">Cẩm Nang Tra Cứu Hợp Đồng</h1>
+</div>
+</div>
+<div class="flex items-center space-x-1">
+<button aria-label="Lưu cẩm nang" class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container-low active:scale-95 transition-transform duration-150 flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">bookmark_border</span>
+</button>
+<button aria-label="Chia sẻ" class="p-2 -mr-2 rounded-full text-on-surface-variant hover:bg-surface-container-low active:scale-95 transition-transform duration-150 flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">share</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-margin space-y-6 pt-4">
+<!-- Hero Banner (GovTech Aqua Serenity) -->
+<section class="relative overflow-hidden rounded-xl bg-gradient-to-br from-primary-container via-primary to-[#004e43] text-on-primary p-5 shadow-[0_8px_24px_rgba(0,168,150,0.18)]">
+<div class="absolute -right-6 -bottom-8 w-36 h-36 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+<div class="absolute -left-4 -top-6 w-24 h-24 bg-primary-fixed/20 rounded-full blur-xl pointer-events-none"></div>
+<div class="relative z-10 space-y-3">
+<div class="inline-flex items-center space-x-1.5 bg-surface-container-lowest/20 backdrop-blur-md px-3 py-1 rounded-full border border-white/20">
+<span class="material-symbols-outlined text-primary-fixed text-[16px] fill">verified</span>
+<span class="text-label-sm font-label-sm font-bold tracking-wide text-white uppercase">Tính năng độc quyền VNeLaw</span>
+</div>
+<h2 class="text-headline-lg font-headline-lg font-bold text-white leading-tight">
+            Tra Cứu Điều Khoản Như Tra Từ Điển Trực Tiếp
+          </h2>
+<p class="text-body-md font-body-md text-white/90">
+            Không cần copy văn bản sang ứng dụng khác. Chỉ cần <span class="font-bold underline decoration-primary-fixed decoration-2 underline-offset-2">bôi đen trực tiếp</span> trên hợp đồng, popup pháp lý tức thời sẽ giải mã thuật ngữ và cảnh báo bẫy quyền lợi cho bạn.
+          </p>
+<div class="flex items-center space-x-3 pt-2">
+<div class="flex items-center space-x-1 text-label-md font-label-md bg-white/15 px-2.5 py-1 rounded-lg">
+<span class="material-symbols-outlined text-[16px]">touch_app</span>
+<span>1 Chạm bôi đen</span>
+</div>
+<div class="flex items-center space-x-1 text-label-md font-label-md bg-white/15 px-2.5 py-1 rounded-lg">
+<span class="material-symbols-outlined text-[16px]">bolt</span>
+<span>Phản hồi &lt;0.3s</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Sandbox Playground Section -->
+<section class="space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<span class="flex h-3 w-3 relative">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-container opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+</span>
+<h3 class="text-headline-sm font-headline-sm font-bold text-on-surface">Mô Phỏng Trải Nghiệm Thực Tế</h3>
+</div>
+<span class="text-label-sm font-label-sm text-primary font-semibold bg-primary/10 px-2 py-0.5 rounded">Thử nghiệm ngay</span>
+</div>
+<!-- Simulated Document Frame -->
+<div class="relative bg-surface-container-lowest rounded-xl border border-outline-variant/30 shadow-[0_4px_16px_-2px_rgba(0,168,150,0.06)] p-4 transition-all">
+<!-- Document Header Simulator -->
+<div class="flex items-center justify-between pb-3 border-b border-outline-variant/20 mb-3">
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">description</span>
+<span class="text-title-sm font-title-sm font-bold text-on-surface">Hop_Dong_Thue_Nha_2025.pdf</span>
+</div>
+<div class="flex items-center space-x-1 bg-surface-container-low px-2 py-0.5 rounded text-label-sm font-label-sm text-on-surface-variant">
+<span>Trang 3/8</span>
+</div>
+</div>
+<!-- Document Text Body with Highlight and Floating Tooltip -->
+<div class="relative font-body-md text-body-md text-on-surface/90 leading-relaxed bg-[#fcfeff] p-3 rounded-lg border border-outline-variant/15">
+<p class="mb-2">
+<strong class="text-on-surface">Điều 4: Tiền đặt cọc và phạt vi phạm nghĩa vụ hợp đồng:</strong>
+</p>
+<p>
+              4.1. Trong trường hợp Bên thuê chậm thanh toán tiền thuê nhà quá 05 (năm) ngày làm việc kể từ ngày đến hạn ghi tại Điều 3, Bên cho thuê có toàn quyền đơn phương chấm dứt hợp đồng, 
+              <!-- Highlighted Selection with Tooltip Attached -->
+<span class="relative inline-block bg-[#fef08a] text-on-background px-1 py-0.5 rounded font-medium border-b-2 border-primary cursor-pointer select-all shadow-sm">
+                mất toàn bộ tiền đặt cọc
+                <span class="absolute -right-1 top-0 bottom-0 w-0.5 bg-primary animate-pulse"></span>
+<!-- Quick Selection Action Bar (Floating Native Look) -->
+<span class="absolute -top-11 left-1/2 -translate-x-1/2 flex items-center bg-inverse-surface text-inverse-on-surface px-2.5 py-1 rounded-full text-label-sm font-label-sm shadow-lg whitespace-nowrap z-20 space-x-2 pointer-events-none">
+<span class="material-symbols-outlined text-primary-fixed text-[14px]">smart_toy</span>
+<span>Menu VNeLaw AI</span>
+<span class="w-1.5 h-1.5 bg-primary rounded-full"></span>
+</span>
+</span>
+              và đồng thời phải chịu phạt vi phạm thêm 20% tổng giá trị còn lại của hợp đồng thuê.
+            </p>
+</div>
+<!-- Interactive Legal Tooltip Popup Result (Simulation) -->
+<div class="mt-4 bg-gradient-to-br from-white to-[#f0fbf9] border-2 border-primary/40 rounded-xl p-3.5 shadow-[0_10px_25px_-5px_rgba(2,128,144,0.15)] relative">
+<!-- Header of AI Tooltip -->
+<div class="flex items-center justify-between pb-2 mb-2 border-b border-outline-variant/30">
+<div class="flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-primary text-[20px] fill">policy</span>
+<span class="text-title-sm font-title-sm font-bold text-primary">Cảnh Báo &amp; Bóc Tách Pháp Lý</span>
+</div>
+<span class="text-label-sm font-label-sm text-[#dc2626] bg-[#fef2f2] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">warning</span>
+                Rủi ro cao (Bẫy chữ)
+              </span>
+</div>
+<!-- Interactive Tab-Like Action Pills -->
+<div class="grid grid-cols-3 gap-1.5 mb-3">
+<button class="bg-primary text-on-primary py-1.5 px-2 rounded-lg text-label-sm font-label-sm font-semibold flex items-center justify-center space-x-1 shadow-sm">
+<span class="material-symbols-outlined text-[14px]">psychology</span>
+<span>Giải thích</span>
+</button>
+<button class="bg-surface-container-lowest border border-outline-variant/40 text-on-surface py-1.5 px-2 rounded-lg text-label-sm font-label-sm font-medium flex items-center justify-center space-x-1 hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-[14px] text-secondary">gavel</span>
+<span>Đối chiếu</span>
+</button>
+<button class="bg-surface-container-lowest border border-outline-variant/40 text-on-surface py-1.5 px-2 rounded-lg text-label-sm font-label-sm font-medium flex items-center justify-center space-x-1 hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-[14px] text-primary">edit_note</span>
+<span>Đề xuất sửa</span>
+</button>
+</div>
+<!-- Content Panel Inside Tooltip -->
+<div class="space-y-2 text-body-sm font-body-sm text-on-surface-variant">
+<div class="bg-white/80 p-2.5 rounded-lg border border-outline-variant/20 space-y-1">
+<p class="text-on-surface font-medium leading-snug">
+                  • <strong class="text-error">Dấu hiệu lạm quyền:</strong> Thời hạn trễ 5 ngày là quá ngắn để phạt mất 100% cọc kèm 20% phạt vi phạm hợp đồng kép (vi phạm nguyên tắc thiện chí).
+                </p>
+<p class="text-secondary font-medium">
+                  • <strong class="text-primary">Dẫn chiếu:</strong> Khoản 2 Điều 328 &amp; Điều 418 Bộ luật Dân sự 2015 về mức phạt vi phạm và bảo lưu quyền tài sản.
+                </p>
+</div>
+<!-- Suggested Clause Prompt -->
+<div class="bg-[#e6fffa] p-2.5 rounded-lg border border-primary/20 text-on-primary-container">
+<span class="font-bold flex items-center gap-1 text-label-sm font-label-sm mb-1 text-primary">
+<span class="material-symbols-outlined text-[14px]">magic_button</span> Mẫu câu đàm phán đề xuất:
+                </span>
+<p class="italic text-body-sm font-body-sm leading-relaxed">
+                  "Nếu Bên thuê chậm thanh toán quá 15 ngày sau khi nhận văn bản nhắc nhở lần 2, hai bên sẽ áp dụng lãi chậm nộp 0.05%/ngày thay vì thu hồi cọc đơn phương."
+                </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Step-by-Step Interactive Workflow -->
+<section class="space-y-3">
+<h3 class="text-headline-sm font-headline-sm font-bold text-on-surface">3 Bước Tra Cứu Tức Thì Cực Dễ</h3>
+<div class="space-y-3">
+<!-- Step 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-3.5 border border-outline-variant/30 flex items-start space-x-3 shadow-sm hover:border-primary/50 transition-colors">
+<div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-title-sm shrink-0">
+              1
+            </div>
+<div class="space-y-1 flex-1">
+<h4 class="text-title-sm font-title-sm font-bold text-on-surface">Tải lên hợp đồng linh hoạt</h4>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+                Hỗ trợ tải tệp PDF, Word (.docx) hoặc chụp trực tiếp từ camera. AI tích hợp OCR tiếng Việt độ chính xác 99.4%, tự động nhận diện bố cục các điều khoản.
+              </p>
+<div class="flex items-center space-x-2 pt-1 text-label-sm font-label-sm text-secondary">
+<span class="inline-flex items-center gap-0.5"><span class="material-symbols-outlined text-[14px]">picture_as_pdf</span> PDF/Word</span>
+<span>•</span>
+<span class="inline-flex items-center gap-0.5"><span class="material-symbols-outlined text-[14px]">photo_camera</span> Quét OCR Camera</span>
+</div>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-3.5 border border-primary/30 flex items-start space-x-3 shadow-sm bg-gradient-to-r from-surface-container-lowest to-[#f0fbf9]">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-title-sm shrink-0">
+              2
+            </div>
+<div class="space-y-1 flex-1">
+<div class="flex items-center justify-between">
+<h4 class="text-title-sm font-title-sm font-bold text-on-surface">Bôi đen trực tiếp để gọi Menu</h4>
+<span class="text-label-sm font-label-sm font-bold text-primary bg-primary/10 px-2 py-0.5 rounded">Trọng tâm</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+                Không rời mắt khỏi trang đọc. Nhấn giữ và bôi đen bất kỳ cụm từ mơ hồ nào để mở menu tức thì: <em class="text-on-surface font-medium">"Tra cứu luật", "Giải thích dễ hiểu", "Cảnh báo bẫy chữ"</em>.
+              </p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-3.5 border border-outline-variant/30 flex items-start space-x-3 shadow-sm hover:border-primary/50 transition-colors">
+<div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-title-sm shrink-0">
+              3
+            </div>
+<div class="space-y-1 flex-1">
+<h4 class="text-title-sm font-title-sm font-bold text-on-surface">Xem đối chiếu điều luật liên đới</h4>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+                Hệ thống tự động liên kết với kho dữ liệu Quốc gia: Bộ luật Dân sự, Luật Nhà ở, Luật Đất đai, Luật Kinh doanh Bất động sản và các án lệ tương tự.
+              </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Best Practices & Tips For AI Prompts Section -->
+<section class="space-y-3">
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-primary text-[22px]">lightbulb</span>
+<h3 class="text-headline-sm font-headline-sm font-bold text-on-surface">3 Mẹo Hỏi AI Bắt Đúng Bẫy Rủi Ro</h3>
+</div>
+<div class="grid grid-cols-1 gap-2.5">
+<!-- Tip 1 -->
+<div class="bg-surface-container-lowest p-3 rounded-xl border border-outline-variant/30 shadow-sm flex items-start space-x-3">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">schedule</span>
+<div>
+<h5 class="text-title-sm font-title-sm font-bold text-on-surface">1. Kiểm tra thời hạn báo trước chấm dứt</h5>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">
+                Bôi đen điều khoản kết thúc hợp đồng và hỏi: <em>"Thời gian báo trước 15 ngày có vi phạm quy định tối thiểu 30 ngày theo Bộ luật Dân sự không?"</em>
+</p>
+</div>
+</div>
+<!-- Tip 2 -->
+<div class="bg-surface-container-lowest p-3 rounded-xl border border-outline-variant/30 shadow-sm flex items-start space-x-3">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">account_balance_wallet</span>
+<div>
+<h5 class="text-title-sm font-title-sm font-bold text-on-surface">2. Trách nhiệm hoàn trả cọc</h5>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">
+                Bôi đen cụm từ về hoàn tiền cọc và chọn [Cảnh báo rủi ro] để kiểm tra các điều kiện phạt cọc vô lý hoặc thiếu thời hạn hoàn trả cụ thể.
+              </p>
+</div>
+</div>
+<!-- Tip 3 -->
+<div class="bg-surface-container-lowest p-3 rounded-xl border border-outline-variant/30 shadow-sm flex items-start space-x-3">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">home_repair_service</span>
+<div>
+<h5 class="text-title-sm font-title-sm font-bold text-on-surface">3. Chi phí khấu hao và sửa chữa tài sản</h5>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">
+                Yêu cầu AI phân biệt rõ hao mòn tự nhiên thông thường và hư hỏng do lỗi người dùng để tránh bị trừ tiền cọc vô cớ khi bàn giao nhà.
+              </p>
+</div>
+</div>
+</div>
+<!-- Video Guide Thumbnail Card -->
+<div class="relative bg-surface-container-lowest rounded-xl border border-outline-variant/30 overflow-hidden shadow-sm mt-3">
+<div class="relative h-32 bg-slate-800 flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center opacity-60" data-alt="A clean, modern top-down photograph showing a sleek mobile smartphone displaying a highlighted contract interface on an office desk next to clean legal papers and a cup of tea. High-key bright lighting, modern teal color accents, minimalist contemporary civic workspace." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCGrUuV-T_31bRi42eYuZ5OX7cO4eKZD_2LEfm0aopmpWzbtUpXPb4ei6U-WZphNQJaj8FV2EhDruTthZxGcO4riEBvyPRiwPywKPUL_thsYgYdE0Hb6koSi6xnVXs5_oyjDrTR6UgvZkrxtFsrsoqF8-NOphYygg3VblXSOWm3E3dIu6o2SoWFeK6OV8lM3pfRC1lWYF-HxOqGZK3EgPpHTFLRFM8ANuKtZSUK6Tb7')"></div>
+<div class="absolute inset-0 bg-primary/30 backdrop-blur-[1px]"></div>
+<div class="relative z-10 flex flex-col items-center space-y-1.5 text-center px-4">
+<button aria-label="Xem video hướng dẫn" class="w-11 h-11 rounded-full bg-white text-primary flex items-center justify-center shadow-lg active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-[26px] fill ml-0.5">play_arrow</span>
+</button>
+<span class="text-label-md font-label-md font-bold text-white tracking-wide drop-shadow">Xem video thao tác bôi đen (15 giây)</span>
+</div>
+<span class="absolute bottom-2 right-2 bg-black/70 text-white text-label-sm font-label-sm px-1.5 py-0.5 rounded">0:15</span>
+</div>
+<div class="p-3 flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[16px]">visibility</span>
+              Hơn 12,400 lượt xem hướng dẫn
+            </span>
+<span class="text-primary font-semibold text-label-sm font-label-sm">Độ dài 15s</span>
+</div>
+</div>
+</section>
+<!-- Standard Contract Templates Mini-List -->
+<section class="space-y-3 pb-4">
+<div class="flex items-center justify-between">
+<h3 class="text-headline-sm font-headline-sm font-bold text-on-surface">Mẫu Hợp Đồng Chuẩn Khuyên Dùng</h3>
+<a class="text-label-md font-label-md font-semibold text-primary hover:underline" href="#">Xem tất cả</a>
+</div>
+<div class="space-y-2">
+<!-- Template Item 1 -->
+<div class="flex items-center justify-between p-3 bg-surface-container-lowest rounded-xl border border-outline-variant/30 hover:border-primary/40 transition-colors">
+<div class="flex items-center space-x-3">
+<div class="p-2 rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-[20px]">apartment</span>
+</div>
+<div>
+<p class="text-title-sm font-title-sm font-bold text-on-surface">Hợp đồng thuê nhà ở xã hội &amp; chung cư</p>
+<p class="text-body-sm font-body-sm text-outline">Chuẩn hóa theo Luật Nhà ở 2023</p>
+</div>
+</div>
+<button class="p-2 text-primary hover:bg-surface-container-low rounded-full">
+<span class="material-symbols-outlined text-[20px]">file_download</span>
+</button>
+</div>
+<!-- Template Item 2 -->
+<div class="flex items-center justify-between p-3 bg-surface-container-lowest rounded-xl border border-outline-variant/30 hover:border-primary/40 transition-colors">
+<div class="flex items-center space-x-3">
+<div class="p-2 rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-[20px]">handshake</span>
+</div>
+<div>
+<p class="text-title-sm font-title-sm font-bold text-on-surface">Hợp đồng đặt cọc chuyển nhượng nhà đất</p>
+<p class="text-body-sm font-body-sm text-outline">Bộ Tư pháp công bố ban hành</p>
+</div>
+</div>
+<button class="p-2 text-primary hover:bg-surface-container-low rounded-full">
+<span class="material-symbols-outlined text-[20px]">file_download</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Sticky Action Bar (CTA Dock) -->
+<div class="fixed bottom-0 left-0 right-0 z-40 bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_-4px_20px_rgba(0,70,60,0.08)] py-3 px-margin border-t border-outline-variant/20 max-w-md mx-auto">
+<div class="flex flex-col space-y-2">
+<button class="w-full bg-primary-container text-on-primary py-3 px-4 rounded-xl font-headline-sm text-headline-sm font-bold shadow-md hover:bg-primary active:scale-[0.98] transition-all flex items-center justify-center space-x-2">
+<span class="material-symbols-outlined text-[22px]">upload_file</span>
+<span>Tải lên hợp đồng của bạn để thử ngay</span>
+</button>
+<button class="w-full bg-transparent border border-primary text-primary py-2.5 px-4 rounded-xl font-label-lg text-label-lg font-semibold hover:bg-primary/5 active:scale-[0.98] transition-all flex items-center justify-center space-x-1.5">
+<span class="material-symbols-outlined text-[18px]">library_books</span>
+<span>Xem kho mẫu hợp đồng pháp lý chuẩn</span>
+</button>
+</div>
+</div>
+</div>
+<script src="../assets/navigation.js" defer></script></body></html>

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Phiên Tư Vấn Video Call Trực Tuyến - VNeLaw</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-fixed-variant": "#3e4943",
+            "secondary": "#006876",
+            "on-error": "#ffffff",
+            "primary-fixed": "#79f7e3",
+            "tertiary-container": "#8c9891",
+            "on-background": "#111c2d",
+            "on-primary-fixed-variant": "#005047",
+            "on-primary": "#ffffff",
+            "outline-variant": "#bbcac5",
+            "tertiary": "#55615a",
+            "secondary-fixed-dim": "#77d4e5",
+            "primary": "#006b5f",
+            "on-tertiary": "#ffffff",
+            "on-surface": "#111c2d",
+            "inverse-on-surface": "#ecf1ff",
+            "on-surface-variant": "#3c4946",
+            "surface-bright": "#f9f9ff",
+            "on-primary-fixed": "#00201c",
+            "on-secondary": "#ffffff",
+            "tertiary-fixed-dim": "#bdcac1",
+            "surface-container": "#e7eeff",
+            "tertiary-fixed": "#d9e6dd",
+            "inverse-surface": "#263143",
+            "primary-container": "#00a896",
+            "outline": "#6c7a76",
+            "inverse-primary": "#59dbc7",
+            "surface": "#f9f9ff",
+            "secondary-container": "#92edff",
+            "on-tertiary-fixed": "#131e19",
+            "surface-variant": "#d8e3fb",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-high": "#dee8ff",
+            "on-tertiary-container": "#25302b",
+            "surface-container-low": "#f0f3ff",
+            "background": "#f9f9ff",
+            "surface-container-highest": "#d8e3fb",
+            "on-primary-container": "#00352e",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#004e59",
+            "on-secondary-fixed": "#001f24",
+            "on-secondary-container": "#006d7b",
+            "error": "#ba1a1a",
+            "surface-dim": "#cfdaf2",
+            "secondary-fixed": "#9eefff",
+            "surface-tint": "#006b5f",
+            "primary-fixed-dim": "#59dbc7",
+            "on-error-container": "#93000a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1rem",
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "margin-lg": "1.25rem",
+            "space-xs": "0.25rem",
+            "space-xl": "1.5rem",
+            "gutter-sm": "0.75rem",
+            "margin": "1rem",
+            "space-md": "0.75rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Be Vietnam Pro"],
+            "body-sm": ["Be Vietnam Pro"],
+            "headline-md": ["Be Vietnam Pro"],
+            "label-sm": ["Be Vietnam Pro"],
+            "headline-lg": ["Be Vietnam Pro"],
+            "display-lg": ["Be Vietnam Pro"],
+            "label-lg": ["Be Vietnam Pro"],
+            "label-md": ["Be Vietnam Pro"],
+            "title-sm": ["Be Vietnam Pro"],
+            "body-md": ["Be Vietnam Pro"],
+            "headline-sm": ["Be Vietnam Pro"],
+            "title-md": ["Be Vietnam Pro"]
+          },
+          "fontSize": {
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "title-sm": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    /* Pulse audio wave animation */
+    @keyframes soundwave {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+    .wave-bar:nth-child(1) { animation: soundwave 1s infinite ease-in-out; }
+    .wave-bar:nth-child(2) { animation: soundwave 0.8s infinite ease-in-out 0.2s; }
+    .wave-bar:nth-child(3) { animation: soundwave 1.2s infinite ease-in-out 0.4s; }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md antialiased min-h-screen flex justify-center selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Mobile Viewport Container (App Canvas) -->
+<div class="relative w-full max-w-md min-h-screen bg-surface-container-lowest flex flex-col justify-between shadow-2xl overflow-x-hidden">
+<!-- 1. HEADER PHIÊN GỌI (TOP CALL STATUS BAR) -->
+<header class="sticky top-0 z-40 bg-surface-container-lowest/95 backdrop-blur-md px-margin py-space-sm flex flex-col gap-1 border-b border-primary-container/10 shadow-sm">
+<!-- Top Row: Micro actions & State -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<!-- PiP minimize action -->
+<button aria-label="Thu nhỏ màn hình" class="w-8 h-8 rounded-full flex items-center justify-center bg-surface-container-low text-primary active:scale-95 transition-transform hover:bg-surface-container" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="picture_in_picture_alt">picture_in_picture_alt</span>
+</button>
+<!-- End-to-End Encryption Badge -->
+<div class="flex items-center gap-1 bg-primary-fixed/30 text-on-primary-fixed-variant px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[14px] text-primary" data-icon="lock" style="font-variation-settings: 'FILL' 1;">lock</span>
+<span class="font-label-sm text-label-sm tracking-tight font-semibold">E2EE AES-256</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<!-- Session Timer Pill -->
+<div class="flex items-center gap-1.5 bg-surface-container-low text-on-surface px-2.5 py-1 rounded-full border border-outline-variant/30">
+<span class="w-2 h-2 rounded-full bg-error animate-ping"></span>
+<span class="font-title-sm text-title-sm text-primary font-bold">18:42</span>
+<span class="font-label-sm text-label-sm text-outline">/ 30:00</span>
+</div>
+<!-- Emergency GovTech / Legal Help -->
+<button aria-label="Trợ giúp khẩn cấp" class="w-8 h-8 rounded-full flex items-center justify-center bg-error-container text-on-error-container active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="emergency">emergency</span>
+</button>
+</div>
+</div>
+<!-- Second Row: Legal Matter Title & Agency Connection Info -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-1.5 overflow-hidden">
+<span class="material-symbols-outlined text-primary text-[16px] shrink-0" data-icon="gavel">gavel</span>
+<h1 class="font-title-sm text-title-sm text-on-surface truncate font-bold">Phiên tư vấn: Tranh chấp hợp đồng mua bán căn hộ</h1>
+</div>
+<!-- Network latency indicator -->
+<div class="flex items-center gap-1 shrink-0 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[14px]" data-icon="wifi">wifi</span>
+<span class="font-label-sm text-label-sm font-medium">5G • 12ms</span>
+</div>
+</div>
+</header>
+<!-- MAIN SCROLLABLE CONTENT BODY -->
+<main class="flex-1 overflow-y-auto px-margin pt-space-sm pb-28 space-y-space-md">
+<!-- 2. KHUNG HÌNH VIDEO CHÍNH (MAIN VIDEO VIEWPORT) -->
+<section class="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-inverse-surface shadow-[0_8px_20px_-4px_rgba(0,168,150,0.18)]">
+<!-- Main Video stream: Lawyer -->
+<img class="w-full h-full object-cover" data-alt="A professional Vietnamese male lawyer in his 40s wearing a modern tailored dark charcoal business suit and pristine white shirt, seated in a dignified legal consultation office. In the background are orderly legal law books, Vietnamese civic emblems, and soft architectural lighting with serene teal undertones. He is looking at the camera attentively and speaking with reassuring authority and institutional trust." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAI9nckQ7imA2aT4Abe1TMROUpyXycxQoQmiW-KDmyH--IKIoqb2iUdnJ4aKINf7SRWcl3sPe2FfH0uVvDR0We5ezWOMK345kBIDfMkOhL9FRyiETnSfQiJHu7MBfq8dtTLkj6LW4HkeNlz38z2mKbEKjLfUnvRA9aWzZlMSqW2p89l5Gw0Aua2g6Kun4LzxkLhPzN0RgI9fTT5xRPulmIrr0JPmEau02V-Z-kxPJls"/>
+<!-- Top Left: Live Status Tag -->
+<div class="absolute top-3 left-3 flex items-center gap-1.5 bg-inverse-surface/80 backdrop-blur-md px-2.5 py-1 rounded-full text-surface-bright">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-label-sm text-label-sm font-semibold tracking-wide">TRỰC TIẾP</span>
+</div>
+<!-- Self-view PIP (Góc phải trên) -->
+<div class="absolute top-3 right-3 w-24 h-32 rounded-lg overflow-hidden border-2 border-primary-container shadow-lg bg-surface-container-high z-10">
+<img class="w-full h-full object-cover" data-alt="Close-up self-view of a young Vietnamese client client looking slightly concerned yet engaged during a digital legal video call, modern well-lit living room background with clean minimal neutral aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHtHeA3aTfK_8j4kcWU51sszsfiSm-WbavkGYXd5Ah0yfnp4wxIo5xb4wm6wqygK17Qd6JOka3sewi_VFENKHhrjMXTKJFhCgf4ohyo8hM0AjRajRx4_ADvswdgrYj4Leu1LESH3rB4_zM3Oh1vIPDXmhHibp4jTsBWZVeP5qS_ySe1XHq0C8hBjSlozF7DIfniEyF1NjySiXu9DUcCAhfuFNCaPWG2GOdmsTLnBTy"/>
+<!-- Client mic active indicator -->
+<div class="absolute bottom-1.5 left-1.5 right-1.5 flex items-center justify-between px-1.5 py-0.5 rounded bg-inverse-surface/75 backdrop-blur-sm text-surface-bright">
+<span class="font-label-sm text-[9px] truncate">Hoàng D.</span>
+<div class="flex items-end gap-0.5 h-2.5">
+<span class="wave-bar w-0.5 bg-primary-fixed rounded-full"></span>
+<span class="wave-bar w-0.5 bg-primary-fixed rounded-full"></span>
+<span class="wave-bar w-0.5 bg-primary-fixed rounded-full"></span>
+</div>
+</div>
+</div>
+<!-- Bottom Lawyer Verified Badge & Name Card Overlay -->
+<div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-inverse-surface via-inverse-surface/70 to-transparent p-3 pt-6 flex items-end justify-between">
+<div class="space-y-0.5">
+<div class="flex items-center gap-1.5">
+<span class="font-title-sm text-title-sm text-surface-bright font-bold">ThS. LS. Nguyễn Văn Bình</span>
+<span class="material-symbols-outlined text-primary-fixed text-[16px]" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="font-body-sm text-[11px] text-surface-variant font-medium">Đoàn Luật sư TP. Hà Nội</span>
+<span class="inline-flex items-center gap-0.5 bg-primary-container/30 text-primary-fixed border border-primary-container/40 text-[9px] font-semibold px-1.5 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[10px]" data-icon="shield">shield</span>
+                Bộ Tư Pháp xác thực
+              </span>
+</div>
+</div>
+<!-- Signal strength badge -->
+<div class="flex items-center gap-1 bg-surface-container-lowest/20 backdrop-blur-md px-2 py-1 rounded text-surface-bright">
+<span class="material-symbols-outlined text-[14px] text-primary-fixed" data-icon="signal_cellular_alt">signal_cellular_alt</span>
+<span class="font-label-sm text-[10px]">1080p HD</span>
+</div>
+</div>
+</section>
+<!-- 4. THANH CÔNG CỤ TÁC VỤ TƯƠNG TÁC NHANH (FLOATING QUICK ACTIONS BENTO) -->
+<section class="grid grid-cols-3 gap-space-xs">
+<button class="flex flex-col items-center justify-center p-2.5 rounded-xl bg-surface-container-low border border-primary-container/15 hover:bg-surface-container-high transition-colors text-center active:scale-95 duration-150" type="button">
+<div class="w-8 h-8 rounded-full bg-primary-fixed/40 text-primary flex items-center justify-center mb-1">
+<span class="material-symbols-outlined text-[18px]" data-icon="folder_open">folder_open</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Tài liệu đã tải</span>
+<span class="font-label-sm text-[9px] text-outline">3 tệp đính kèm</span>
+</button>
+<button class="flex flex-col items-center justify-center p-2.5 rounded-xl bg-surface-container-low border border-primary-container/15 hover:bg-surface-container-high transition-colors text-center active:scale-95 duration-150" type="button">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center mb-1">
+<span class="material-symbols-outlined text-[18px]" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Soạn kiến nghị</span>
+<span class="font-label-sm text-[9px] text-primary font-bold">AI Draft trợ lực</span>
+</button>
+<button class="flex flex-col items-center justify-center p-2.5 rounded-xl bg-surface-container-low border border-primary-container/15 hover:bg-surface-container-high transition-colors text-center active:scale-95 duration-150" type="button">
+<div class="w-8 h-8 rounded-full bg-error-container text-error flex items-center justify-center mb-1">
+<span class="material-symbols-outlined text-[18px]" data-icon="radio_button_checked">radio_button_checked</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Ghi âm pháp lý</span>
+<span class="font-label-sm text-[9px] text-error font-semibold">Đang ghi AES</span>
+</button>
+</section>
+<!-- 3. BẢNG ĐIỀU KHIỂN TÀI LIỆU & TRỢ LÝ AI ĐỒNG HÀNH -->
+<section class="space-y-space-sm">
+<!-- Live Shared Document Review Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-primary-container/20 p-3 shadow-[0_4px_16px_-2px_rgba(0,168,150,0.06)]">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="w-7 h-7 rounded-lg bg-error-container/60 text-error flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]" data-icon="picture_as_pdf">picture_as_pdf</span>
+</span>
+<div class="overflow-hidden">
+<div class="font-title-sm text-title-sm text-on-surface font-bold truncate">Hop-dong-dat-coc-can-ho.pdf</div>
+<div class="font-label-sm text-label-sm text-outline flex items-center gap-1.5">
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span>Đồng bộ trang 3/6 • Điều 6.2 Phạt vi phạm cọc</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button aria-label="Phóng to văn bản" class="p-1.5 rounded-lg text-primary hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="fullscreen">fullscreen</span>
+</button>
+<button aria-label="Tải lên tài liệu mới" class="p-1.5 rounded-lg text-primary hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="upload_file">upload_file</span>
+</button>
+</div>
+</div>
+<!-- Highlighted snippet view -->
+<div class="p-2.5 rounded-lg bg-surface-container-low/70 border-l-4 border-primary-container text-body-sm text-on-surface-variant font-body-sm leading-relaxed">
+<span class="font-semibold text-primary">"Điều 6.2 (Đang xem xét):</span> Bên Mua nếu đơn phương chấm dứt thỏa thuận đặt cọc sẽ mất toàn bộ 100% số tiền đặt cọc (350.000.000 VNĐ)..."
+          </div>
+</div>
+<!-- AI Live Transcribe & Real-time Legal Note Card -->
+<div class="bg-gradient-to-br from-surface-container-lowest to-surface-container-low rounded-xl border border-primary-container/25 p-3.5 shadow-sm space-y-2.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5 text-primary">
+<span class="material-symbols-outlined text-[18px]" data-icon="neurology">neurology</span>
+<h2 class="font-title-sm text-title-sm font-bold tracking-tight">Trợ lý AI Live Transcribe &amp; Ghi chú tự động</h2>
+</div>
+<span class="font-label-sm text-[10px] text-primary bg-primary-fixed/40 px-2 py-0.5 rounded-full font-semibold">Theo thời gian thực</span>
+</div>
+<!-- Live transcription bubble -->
+<div class="p-3 bg-surface-container-lowest rounded-lg border border-outline-variant/40 space-y-2">
+<div class="flex items-center justify-between text-outline text-[11px]">
+<span class="font-semibold text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="record_voice_over">record_voice_over</span>
+                Luật sư Bình (18:39)
+              </span>
+<span>Độ chính xác 98.6%</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface leading-normal">
+              "Căn cứ <span class="font-semibold text-primary underline underline-offset-2">Khoản 2 Điều 23 Luật Kinh doanh Bất động sản 2023</span>, mức phạt cọc và thỏa thuận tiền đặt cọc không được vượt quá tỷ lệ quy định đối với dự án nhà ở hình thành trong tương lai; việc chủ đầu tư đơn phương tịch thu 100% tiền cọc là trái luật..."
+            </p>
+<div class="pt-1 flex items-center justify-between border-t border-outline-variant/20">
+<span class="font-label-sm text-[10px] text-outline">Gợi ý viện dẫn: NĐ 96/2024/NĐ-CP</span>
+<!-- Pin to consultation minutes button -->
+<button class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-fixed/40 text-on-primary-fixed-variant hover:bg-primary-container hover:text-on-primary font-label-sm text-label-sm font-semibold transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[14px]" data-icon="push_pin">push_pin</span>
+                Ghim điểm này vào biên bản
+              </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- 5. THANH ĐIỀU KHIỂN CUỘC GỌI CỐ ĐỊNH PHÍA DƯỚI (BOTTOM CALL CONTROL BAR) -->
+<!-- Prohibiting border-t line as mandated by design rules, using tone elevation & upward shadow -->
+<footer class="fixed bottom-0 left-0 right-0 z-50 max-w-md mx-auto bg-surface-container-lowest/95 backdrop-blur-xl px-margin py-3 shadow-[0_-6px_24px_rgba(0,70,60,0.08)] flex items-center justify-around">
+<!-- Mic toggle -->
+<button aria-label="Bật/Tắt Micro" class="flex flex-col items-center gap-1 group active:scale-95 transition-transform" type="button">
+<div class="w-11 h-11 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface group-hover:bg-primary-fixed/40 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[22px]" data-icon="mic">mic</span>
+</div>
+<span class="font-label-sm text-[10px] text-on-surface-variant font-medium">Mic: Bật</span>
+</button>
+<!-- Camera toggle -->
+<button aria-label="Bật/Tắt Camera" class="flex flex-col items-center gap-1 group active:scale-95 transition-transform" type="button">
+<div class="w-11 h-11 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface group-hover:bg-primary-fixed/40 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[22px]" data-icon="videocam">videocam</span>
+</div>
+<span class="font-label-sm text-[10px] text-on-surface-variant font-medium">Camera</span>
+</button>
+<!-- Share Document / Screen -->
+<button aria-label="Chia sẻ tài liệu hoặc màn hình" class="flex flex-col items-center gap-1 group active:scale-95 transition-transform" type="button">
+<div class="w-11 h-11 rounded-full bg-primary-fixed/40 text-primary flex items-center justify-center group-hover:bg-primary-container group-hover:text-on-primary transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[22px]" data-icon="screen_share">screen_share</span>
+</div>
+<span class="font-label-sm text-[10px] text-primary font-bold">Chia sẻ</span>
+</button>
+<!-- In-call Chat & Notes -->
+<button aria-label="Hộp chat và Ghi chú" class="relative flex flex-col items-center gap-1 group active:scale-95 transition-transform" type="button">
+<div class="w-11 h-11 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface group-hover:bg-primary-fixed/40 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[22px]" data-icon="forum">forum</span>
+</div>
+<!-- Unread badge -->
+<span class="absolute top-0 right-2 w-2.5 h-2.5 rounded-full bg-primary-container ring-2 ring-surface-container-lowest"></span>
+<span class="font-label-sm text-[10px] text-on-surface-variant font-medium">Ghi chép</span>
+</button>
+<!-- End Call Button (Chuyển sang biên bản ký số) -->
+<button aria-label="Kết thúc phiên tư vấn" class="flex flex-col items-center gap-1 group active:scale-95 transition-transform" type="button">
+<div class="w-12 h-11 rounded-full bg-error text-on-error flex items-center justify-center shadow-[0_4px_12px_rgba(186,26,26,0.35)] hover:bg-error/90 transition-all">
+<span class="material-symbols-outlined text-[24px]" data-icon="call_end" style="font-variation-settings: 'FILL' 1;">call_end</span>
+</div>
+<span class="font-label-sm text-[10px] text-error font-bold">Kết thúc</span>
+</button>
+</footer>
+</div>
+<!-- Interactive script for demo toggles and micro-interactions -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Toggle mic icon on click
+      const micBtn = document.querySelector('button[aria-label="Bật/Tắt Micro"]');
+      if (micBtn) {
+        let isMuted = false;
+        micBtn.addEventListener('click', () => {
+          isMuted = !isMuted;
+          const icon = micBtn.querySelector('.material-symbols-outlined');
+          const label = micBtn.querySelector('span:last-child');
+          const circle = micBtn.querySelector('div');
+          if (isMuted) {
+            icon.textContent = 'mic_off';
+            label.textContent = 'Mic: Tắt';
+            circle.classList.add('bg-error-container', 'text-error');
+            circle.classList.remove('bg-surface-container-low', 'text-on-surface');
+          } else {
+            icon.textContent = 'mic';
+            label.textContent = 'Mic: Bật';
+            circle.classList.remove('bg-error-container', 'text-error');
+            circle.classList.add('bg-surface-container-low', 'text-on-surface');
+          }
+        });
+      }
+
+      // End Call Prompt Action
+      const endBtn = document.querySelector('button[aria-label="Kết thúc phiên tư vấn"]');
+      if (endBtn) {
+        endBtn.addEventListener('click', () => {
+          const confirmEnd = confirm("Xác nhận hoàn tất phiên tư vấn pháp lý trực tuyến và chuyển sang kiểm tra Biên Bản Ký Số?");
+          if (confirmEnd) {
+            alert("Đang khởi tạo Biên bản tư vấn pháp lý điện tử có chữ ký số của ThS. LS. Nguyễn Văn Bình...");
+          }
+        });
+      }
+    });
+  </script>
+<script src="../assets/navigation.js" defer></script></body></html>

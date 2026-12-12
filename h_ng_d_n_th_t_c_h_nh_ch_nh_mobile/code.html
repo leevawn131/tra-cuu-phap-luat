@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>VNeLaw - Thủ Tục Hành Chính</title>
+<!-- Google Fonts: Be Vietnam Pro -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration matching Design System -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container-high": "#dee8ff",
+            "on-secondary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "secondary": "#006876",
+            "outline-variant": "#bbcac5",
+            "tertiary-fixed-dim": "#bdcac1",
+            "surface-variant": "#d8e3fb",
+            "on-surface-variant": "#3c4946",
+            "secondary-fixed": "#9eefff",
+            "on-secondary-fixed": "#001f24",
+            "tertiary-fixed": "#d9e6dd",
+            "on-primary-fixed-variant": "#005047",
+            "secondary-fixed-dim": "#77d4e5",
+            "tertiary-container": "#8c9891",
+            "on-primary-container": "#00352e",
+            "surface-container-low": "#f0f3ff",
+            "surface-container-lowest": "#ffffff",
+            "on-error-container": "#93000a",
+            "on-error": "#ffffff",
+            "on-surface": "#111c2d",
+            "inverse-primary": "#59dbc7",
+            "inverse-on-surface": "#ecf1ff",
+            "surface-container": "#e7eeff",
+            "on-secondary-container": "#006d7b",
+            "on-tertiary-container": "#25302b",
+            "outline": "#6c7a76",
+            "on-secondary-fixed-variant": "#004e59",
+            "surface": "#f9f9ff",
+            "on-primary": "#ffffff",
+            "surface-tint": "#006b5f",
+            "on-tertiary-fixed-variant": "#3e4943",
+            "secondary-container": "#92edff",
+            "primary-fixed-dim": "#59dbc7",
+            "error-container": "#ffdad6",
+            "surface-container-highest": "#d8e3fb",
+            "background": "#f9f9ff",
+            "tertiary": "#55615a",
+            "inverse-surface": "#263143",
+            "on-background": "#111c2d",
+            "on-primary-fixed": "#00201c",
+            "on-tertiary-fixed": "#131e19",
+            "surface-dim": "#cfdaf2",
+            "primary": "#006b5f",
+            "error": "#ba1a1a",
+            "primary-container": "#00a896",
+            "primary-fixed": "#79f7e3",
+            "surface-bright": "#f9f9ff"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "space-md": "0.75rem",
+            "gutter-sm": "0.75rem",
+            "space-xl": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1rem",
+            "margin-lg": "1.25rem",
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "margin": "1rem"
+          },
+          fontFamily: {
+            "headline-lg": ["Be Vietnam Pro", "sans-serif"],
+            "label-lg": ["Be Vietnam Pro", "sans-serif"],
+            "body-md": ["Be Vietnam Pro", "sans-serif"],
+            "body-lg": ["Be Vietnam Pro", "sans-serif"],
+            "headline-sm": ["Be Vietnam Pro", "sans-serif"],
+            "display-lg": ["Be Vietnam Pro", "sans-serif"],
+            "title-md": ["Be Vietnam Pro", "sans-serif"],
+            "body-sm": ["Be Vietnam Pro", "sans-serif"],
+            "headline-md": ["Be Vietnam Pro", "sans-serif"],
+            "label-sm": ["Be Vietnam Pro", "sans-serif"],
+            "title-sm": ["Be Vietnam Pro", "sans-serif"],
+            "label-md": ["Be Vietnam Pro", "sans-serif"]
+          },
+          fontSize: {
+            "headline-lg": ["24px", { lineHeight: "32px", letterSpacing: "-0.015em", fontWeight: "700" }],
+            "label-lg": ["14px", { lineHeight: "20px", fontWeight: "500" }],
+            "body-md": ["14px", { lineHeight: "22px", fontWeight: "400" }],
+            "body-lg": ["16px", { lineHeight: "26px", fontWeight: "400" }],
+            "headline-sm": ["18px", { lineHeight: "24px", fontWeight: "600" }],
+            "display-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "title-md": ["16px", { lineHeight: "22px", fontWeight: "600" }],
+            "body-sm": ["12px", { lineHeight: "18px", fontWeight: "400" }],
+            "headline-md": ["20px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "label-sm": ["10px", { lineHeight: "14px", letterSpacing: "0.02em", fontWeight: "600" }],
+            "title-sm": ["14px", { lineHeight: "20px", fontWeight: "600" }],
+            "label-md": ["12px", { lineHeight: "16px", fontWeight: "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      background-color: #f4fbf9;
+    }
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 20px;
+      line-height: 1;
+      display: inline-block;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      -webkit-font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased;
+    }
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .ambient-glow {
+      box-shadow: 0 4px 20px -2px rgba(0, 168, 150, 0.08);
+    }
+    .card-border {
+      border: 1px solid rgba(0, 107, 95, 0.08);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[#f4fbf9] text-on-surface antialiased flex justify-center min-h-screen">
+<!-- Mobile Container Shell (max-w-md = 448px) -->
+<div class="w-full max-w-md bg-[#f4fbf9] min-h-screen flex flex-col relative pb-28">
+<!-- Top Status Bar Area (Mobile Canvas Immersion) -->
+<div class="w-full h-8 px-4 flex justify-between items-center text-[11px] font-label-md text-outline pt-1 select-none">
+<span class="font-semibold text-on-surface">9:41</span>
+<div class="flex items-center space-x-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[14px]">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-[14px]">wifi</span>
+<span class="material-symbols-outlined text-[15px]">battery_full</span>
+</div>
+</div>
+<!-- 1. Shared Component: TopAppBar -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface shadow-sm sticky top-0 z-40">
+<div class="flex justify-between items-center w-full px-margin h-14 max-w-md mx-auto">
+<!-- Leading Icon -->
+<button aria-label="Quay lại" class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-surface-container-low dark:hover:bg-surface-dim transition-colors active:scale-95 transition-transform duration-150 text-on-surface" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<!-- Brand / Headline -->
+<div class="flex items-center gap-1.5">
+<div class="w-6 h-6 rounded-lg bg-primary-container flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">gavel</span>
+</div>
+<h1 class="text-headline-sm font-headline-sm font-bold text-on-surface tracking-tight">Thủ tục hành chính</h1>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center space-x-1">
+<button aria-label="Chia sẻ" class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-surface-container-low dark:hover:bg-surface-dim transition-colors active:scale-95 transition-transform duration-150 text-on-surface-variant" type="button">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+<button aria-label="Tìm kiếm" class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-surface-container-low dark:hover:bg-surface-dim transition-colors active:scale-95 transition-transform duration-150 text-primary" type="button">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Scrollable Content -->
+<main class="flex-1 px-4 pt-3 space-y-4">
+<!-- 2. Smart Search & Agency Filter Section -->
+<section class="space-y-2">
+<div class="relative flex items-center">
+<div class="absolute left-3.5 flex items-center pointer-events-none text-primary">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="w-full pl-10 pr-20 py-2.5 bg-surface-container-lowest border card-border rounded-xl text-body-md font-body-md text-on-surface placeholder:text-outline-variant focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary ambient-glow transition-all" placeholder="Tìm: Sang tên sổ đỏ, Cấp mã thuế, Đăng ký kết hôn..." type="text"/>
+<div class="absolute right-2 flex items-center space-x-1">
+<button class="p-1 rounded-lg text-primary hover:bg-surface-container-low" title="Quét tài liệu / OCR" type="button">
+<span class="material-symbols-outlined text-[18px]">document_scanner</span>
+</button>
+<button class="p-1 rounded-lg text-primary hover:bg-surface-container-low" title="Nhập giọng nói" type="button">
+<span class="material-symbols-outlined text-[18px]">mic</span>
+</button>
+</div>
+</div>
+<!-- Quick Level Authority Filter -->
+<div class="flex items-center gap-1.5 overflow-x-auto hide-scrollbar py-0.5">
+<span class="text-label-sm font-label-sm text-outline flex items-center shrink-0 pr-1">
+<span class="material-symbols-outlined text-[14px] mr-1">tune</span>Cấp:
+          </span>
+<button class="shrink-0 px-2.5 py-1 rounded-full text-label-md font-label-md bg-primary-fixed/40 text-on-primary-fixed-variant font-semibold flex items-center gap-1 border border-primary/20" type="button">
+<span>DVC Quốc gia</span>
+<span class="material-symbols-outlined text-[13px]">check</span>
+</button>
+<button class="shrink-0 px-2.5 py-1 rounded-full text-label-md font-label-md bg-surface-container-lowest text-on-surface-variant border border-outline-variant/60 hover:bg-surface-container-low transition-colors" type="button">
+            Cấp Xã / Phường
+          </button>
+<button class="shrink-0 px-2.5 py-1 rounded-full text-label-md font-label-md bg-surface-container-lowest text-on-surface-variant border border-outline-variant/60 hover:bg-surface-container-low transition-colors" type="button">
+            Cấp Huyện / TP
+          </button>
+<button class="shrink-0 px-2.5 py-1 rounded-full text-label-md font-label-md bg-surface-container-lowest text-on-surface-variant border border-outline-variant/60 hover:bg-surface-container-low transition-colors" type="button">
+            Cấp Tỉnh
+          </button>
+</div>
+</section>
+<!-- 3. Category Horizontal Chips -->
+<section>
+<div class="flex items-center gap-2 overflow-x-auto hide-scrollbar pb-1">
+<button class="shrink-0 px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container-lowest border border-outline-variant/60 text-outline hover:text-on-surface transition-colors">
+            Tất cả
+          </button>
+<button class="shrink-0 px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-[#e6fffa] border border-primary-container text-primary font-semibold flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">landscape</span>
+<span>Đất đai &amp; Nhà ở</span>
+</button>
+<button class="shrink-0 px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container-lowest border border-outline-variant/60 text-on-surface-variant hover:border-primary/50 transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">badge</span>
+<span>Hộ tịch &amp; Cá nhân</span>
+</button>
+<button class="shrink-0 px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container-lowest border border-outline-variant/60 text-on-surface-variant hover:border-primary/50 transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">domain</span>
+<span>Kinh doanh &amp; Thuế</span>
+</button>
+<button class="shrink-0 px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container-lowest border border-outline-variant/60 text-on-surface-variant hover:border-primary/50 transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">health_and_safety</span>
+<span>Lao động &amp; BHXH</span>
+</button>
+</div>
+</section>
+<!-- 4. Featured / Active Legal Procedure Card (Bento-style depth) -->
+<section class="bg-surface-container-lowest rounded-2xl p-4 card-border ambient-glow space-y-3 relative overflow-hidden">
+<!-- Subtle Top Mint Radial Decor -->
+<div class="absolute -top-12 -right-12 w-32 h-32 bg-[#e6fffa] rounded-full blur-2xl pointer-events-none opacity-80"></div>
+<div class="flex items-start justify-between gap-2 relative z-10">
+<div class="flex flex-wrap items-center gap-1.5">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-[#f0fdf4] text-[#059669] font-medium border border-[#bbf7d0]">
+<span class="material-symbols-outlined text-[12px] mr-1" style="font-variation-settings: 'FILL' 1;">verified</span>
+              DVC Toàn trình Mức 4
+            </span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container-low text-secondary font-medium">
+              Mã: 1.002845
+            </span>
+</div>
+<button class="text-outline hover:text-primary active:scale-95 transition-all" title="Lưu thủ tục này" type="button">
+<span class="material-symbols-outlined text-[22px]">bookmark_add</span>
+</button>
+</div>
+<div class="space-y-1 relative z-10">
+<h2 class="text-title-md font-title-md font-bold text-on-surface leading-snug">
+            Thủ tục Cấp đổi Giấy chứng nhận quyền sử dụng đất (Sổ hồng / Sổ đỏ mới theo Luật Đất đai 2024)
+          </h2>
+<p class="text-body-sm font-body-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">account_balance</span>
+            Cơ quan: Văn phòng Đăng ký đất đai / Bộ phận Một cửa
+          </p>
+</div>
+<!-- Metric Badges Row -->
+<div class="grid grid-cols-3 gap-2 pt-1 border-t border-outline-variant/30 text-center">
+<div class="bg-surface-container-low/60 rounded-xl p-2">
+<span class="block text-label-sm font-label-sm text-outline">Thời hạn giải quyết</span>
+<span class="text-label-md font-label-md font-bold text-primary">10 - 15 ngày</span>
+</div>
+<div class="bg-surface-container-low/60 rounded-xl p-2">
+<span class="block text-label-sm font-label-sm text-outline">Lệ phí nhà nước</span>
+<span class="text-label-md font-label-md font-bold text-on-surface">100.000 đ</span>
+</div>
+<div class="bg-surface-container-low/60 rounded-xl p-2">
+<span class="block text-label-sm font-label-sm text-outline">Hình thức nộp</span>
+<span class="text-label-md font-label-md font-bold text-secondary">Trực tuyến / Trực tiếp</span>
+</div>
+</div>
+<!-- AI Assistant Summary Box -->
+<div class="bg-gradient-to-r from-[#e6fffa] to-[#f0fbf9] rounded-xl p-3 border border-primary/20 flex items-start gap-2.5">
+<div class="w-7 h-7 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="space-y-0.5">
+<div class="flex items-center gap-1.5">
+<span class="text-label-sm font-label-sm font-bold text-primary uppercase tracking-wide">Trợ lý AI VNeLaw tóm tắt</span>
+<span class="text-[9px] bg-primary-fixed-dim/40 text-on-primary-fixed-variant px-1 rounded font-semibold">Cập nhật 2024</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant leading-relaxed">
+              Theo quy định mới, cá nhân được nộp trực tuyến 100% qua <strong>Cổng Dịch vụ công Quốc gia</strong> hoặc nộp tại Bộ phận Một cửa cấp huyện. Bạn chỉ cần nộp lại phôi sổ gốc khi tới nhận kết quả bản mới.
+            </p>
+</div>
+</div>
+</section>
+<!-- 5. Step-by-Step Procedure Timeline (Quy trình 4 bước) -->
+<section class="bg-surface-container-lowest rounded-2xl p-4 card-border ambient-glow space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-2 h-5 bg-primary-container rounded-full"></div>
+<h3 class="text-title-sm font-title-sm font-bold text-on-surface">Quy trình thực hiện 4 bước chuẩn</h3>
+</div>
+<span class="text-label-sm font-label-sm text-primary font-medium">Bước 1 / 4</span>
+</div>
+<!-- Vertical Step Line -->
+<div class="relative pl-6 space-y-5 before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-outline-variant/40">
+<!-- Step 1 (Current Active) -->
+<div class="relative group">
+<div class="absolute -left-6 top-0.5 w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center ring-4 ring-[#e6fffa] font-bold text-[11px]">
+              1
+            </div>
+<div class="space-y-2 bg-[#f4fbf9]/80 p-3 rounded-xl border border-primary/20">
+<div class="flex items-center justify-between">
+<h4 class="text-label-lg font-label-lg font-bold text-on-surface">Chuẩn bị hồ sơ &amp; Giấy tờ cần thiết</h4>
+<span class="text-[10px] font-label-sm bg-primary/10 text-primary px-2 py-0.5 rounded-full font-bold">Đang thực hiện</span>
+</div>
+<!-- Checklist -->
+<div class="space-y-1.5 pt-1">
+<label class="flex items-start gap-2 text-body-sm font-body-sm text-on-surface-variant cursor-pointer">
+<input checked="" class="rounded text-primary focus:ring-primary border-outline-variant mt-0.5 w-3.5 h-3.5" type="checkbox"/>
+<span>Đơn đăng ký biến động, cấp đổi theo Mẫu số 04a/ĐK ban hành mới</span>
+</label>
+<label class="flex items-start gap-2 text-body-sm font-body-sm text-on-surface-variant cursor-pointer">
+<input class="rounded text-primary focus:ring-primary border-outline-variant mt-0.5 w-3.5 h-3.5" type="checkbox"/>
+<span>Bản gốc Giấy chứng nhận quyền sử dụng đất đã cấp (sổ cũ)</span>
+</label>
+<label class="flex items-start gap-2 text-body-sm font-body-sm text-on-surface-variant cursor-pointer">
+<input checked="" class="rounded text-primary focus:ring-primary border-outline-variant mt-0.5 w-3.5 h-3.5" type="checkbox"/>
+<span>Bản trích sao CCCD gắn chip hoặc định danh VNeID Mức 2</span>
+</label>
+</div>
+<!-- Action button for Form Download -->
+<div class="pt-2 flex items-center gap-2">
+<a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-primary/30 text-primary text-label-sm font-label-sm font-semibold hover:bg-primary-fixed/20 active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined text-[15px]">download</span>
+                  Tải Mẫu 04a/ĐK (.docx)
+                </a>
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-primary-fixed/30 text-on-primary-fixed-variant text-label-sm font-label-sm font-medium hover:bg-primary-fixed/50" type="button">
+<span class="material-symbols-outlined text-[15px]">visibility</span>
+                  Xem bản mẫu
+                </button>
+</div>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="relative group">
+<div class="absolute -left-6 top-0.5 w-6 h-6 rounded-full bg-surface-container-lowest border-2 border-outline-variant text-outline flex items-center justify-center font-bold text-[11px] bg-white">
+              2
+            </div>
+<div class="space-y-1">
+<h4 class="text-label-lg font-label-lg font-semibold text-on-surface">Nộp hồ sơ tại cơ quan có thẩm quyền</h4>
+<p class="text-body-sm font-body-sm text-outline">
+                Nộp trực tiếp tại Bộ phận Một cửa UBND cấp Huyện hoặc nộp bản scan qua Cổng Dịch vụ công Quốc gia (dvc.gov.vn). Cán bộ tiếp nhận sẽ cấp Giấy tiếp nhận hồ sơ và hẹn trả kết quả.
+              </p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="relative group">
+<div class="absolute -left-6 top-0.5 w-6 h-6 rounded-full bg-surface-container-lowest border-2 border-outline-variant text-outline flex items-center justify-center font-bold text-[11px] bg-white">
+              3
+            </div>
+<div class="space-y-1">
+<h4 class="text-label-lg font-label-lg font-semibold text-on-surface">Hoàn thành nghĩa vụ tài chính</h4>
+<p class="text-body-sm font-body-sm text-outline">
+                Nhận thông báo nộp phí/lệ phí cấp đổi giấy chứng nhận qua tin nhắn SMS hoặc tài khoản DVC. Thanh toán trực tuyến qua VNeID, ví điện tử hoặc tại kho bạc.
+              </p>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="relative group">
+<div class="absolute -left-6 top-0.5 w-6 h-6 rounded-full bg-surface-container-lowest border-2 border-outline-variant text-outline flex items-center justify-center font-bold text-[11px] bg-white">
+              4
+            </div>
+<div class="space-y-1">
+<h4 class="text-label-lg font-label-lg font-semibold text-on-surface">Nhận kết quả và Giấy chứng nhận mới</h4>
+<p class="text-body-sm font-body-sm text-outline">
+                Đến nhận phôi Giấy chứng nhận mới theo lịch hẹn hoặc đăng ký chuyển phát an toàn qua Bưu điện (VNPost) tận nhà.
+              </p>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. Legal Grounds Reference (Căn cứ pháp lý đối chiếu) -->
+<section class="bg-surface-container-lowest rounded-2xl p-4 card-border ambient-glow space-y-2.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">menu_book</span>
+<h3 class="text-title-sm font-title-sm font-bold text-on-surface">Căn cứ pháp lý đối chiếu</h3>
+</div>
+<span class="text-label-sm font-label-sm text-[#059669] bg-[#f0fdf4] px-2 py-0.5 rounded-full font-medium">Chính thức</span>
+</div>
+<div class="space-y-2 pt-1">
+<!-- Item 1 -->
+<a class="block p-2.5 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors border border-outline-variant/40" href="#">
+<div class="flex items-center justify-between">
+<span class="text-label-md font-label-md font-bold text-primary">Điều 135 &amp; Điều 152 - Luật Đất đai 2024</span>
+<span class="material-symbols-outlined text-outline text-[16px]">chevron_right</span>
+</div>
+<p class="text-body-sm font-body-sm text-outline mt-0.5">Quy định về cấp đổi Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất.</p>
+</a>
+<!-- Item 2 -->
+<a class="block p-2.5 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors border border-outline-variant/40" href="#">
+<div class="flex items-center justify-between">
+<span class="text-label-md font-label-md font-bold text-primary">Nghị định 101/2024/NĐ-CP của Chính phủ</span>
+<span class="material-symbols-outlined text-outline text-[16px]">chevron_right</span>
+</div>
+<p class="text-body-sm font-body-sm text-outline mt-0.5">Quy định về điều tra cơ bản đất đai; đăng ký, cấp Giấy chứng nhận quyền sử dụng đất và hệ thống thông tin đất đai.</p>
+</a>
+</div>
+</section>
+<!-- 7. Support & Utility Actions (Tiện ích hỗ trợ người dân) -->
+<section class="space-y-2.5">
+<div class="grid grid-cols-2 gap-2.5">
+<!-- AI Q&A Card -->
+<button class="p-3 bg-gradient-to-br from-[#00a896] to-[#006b5f] rounded-2xl text-left text-on-primary shadow-md hover:brightness-105 active:scale-95 transition-all" type="button">
+<div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-white text-[18px]">chat_spark</span>
+</div>
+<h4 class="text-label-md font-label-md font-bold text-white leading-tight">Hỏi AI về hồ sơ này</h4>
+<p class="text-[11px] text-white/80 mt-0.5">Giải đáp vướng mắc giấy tờ 24/7</p>
+</button>
+<!-- Lawyer / Specialist Contact Card -->
+<button class="p-3 bg-surface-container-lowest card-border rounded-2xl text-left hover:bg-surface-container-low active:scale-95 transition-all ambient-glow" type="button">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed/40 text-secondary flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-[18px]">support_agent</span>
+</div>
+<h4 class="text-label-md font-label-md font-bold text-on-surface leading-tight">Kết nối Luật sư tư vấn</h4>
+<p class="text-[11px] text-outline mt-0.5">Xác minh pháp lý hồ sơ đất đai</p>
+</button>
+</div>
+<!-- Save Procedure Followup -->
+<button class="w-full py-2.5 px-4 rounded-xl bg-surface-container-lowest border card-border flex items-center justify-center gap-2 text-primary font-label-lg font-bold hover:bg-[#e6fffa] transition-colors active:scale-95 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications_active</span>
+          Theo dõi tiến độ &amp; Nhận thông báo cập nhật
+        </button>
+</section>
+</main>
+<!-- 8. Shared Component: BottomNavBar -->
+<!-- Destination count: 4, Active: 'Thủ tục' (mapped exactly to label_texts[2]) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-gutter-sm h-16 max-w-md mx-auto bg-surface-container-lowest dark:bg-inverse-surface shadow-[0_-4px_20px_rgba(0,70,60,0.04)] backdrop-blur-md bg-opacity-95">
+<!-- Tab 1: Trang chủ -->
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant px-3 py-1 hover:text-primary dark:hover:text-primary-fixed transition-colors active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]">home</span>
+<span class="text-label-sm font-label-sm mt-0.5">Trang chủ</span>
+</a>
+<!-- Tab 2: Tra cứu -->
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant px-3 py-1 hover:text-primary dark:hover:text-primary-fixed transition-colors active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]">search</span>
+<span class="text-label-sm font-label-sm mt-0.5">Tra cứu</span>
+</a>
+<!-- Tab 3: Thủ tục (ACTIVE DESTINATION) -->
+<a class="flex flex-col items-center justify-center bg-primary-fixed/30 dark:bg-primary-container/40 text-primary dark:text-primary-fixed rounded-full px-3 py-1 font-semibold hover:text-primary dark:hover:text-primary-fixed transition-colors active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">description</span>
+<span class="text-label-sm font-label-sm mt-0.5">Thủ tục</span>
+</a>
+<!-- Tab 4: Cá nhân -->
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant px-3 py-1 hover:text-primary dark:hover:text-primary-fixed transition-colors active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]">person</span>
+<span class="text-label-sm font-label-sm mt-0.5">Cá nhân</span>
+</a>
+</nav>
+</div>
+<!-- Interactive script for checklist and micro-interactions -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Toggle checkboxes update visual feedback
+      const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+      checkboxes.forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          const textSpan = e.target.nextElementSibling;
+          if (e.target.checked) {
+            textSpan.classList.add('text-primary');
+          } else {
+            textSpan.classList.remove('text-primary');
+          }
+        });
+      });
+    });
+  </script>
+<script src="../assets/navigation.js" defer></script></body></html>

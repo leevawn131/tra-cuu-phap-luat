@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>VNeLaw - Quản lý hợp đồng &amp; Cảnh báo luật mới</title>
+<!-- Google Font: Be Vietnam Pro -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#ffffff",
+            "primary-container": "#00a896",
+            "surface-container-highest": "#d8e3fb",
+            "on-surface-variant": "#3c4946",
+            "inverse-surface": "#263143",
+            "on-secondary-fixed": "#001f24",
+            "surface-tint": "#006b5f",
+            "on-secondary-container": "#006d7b",
+            "outline": "#6c7a76",
+            "on-primary-fixed-variant": "#005047",
+            "primary-fixed-dim": "#59dbc7",
+            "on-tertiary": "#ffffff",
+            "primary-fixed": "#79f7e3",
+            "inverse-primary": "#59dbc7",
+            "tertiary-fixed-dim": "#bdcac1",
+            "surface-container": "#e7eeff",
+            "on-tertiary-fixed-variant": "#3e4943",
+            "secondary-fixed-dim": "#77d4e5",
+            "on-surface": "#111c2d",
+            "on-primary-container": "#00352e",
+            "on-tertiary-fixed": "#131e19",
+            "on-secondary-fixed-variant": "#004e59",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-container": "#25302b",
+            "secondary-container": "#92edff",
+            "tertiary-fixed": "#d9e6dd",
+            "tertiary-container": "#8c9891",
+            "on-primary-fixed": "#00201c",
+            "outline-variant": "#bbcac5",
+            "on-secondary": "#ffffff",
+            "on-error": "#ffffff",
+            "secondary-fixed": "#9eefff",
+            "surface-bright": "#f9f9ff",
+            "surface-container-low": "#f0f3ff",
+            "secondary": "#006876",
+            "background": "#f9f9ff",
+            "surface-variant": "#d8e3fb",
+            "tertiary": "#55615a",
+            "inverse-on-surface": "#ecf1ff",
+            "on-error-container": "#93000a",
+            "surface-dim": "#cfdaf2",
+            "error": "#ba1a1a",
+            "surface": "#f9f9ff",
+            "on-background": "#111c2d",
+            "error-container": "#ffdad6",
+            "surface-container-high": "#dee8ff",
+            "primary": "#006b5f"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "2xl": "1rem",
+            "3xl": "1.25rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "0.75rem",
+            "space-lg": "1rem",
+            "space-xl": "1.5rem",
+            "margin": "1rem",
+            "margin-lg": "1.25rem",
+            "gutter-sm": "0.75rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Be Vietnam Pro", "sans-serif"],
+            "label-lg": ["Be Vietnam Pro", "sans-serif"],
+            "body-md": ["Be Vietnam Pro", "sans-serif"],
+            "label-sm": ["Be Vietnam Pro", "sans-serif"],
+            "title-md": ["Be Vietnam Pro", "sans-serif"],
+            "title-sm": ["Be Vietnam Pro", "sans-serif"],
+            "body-sm": ["Be Vietnam Pro", "sans-serif"],
+            "headline-sm": ["Be Vietnam Pro", "sans-serif"],
+            "label-md": ["Be Vietnam Pro", "sans-serif"],
+            "headline-md": ["Be Vietnam Pro", "sans-serif"],
+            "headline-lg": ["Be Vietnam Pro", "sans-serif"],
+            "display-lg": ["Be Vietnam Pro", "sans-serif"]
+          },
+          "fontSize": {
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "title-sm": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Hide scrollbars for chips carousel */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface antialiased min-h-screen flex justify-center selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Mobile Container Shell (Standard 390px-430px responsive) -->
+<div class="w-full max-w-md bg-surface min-h-screen flex flex-col relative pb-28 shadow-xl">
+<!-- Top Status Bar & App Header -->
+<header class="sticky top-0 z-40 bg-surface-container-lowest/95 backdrop-blur-md shadow-sm transition-all">
+<!-- System Bar Mockup -->
+<div class="flex justify-between items-center px-5 pt-3 pb-1 text-on-surface text-[12px] font-semibold tracking-tight">
+<span>09:41</span>
+<div class="flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-[15px]" data-icon="signal_cellular_4_bar">signal_cellular_4_bar</span>
+<span class="material-symbols-outlined text-[15px]" data-icon="wifi">wifi</span>
+<span class="material-symbols-outlined text-[17px]" data-icon="battery_full">battery_full</span>
+</div>
+</div>
+<!-- App Bar Navigation -->
+<div class="flex justify-between items-center px-margin h-14">
+<div class="flex items-center space-x-2.5">
+<div class="relative cursor-pointer">
+<div class="w-9 h-9 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center text-primary font-bold text-sm">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="shield_person">shield_person</span>
+</div>
+<span class="absolute -bottom-0.5 -right-0.5 bg-primary-container text-white text-[8px] font-bold px-1 rounded-full border border-white">
+              VNeID 2
+            </span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm text-on-surface font-bold leading-tight">
+              Quản lý hợp đồng
+            </h1>
+<p class="font-body-sm text-body-sm text-outline text-[11px] leading-none">
+              Kho lưu trữ &amp; Rà soát pháp lý
+            </p>
+</div>
+</div>
+<div class="flex items-center space-x-1.5">
+<!-- Notification Bell with Alert Badge -->
+<button aria-label="Thông báo" class="relative p-2 rounded-full hover:bg-surface-container-low transition-colors text-on-surface-variant active:scale-95">
+<span class="material-symbols-outlined text-[22px]" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-error rounded-full ring-2 ring-white animate-pulse"></span>
+</button>
+<!-- Filter / Add Contract Action -->
+<button aria-label="Tùy chọn" class="p-2 rounded-full hover:bg-surface-container-low transition-colors text-primary active:scale-95">
+<span class="material-symbols-outlined text-[22px]" data-icon="tune">tune</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-margin space-y-4 pt-3">
+<!-- Dashboard Summary & Status Cards -->
+<section class="grid grid-cols-3 gap-2.5">
+<!-- Metric 1: Total -->
+<div class="bg-surface-container-lowest p-3 rounded-2xl border border-outline-variant/30 shadow-[0_4px_16px_-2px_rgba(0,168,150,0.06)] flex flex-col justify-between">
+<div class="flex items-center justify-between text-primary">
+<span class="material-symbols-outlined text-[20px]" data-icon="folder_managed">folder_managed</span>
+<span class="text-[10px] font-semibold bg-primary/10 text-primary px-1.5 py-0.5 rounded-full">Tổng số</span>
+</div>
+<div class="mt-2">
+<div class="font-headline-md text-headline-md font-bold text-on-surface">06</div>
+<div class="font-body-sm text-body-sm text-outline text-[11px] line-clamp-1">Hợp đồng</div>
+</div>
+</div>
+<!-- Metric 2: Alert (Prominent Amber/Red) -->
+<div class="bg-gradient-to-br from-amber-50 to-orange-50/60 p-3 rounded-2xl border border-amber-300/60 shadow-[0_4px_16px_-2px_rgba(245,158,11,0.12)] flex flex-col justify-between relative overflow-hidden">
+<div class="absolute -right-3 -bottom-3 text-amber-200/40 pointer-events-none">
+<span class="material-symbols-outlined text-5xl" data-icon="warning">warning</span>
+</div>
+<div class="flex items-center justify-between text-amber-700">
+<span class="material-symbols-outlined text-[20px]" data-icon="gavel">gavel</span>
+<span class="text-[10px] font-bold bg-amber-200/80 text-amber-900 px-1.5 py-0.5 rounded-full flex items-center gap-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-600 animate-ping"></span>
+              Cần xử lý
+            </span>
+</div>
+<div class="mt-2 z-10">
+<div class="font-headline-md text-headline-md font-bold text-amber-800">01</div>
+<div class="font-body-sm text-body-sm text-amber-900 text-[11px] line-clamp-1 font-medium">Luật mới ảnh hưởng</div>
+</div>
+</div>
+<!-- Metric 3: Expiring / Payment due -->
+<div class="bg-surface-container-lowest p-3 rounded-2xl border border-outline-variant/30 shadow-[0_4px_16px_-2px_rgba(0,168,150,0.06)] flex flex-col justify-between">
+<div class="flex items-center justify-between text-secondary">
+<span class="material-symbols-outlined text-[20px]" data-icon="event_upcoming">event_upcoming</span>
+<span class="text-[10px] font-semibold bg-secondary-container/40 text-on-secondary-container px-1.5 py-0.5 rounded-full">Sắp tới hạn</span>
+</div>
+<div class="mt-2">
+<div class="font-headline-md text-headline-md font-bold text-on-surface">02</div>
+<div class="font-body-sm text-body-sm text-outline text-[11px] line-clamp-1">Gia hạn / Nộp tiền</div>
+</div>
+</div>
+</section>
+<!-- Search Input Field with Voice & OCR Scan Quick Action -->
+<section class="relative">
+<div class="relative flex items-center">
+<span class="absolute left-3.5 text-secondary material-symbols-outlined text-[20px]" data-icon="search">search</span>
+<input class="w-full pl-10 pr-20 py-2.5 bg-surface-container-lowest border border-outline-variant/50 rounded-xl font-body-md text-body-md text-on-surface placeholder:text-outline text-sm shadow-sm focus:outline-none focus:border-primary-container focus:ring-4 focus:ring-primary-container/15 transition-all" placeholder="Tìm tên hợp đồng, đối tác, số hiệu..." type="text"/>
+<div class="absolute right-2 flex items-center space-x-1 text-secondary">
+<button aria-label="Tìm kiếm giọng nói" class="p-1 hover:text-primary transition-colors active:scale-90">
+<span class="material-symbols-outlined text-[19px]" data-icon="mic">mic</span>
+</button>
+<span class="text-outline-variant">|</span>
+<button aria-label="Quét OCR tài liệu" class="p-1 hover:text-primary transition-colors active:scale-90">
+<span class="material-symbols-outlined text-[19px]" data-icon="document_scanner">document_scanner</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Filter & Category Chips Carousel -->
+<section class="overflow-x-auto no-scrollbar flex space-x-2 -mx-margin px-margin py-0.5">
+<button class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-title-sm font-semibold bg-primary-fixed/40 border border-primary text-primary flex items-center space-x-1 shadow-sm">
+<span>Tất cả</span>
+<span class="ml-1 bg-primary text-white text-[10px] px-1.5 py-0.2 rounded-full">6</span>
+</button>
+<button class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-amber-50 border border-amber-300 text-amber-800 flex items-center space-x-1 hover:bg-amber-100 transition-colors">
+<span class="material-symbols-outlined text-[14px] text-amber-600" data-icon="error">error</span>
+<span>Có cảnh báo luật</span>
+<span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
+</button>
+<button class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-surface-container-lowest border border-outline-variant/60 text-on-surface-variant hover:border-primary/50 transition-colors">
+<span>Sắp hết hạn</span>
+</button>
+<button class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-surface-container-lowest border border-outline-variant/60 text-on-surface-variant hover:border-primary/50 transition-colors">
+<span>Nhà đất &amp; Thuê</span>
+</button>
+<button class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-surface-container-lowest border border-outline-variant/60 text-on-surface-variant hover:border-primary/50 transition-colors">
+<span>Lao động</span>
+</button>
+<button class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-surface-container-lowest border border-outline-variant/60 text-on-surface-variant hover:border-primary/50 transition-colors">
+<span>Kinh doanh (SME)</span>
+</button>
+</section>
+<!-- CRITICAL SECTION 5.3: CẢNH BÁO PHÁP LUẬT MỚI ẢNH HƯỞNG HỢP ĐỒNG -->
+<section class="space-y-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-amber-600 text-[20px]" data-icon="notification_important">notification_important</span>
+<h2 class="font-title-md text-title-md text-on-surface font-bold">
+              Cảnh báo pháp luật mới (Mục 5.3)
+            </h2>
+</div>
+<span class="text-[11px] font-label-md text-primary font-semibold cursor-pointer hover:underline">
+            Chi tiết AI phân tích
+          </span>
+</div>
+<!-- High-Impact Alert Card -->
+<div class="relative bg-gradient-to-b from-[#FFFDF9] to-[#FFF8F0] rounded-2xl border-2 border-amber-300/70 p-4 shadow-[0_8px_20px_-4px_rgba(217,119,6,0.12)]">
+<!-- Top Badge & Timestamp -->
+<div class="flex items-center justify-between pb-2 mb-2 border-b border-amber-100">
+<div class="flex items-center space-x-1.5">
+<span class="bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px] text-amber-700" data-icon="gavel">gavel</span>
+                Thông tư 05/2024/TT-BXD
+              </span>
+<span class="bg-red-50 text-error border border-red-200 text-[10px] font-bold px-1.5 py-0.5 rounded-md">
+                Cần rà soát
+              </span>
+</div>
+<span class="text-[11px] text-outline font-body-sm flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px]" data-icon="schedule">schedule</span>
+              2 ngày trước
+            </span>
+</div>
+<!-- Alert Headline -->
+<h3 class="font-title-sm text-title-sm text-on-surface font-bold text-amber-950 mb-1.5 leading-snug">
+            Ảnh hưởng trực tiếp đến Hợp đồng thuê chung cư mini Mễ Trì
+          </h3>
+<!-- Impact Explanation Text -->
+<p class="font-body-sm text-body-sm text-on-surface-variant text-[12px] leading-relaxed mb-3">
+            Quy định mới về định mức khung giá điện nước kinh doanh sinh hoạt và tiêu chuẩn an toàn PCCC nhà ở nhiều tầng khiến <strong class="text-amber-900 font-semibold">Điều 4 (Giá dịch vụ)</strong> &amp; <strong class="text-amber-900 font-semibold">Điều 7 (Nghĩa vụ an toàn)</strong> có nguy cơ vô hiệu một phần.
+          </p>
+<!-- Affected Clauses Pill tags -->
+<div class="flex flex-wrap gap-1.5 mb-3.5">
+<span class="text-[11px] bg-white border border-amber-200 text-amber-900 font-medium px-2 py-0.5 rounded-lg flex items-center gap-1 shadow-2xs">
+<span class="material-symbols-outlined text-[13px] text-amber-600" data-icon="warning_amber">warning_amber</span>
+              Khoản 4.2: Phụ thu tiền điện vượt khung
+            </span>
+<span class="text-[11px] bg-white border border-amber-200 text-amber-900 font-medium px-2 py-0.5 rounded-lg flex items-center gap-1 shadow-2xs">
+<span class="material-symbols-outlined text-[13px] text-amber-600" data-icon="local_fire_department">local_fire_department</span>
+              Khoản 7.1: Trách nhiệm lối thoát hiểm
+            </span>
+</div>
+<!-- Quick Action Buttons -->
+<div class="grid grid-cols-2 gap-2 pt-1">
+<button class="w-full py-2 px-2.5 rounded-xl border border-amber-400 bg-white text-amber-900 hover:bg-amber-50 font-label-md text-[12px] font-semibold flex items-center justify-center space-x-1 transition-all active:scale-95 shadow-xs">
+<span class="material-symbols-outlined text-[16px] text-amber-700" data-icon="visibility">visibility</span>
+<span>So chiếu điều khoản</span>
+</button>
+<button class="w-full py-2 px-2.5 rounded-xl bg-gradient-to-r from-primary-container to-primary text-white hover:brightness-105 font-label-md text-[12px] font-semibold flex items-center justify-center space-x-1 transition-all active:scale-95 shadow-sm">
+<span class="material-symbols-outlined text-[16px]" data-icon="auto_awesome">auto_awesome</span>
+<span>Tạo phụ lục với AI</span>
+</button>
+</div>
+</div>
+</section>
+<!-- SECTION 5.5: DANH SÁCH HỢP ĐỒNG ĐANG QUẢN LÝ & NHẮC HẠN -->
+<section class="space-y-3 pt-1">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="description">description</span>
+<h2 class="font-title-md text-title-md text-on-surface font-bold">
+              Danh sách theo dõi &amp; Nhắc hạn
+            </h2>
+</div>
+<span class="text-[11px] font-body-sm text-outline">
+            Cập nhật tức thời
+          </span>
+</div>
+<!-- CONTRACT CARD 1: Thuê Căn Hộ (Has Warning & Payment Upcoming) -->
+<article class="bg-surface-container-lowest rounded-2xl p-3.5 border border-outline-variant/40 shadow-[0_4px_16px_-2px_rgba(0,168,150,0.06)] hover:border-primary-container/40 transition-all">
+<div class="flex items-start justify-between gap-2 mb-2">
+<div class="space-y-1">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px] text-amber-600" data-icon="warning">warning</span>
+                  Có cảnh báo luật mới
+                </span>
+<span class="bg-surface-container-low text-secondary text-[10px] font-semibold px-2 py-0.5 rounded-full">
+                  Nhà ở &amp; Thuê
+                </span>
+</div>
+<h3 class="font-title-sm text-title-sm text-on-surface font-bold leading-tight">
+                Hợp đồng thuê căn hộ Masteri Thảo Điền
+              </h3>
+<p class="font-body-sm text-body-sm text-outline text-[12px]">
+                Số HĐ: HD- thuê/2023/118-TĐ • Bên cho thuê: Nguyễn Thành Long
+              </p>
+</div>
+<button aria-label="Tùy chọn menu" class="text-outline hover:text-on-surface p-1 rounded-full active:scale-90">
+<span class="material-symbols-outlined text-[20px]" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+<!-- Schedule & Milestone Tracker Box -->
+<div class="bg-surface-container-low/70 rounded-xl p-2.5 mb-3 grid grid-cols-2 gap-2 text-[12px] border border-surface-container">
+<div class="flex items-start space-x-1.5">
+<span class="material-symbols-outlined text-secondary text-[16px] mt-0.5" data-icon="hourglass_top">hourglass_top</span>
+<div>
+<span class="text-outline text-[10px] block font-medium">Thời hạn hợp đồng</span>
+<span class="text-on-surface font-bold text-error">Còn 24 ngày</span>
+<span class="text-outline text-[10px] block">(Hết hạn: 15/11/2026)</span>
+</div>
+</div>
+<div class="flex items-start space-x-1.5 border-l border-outline-variant/30 pl-2">
+<span class="material-symbols-outlined text-primary text-[16px] mt-0.5" data-icon="payments">payments</span>
+<div>
+<span class="text-outline text-[10px] block font-medium">Kỳ thanh toán tới</span>
+<span class="text-on-surface font-bold text-primary">18.000.000 đ</span>
+<span class="text-outline text-[10px] block">Đáo hạn 05/11/2026</span>
+</div>
+</div>
+</div>
+<!-- Action Footers -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center space-x-1 text-amber-700 text-[11px] font-medium">
+<span class="material-symbols-outlined text-[14px]" data-icon="bolt">bolt</span>
+<span>TT 05/2024/TT-BXD</span>
+</div>
+<div class="flex items-center space-x-2">
+<button class="px-2.5 py-1 rounded-lg text-xs font-semibold text-amber-900 bg-amber-100 hover:bg-amber-200 transition-colors active:scale-95 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="gavel">gavel</span>
+                Rà soát luật
+              </button>
+<button class="px-3 py-1 rounded-lg text-xs font-semibold text-primary bg-primary-fixed/40 hover:bg-primary-fixed/60 transition-colors active:scale-95">
+                Chi tiết
+              </button>
+</div>
+</div>
+</article>
+<!-- CONTRACT CARD 2: Lao Động Xác Định Thời Hạn (Safe state) -->
+<article class="bg-surface-container-lowest rounded-2xl p-3.5 border border-outline-variant/40 shadow-[0_4px_16px_-2px_rgba(0,168,150,0.06)] hover:border-primary-container/40 transition-all">
+<div class="flex items-start justify-between gap-2 mb-2">
+<div class="space-y-1">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px] text-emerald-600" data-icon="verified_user">verified_user</span>
+                  Pháp lý an toàn (Chuẩn BLLĐ 2019)
+                </span>
+<span class="bg-surface-container-low text-secondary text-[10px] font-semibold px-2 py-0.5 rounded-full">
+                  Lao động &amp; Việc làm
+                </span>
+</div>
+<h3 class="font-title-sm text-title-sm text-on-surface font-bold leading-tight">
+                Hợp đồng thử việc &amp; Lao động thời hạn 24T
+              </h3>
+<p class="font-body-sm text-body-sm text-outline text-[12px]">
+                Công ty TNHH Công Nghệ Alpha • Vị trí: Senior Frontend
+              </p>
+</div>
+<button aria-label="Tùy chọn menu" class="text-outline hover:text-on-surface p-1 rounded-full active:scale-90">
+<span class="material-symbols-outlined text-[20px]" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+<!-- Alert Note & Safe Info -->
+<div class="bg-[#F0FDF4] rounded-xl p-2.5 mb-3 flex items-center justify-between text-[12px] border border-emerald-200/60">
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-emerald-700 text-[18px]" data-icon="alarm">alarm</span>
+<div>
+<span class="text-emerald-950 font-semibold block">Đáo hạn sau 45 ngày (15/12/2026)</span>
+<span class="text-emerald-800 text-[11px]">Đã đặt lịch nhắc thông báo ký chính thức trước 15 ngày</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-emerald-600 text-[18px]" data-icon="check_circle">check_circle</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="text-outline text-[11px] flex items-center gap-1 font-body-sm">
+<span class="material-symbols-outlined text-[14px]" data-icon="lock">lock</span>
+              Bảo lưu điện tử VNeID
+            </span>
+<div class="flex items-center space-x-2">
+<button class="px-3 py-1 rounded-lg text-xs font-semibold text-outline hover:text-primary transition-colors active:scale-95">
+                Xem bản sao lưu
+              </button>
+<button class="px-3 py-1 rounded-lg text-xs font-semibold text-primary bg-primary-fixed/40 hover:bg-primary-fixed/60 transition-colors active:scale-95">
+                Chi tiết
+              </button>
+</div>
+</div>
+</article>
+<!-- CONTRACT CARD 3: Đặt Cọc Mua Bán BĐS Hình Thành Tương Lai -->
+<article class="bg-surface-container-lowest rounded-2xl p-3.5 border border-outline-variant/40 shadow-[0_4px_16px_-2px_rgba(0,168,150,0.06)] hover:border-primary-container/40 transition-all">
+<div class="flex items-start justify-between gap-2 mb-2">
+<div class="space-y-1">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="bg-blue-50 border border-blue-200 text-blue-800 text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px] text-blue-600" data-icon="policy">policy</span>
+                  Đã cập nhật Luật Đất đai 2024
+                </span>
+<span class="bg-surface-container-low text-secondary text-[10px] font-semibold px-2 py-0.5 rounded-full">
+                  Bất động sản
+                </span>
+</div>
+<h3 class="font-title-sm text-title-sm text-on-surface font-bold leading-tight">
+                Hợp đồng đặt cọc mua bán căn hộ The Matrix
+              </h3>
+<p class="font-body-sm text-body-sm text-outline text-[12px]">
+                Mã lô: TM2-1804 • Chủ đầu tư: CTCP Đầu tư BĐS MIK
+              </p>
+</div>
+<button aria-label="Tùy chọn menu" class="text-outline hover:text-on-surface p-1 rounded-full active:scale-90">
+<span class="material-symbols-outlined text-[20px]" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+<div class="flex items-center justify-between text-[12px] py-1 border-t border-b border-surface-container/60 mb-2">
+<span class="text-outline">Hạn thanh toán đợt 2 (10%):</span>
+<span class="font-bold text-on-surface text-secondary">20/12/2026 (350.000.000 đ)</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="text-[11px] text-secondary font-medium flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]" data-icon="verified">verified</span>
+              Chứng thực số cấp bởi Bộ Xây Dựng
+            </span>
+<button class="px-3 py-1 rounded-lg text-xs font-semibold text-primary bg-primary-fixed/40 hover:bg-primary-fixed/60 transition-colors active:scale-95">
+              Chi tiết
+            </button>
+</div>
+</article>
+<!-- CONTRACT CARD 4: Dịch Vụ Tư Vấn & Hợp Tác BCC (SME) -->
+<article class="bg-surface-container-lowest rounded-2xl p-3.5 border border-outline-variant/40 shadow-[0_4px_16px_-2px_rgba(0,168,150,0.06)] hover:border-primary-container/40 transition-all">
+<div class="flex items-start justify-between gap-2 mb-1.5">
+<div class="space-y-1">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                  Đang hiệu lực
+                </span>
+<span class="bg-surface-container-low text-secondary text-[10px] font-semibold px-2 py-0.5 rounded-full">
+                  Kinh doanh &amp; SME
+                </span>
+</div>
+<h3 class="font-title-sm text-title-sm text-on-surface font-bold leading-tight">
+                Hợp đồng dịch vụ tư vấn giải pháp &amp; BCC
+              </h3>
+<p class="font-body-sm text-body-sm text-outline text-[12px]">
+                Đối tác liên danh: Công ty Cổ phần Công nghệ SmartData
+              </p>
+</div>
+<button aria-label="Tùy chọn menu" class="text-outline hover:text-on-surface p-1 rounded-full active:scale-90">
+<span class="material-symbols-outlined text-[20px]" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+<div class="flex items-center justify-between pt-2">
+<span class="text-[11px] text-outline font-body-sm">
+              Định kỳ nghiệm thu: 30/11 hàng quý
+            </span>
+<button class="px-3 py-1 rounded-lg text-xs font-semibold text-primary bg-primary-fixed/40 hover:bg-primary-fixed/60 transition-colors active:scale-95">
+              Chi tiết
+            </button>
+</div>
+</article>
+</section>
+<!-- SECTION 7.4: TIỆN ÍCH TẢI LÊN & BẢO MẬT PHÁP LÝ SỐ -->
+<section class="space-y-3 pt-2">
+<!-- Prominent Upload & Scanner CTA Button -->
+<div class="bg-gradient-to-r from-primary to-secondary p-[1px] rounded-2xl shadow-md">
+<button class="w-full bg-surface-container-lowest hover:bg-surface-container-low/40 rounded-[15px] p-4 flex items-center justify-between transition-all active:scale-[0.99] text-left">
+<div class="flex items-center space-x-3.5">
+<div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-2xl" data-icon="cloud_upload">cloud_upload</span>
+</div>
+<div>
+<h4 class="font-title-sm text-title-sm font-bold text-on-surface leading-tight">
+                  Tải lên hoặc Quét hợp đồng mới
+                </h4>
+<p class="font-body-sm text-body-sm text-outline text-[11px] mt-0.5">
+                  Tự động bóc tách điều khoản, hỗ trợ PDF, DOCX, Ảnh chụp OCR
+                </p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-[24px]" data-icon="add_circle">add_circle</span>
+</button>
+</div>
+<!-- Security & Legal Compliance Badge (Mục 7.4) -->
+<div class="bg-surface-container-low/60 rounded-xl p-3 border border-outline-variant/30 flex items-start space-x-2.5">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5" data-icon="verified_user">verified_user</span>
+<div class="text-[11px] leading-relaxed text-on-surface-variant">
+<span class="font-bold text-on-surface">Bảo mật cấp Nhà nước:</span> 
+            Dữ liệu được mã hóa đầu cuối AES-256. Thông tin danh tính cá nhân và bí mật kinh doanh được tự động ẩn danh hóa tuân thủ nghiêm ngặt <strong>Nghị định 13/2023/NĐ-CP</strong> về Bảo vệ dữ liệu cá nhân.
+          </div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Mandatory Shell Component Anchor) -->
+<!-- Destination count: 5 (Standard VNeLaw Shell: Trang chủ, Tra cứu, Hợp đồng [Active], Thủ tục, Cá nhân) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-gutter-sm h-16 max-w-md mx-auto bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_-4px_20px_rgba(0,70,60,0.05)] border-none">
+<!-- Tab 1: Trang chủ -->
+<a class="flex flex-col items-center justify-center text-outline px-3 py-1 hover:text-primary transition-colors active:scale-95" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm text-[10px] mt-0.5 font-medium">Trang chủ</span>
+</a>
+<!-- Tab 2: Tra cứu -->
+<a class="flex flex-col items-center justify-center text-outline px-3 py-1 hover:text-primary transition-colors active:scale-95" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="search">search</span>
+<span class="font-label-sm text-label-sm text-[10px] mt-0.5 font-medium">Tra cứu</span>
+</a>
+<!-- Tab 3: Hợp đồng (ACTIVE CURRENT DESTINATION) -->
+<a class="flex flex-col items-center justify-center bg-primary-fixed/40 text-primary rounded-full px-4 py-1.5 font-semibold active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="contract">contract</span>
+<span class="font-label-sm text-label-sm text-[10px] mt-0.5 font-bold">Hợp đồng</span>
+</a>
+<!-- Tab 4: Thủ tục -->
+<a class="flex flex-col items-center justify-center text-outline px-3 py-1 hover:text-primary transition-colors active:scale-95" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="description">description</span>
+<span class="font-label-sm text-label-sm text-[10px] mt-0.5 font-medium">Thủ tục</span>
+</a>
+<!-- Tab 5: Cá nhân -->
+<a class="flex flex-col items-center justify-center text-outline px-3 py-1 hover:text-primary transition-colors active:scale-95" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm text-[10px] mt-0.5 font-medium">Cá nhân</span>
+</a>
+</nav>
+</div>
+<script src="../assets/navigation.js" defer></script></body></html>

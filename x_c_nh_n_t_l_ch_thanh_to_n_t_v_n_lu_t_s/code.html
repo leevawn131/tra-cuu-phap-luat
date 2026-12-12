@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Xác nhận đặt lịch &amp; Thanh toán - VNeLaw</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background": "#f9f9ff",
+            "surface-variant": "#d8e3fb",
+            "primary-fixed-dim": "#59dbc7",
+            "surface-container-highest": "#d8e3fb",
+            "on-surface": "#111c2d",
+            "on-surface-variant": "#3c4946",
+            "tertiary-fixed-dim": "#bdcac1",
+            "surface-container-high": "#dee8ff",
+            "on-error-container": "#93000a",
+            "primary-container": "#00a896",
+            "inverse-surface": "#263143",
+            "surface": "#f9f9ff",
+            "on-primary-fixed-variant": "#005047",
+            "on-background": "#111c2d",
+            "on-primary-fixed": "#00201c",
+            "secondary-fixed": "#9eefff",
+            "surface-bright": "#f9f9ff",
+            "on-secondary-fixed": "#001f24",
+            "on-tertiary-fixed-variant": "#3e4943",
+            "on-secondary-container": "#006d7b",
+            "tertiary-fixed": "#d9e6dd",
+            "primary-fixed": "#79f7e3",
+            "tertiary-container": "#8c9891",
+            "inverse-on-surface": "#ecf1ff",
+            "on-tertiary-fixed": "#131e19",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#004e59",
+            "on-error": "#ffffff",
+            "secondary-fixed-dim": "#77d4e5",
+            "outline": "#6c7a76",
+            "secondary": "#006876",
+            "surface-container-lowest": "#ffffff",
+            "error": "#ba1a1a",
+            "on-primary": "#ffffff",
+            "surface-dim": "#cfdaf2",
+            "on-secondary": "#ffffff",
+            "on-tertiary-container": "#25302b",
+            "primary": "#006b5f",
+            "secondary-container": "#92edff",
+            "outline-variant": "#bbcac5",
+            "on-primary-container": "#00352e",
+            "surface-container-low": "#f0f3ff",
+            "surface-container": "#e7eeff",
+            "surface-tint": "#006b5f",
+            "on-tertiary": "#ffffff",
+            "inverse-primary": "#59dbc7",
+            "tertiary": "#55615a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin-lg": "1.25rem",
+            "space-xs": "0.25rem",
+            "gutter-sm": "0.75rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1rem",
+            "margin": "1rem",
+            "space-xl": "1.5rem",
+            "space-md": "0.75rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "body-md": ["Be Vietnam Pro", "sans-serif"],
+            "headline-md": ["Be Vietnam Pro", "sans-serif"],
+            "title-md": ["Be Vietnam Pro", "sans-serif"],
+            "headline-sm": ["Be Vietnam Pro", "sans-serif"],
+            "body-lg": ["Be Vietnam Pro", "sans-serif"],
+            "display-lg": ["Be Vietnam Pro", "sans-serif"],
+            "title-sm": ["Be Vietnam Pro", "sans-serif"],
+            "headline-lg": ["Be Vietnam Pro", "sans-serif"],
+            "label-md": ["Be Vietnam Pro", "sans-serif"],
+            "label-lg": ["Be Vietnam Pro", "sans-serif"],
+            "body-sm": ["Be Vietnam Pro", "sans-serif"],
+            "label-sm": ["Be Vietnam Pro", "sans-serif"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "title-sm": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      line-height: 1;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    /* Smooth card shadow token matching style guidance */
+    .civic-card-shadow {
+      box-shadow: 0 4px 16px -2px rgba(0, 168, 150, 0.06);
+    }
+    .civic-modal-shadow {
+      box-shadow: 0 10px 25px -5px rgba(2, 128, 144, 0.12);
+    }
+    .civic-bottom-shadow {
+      box-shadow: 0 -4px 20px rgba(0, 70, 60, 0.05);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface antialiased min-h-screen flex justify-center selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Mobile Device Canvas Wrapper (360px-430px optimal, max-w-md) -->
+<div class="w-full max-w-md bg-background min-h-screen flex flex-col pb-28 relative shadow-2xl">
+<!-- TOP APP BAR (Transactional flow: Back + Title + Help icon, shell navigation rules applied) -->
+<header class="sticky top-0 z-40 bg-surface-container-lowest/95 backdrop-blur-md px-margin py-3 shadow-sm flex items-center justify-between transition-colors">
+<button aria-label="Quay lại" class="w-10 h-10 -ml-2 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container-low active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-primary text-[24px]">arrow_back</span>
+</button>
+<div class="flex-1 text-center px-2">
+<h1 class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tight truncate">
+          Xác nhận &amp; Thanh toán
+        </h1>
+</div>
+<button aria-label="Trợ giúp bảo mật" class="w-10 h-10 -mr-2 rounded-full flex items-center justify-center text-primary hover:bg-surface-container-low active:scale-95 transition-all" title="Bảo mật tư vấn AES-256" type="button">
+<span class="material-symbols-outlined text-primary text-[22px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</button>
+</header>
+<!-- STEP PROGRESS TRACKER -->
+<section class="bg-surface-container-lowest px-margin pt-2 pb-4 border-b border-surface-container-low">
+<div class="flex items-center justify-between relative">
+<!-- Connecting Line Track -->
+<div class="absolute left-6 right-6 top-3.5 h-[2px] bg-outline-variant/30 -z-0">
+<div class="h-full bg-primary w-1/2 rounded-full transition-all duration-500"></div>
+</div>
+<!-- Step 1: Chọn lịch (Done) -->
+<div class="flex flex-col items-center relative z-10">
+<div class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-xs ring-4 ring-surface-container-lowest">
+<span class="material-symbols-outlined text-sm">check</span>
+</div>
+<span class="mt-1.5 font-label-sm text-label-sm text-primary font-medium">Chọn lịch</span>
+</div>
+<!-- Step 2: Xác nhận & Thanh toán (Active) -->
+<div class="flex flex-col items-center relative z-10">
+<div class="w-7 h-7 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-xs shadow-md ring-4 ring-primary-fixed/40">
+            2
+          </div>
+<span class="mt-1.5 font-label-sm text-label-sm text-primary font-bold">Xác nhận &amp; Trả</span>
+</div>
+<!-- Step 3: Vào phòng tư vấn (Pending) -->
+<div class="flex flex-col items-center relative z-10 opacity-60">
+<div class="w-7 h-7 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center font-bold text-xs ring-4 ring-surface-container-lowest">
+            3
+          </div>
+<span class="mt-1.5 font-label-sm text-label-sm text-on-surface-variant font-medium">Vào phòng gọi</span>
+</div>
+</div>
+</section>
+<!-- MAIN SCROLLABLE CONTENT CANVAS -->
+<main class="flex-1 px-margin py- space-y-4">
+<!-- 1. SESSION SUMMARY CARD (Bento Style with Identity Verification) -->
+<section class="mt-3 bg-surface-container-lowest rounded-xl p-4 civic-card-shadow border border-primary/10 relative overflow-hidden">
+<!-- Ambient Aqua Glow Deco -->
+<div class="absolute -right-12 -top-12 w-32 h-32 bg-primary-fixed/25 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex items-start justify-between gap-3 border-b border-surface-container-low pb-3.5">
+<div class="flex gap-3 items-center">
+<div class="relative">
+<img class="w-14 h-14 rounded-full object-cover ring-2 ring-primary/20 shadow-sm" data-alt="Chân dung Thạc sĩ Luật sư Nguyễn Văn Bình trong trang phục vest công sở lịch thiệp, phong thái tự tin và đáng tin cậy, chụp trong không gian phòng làm việc luật sư hiện đại với tủ sách pháp luật tinh tế. Ánh sáng tự nhiên mềm mại, tông màu mát mẻ hài hòa chuẩn phong cách công nghệ pháp lý VNeLaw." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIM1jxrSMRVym46uR8pX3nwCQ4sTGiBRP1DTaaICmSLiBvXNlOTR-TrWb9lI1Yr_Z0JiQSndaezhUB9zXUPMeNC680XOdaq5KjdbhFuMtUMPfmmPgbHmMYR9kYwKiqpDVPOAOWln4mMhguXqDECw08hYb4Ns9LGLiKEX7JDEq_eEALyun4J67WVNbgt0xe2CunCfFNANi_bqpWQ82dS4ZIVt2XtSHNPrRg_IuC0IZ6"/>
+<span class="absolute -bottom-1 -right-1 bg-surface-container-lowest rounded-full p-0.5" title="Đã xác thực danh tính Bộ Tư Pháp">
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<h3 class="font-title-md text-title-md text-on-surface font-bold leading-tight">ThS. LS. Nguyễn Văn Bình</h3>
+</div>
+<p class="font-body-sm text-body-sm text-outline mt-0.5">Đoàn Luật sư TP. Hà Nội • Thẻ số 0108/LS-HN</p>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 mt-1 rounded-full bg-primary-fixed/30 text-on-primary-fixed-variant text-[11px] font-medium">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">gavel</span>
+                Chứng thực tư vấn VNeLaw
+              </span>
+</div>
+</div>
+<button class="text-primary hover:text-on-primary-fixed-variant font-label-md text-label-md font-semibold px-2 py-1 rounded-lg hover:bg-surface-container-low active:scale-95 transition-all" type="button">
+            Thay đổi
+          </button>
+</div>
+<!-- Appointment Key Metadata Grid -->
+<div class="pt-3.5 space-y-2.5">
+<!-- Format & Encryption -->
+<div class="flex items-center gap-3 text-on-surface">
+<div class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">videocam</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="font-label-md text-label-md text-outline">Hình thức làm việc</div>
+<div class="font-body-md text-body-md font-semibold text-on-surface truncate flex items-center gap-1.5">
+                Video Call riêng tư 
+                <span class="text-[10px] font-medium px-1.5 py-0.5 bg-emerald-50 text-emerald-700 rounded border border-emerald-200">E2EE AES-256</span>
+</div>
+</div>
+</div>
+<!-- Date & Time -->
+<div class="flex items-center gap-3 text-on-surface">
+<div class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="font-label-md text-label-md text-outline">Thời gian tư vấn</div>
+<div class="font-body-md text-body-md font-semibold text-on-surface">
+                15:00 - 15:30 • Thứ Năm, 24/10/2024
+              </div>
+</div>
+</div>
+<!-- Subject & Encrypted Attachment -->
+<div class="flex items-start gap-3 text-on-surface pt-1 border-t border-dashed border-outline-variant/40">
+<div class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-primary flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">folder_open</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="font-label-md text-label-md text-outline">Lĩnh vực &amp; Hồ sơ vụ việc</div>
+<div class="font-title-sm text-title-sm font-semibold text-on-surface">
+                Tranh chấp Đất đai &amp; Nhà ở
+              </div>
+<!-- Encrypted Attached File Badge -->
+<div class="mt-1.5 flex items-center gap-2 p-2 bg-surface rounded-lg border border-surface-container-highest">
+<span class="material-symbols-outlined text-rose-500 text-[18px]">picture_as_pdf</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate font-medium flex-1">Hop-dong-dat-coc-can-ho.pdf</span>
+<span class="material-symbols-outlined text-primary text-[16px]" title="Tệp đã được mã hóa lưu ký bảo mật">lock</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. VOUCHER & LEGAL AID SUPPORT CARD -->
+<section class="bg-surface-container-lowest rounded-xl p-4 civic-card-shadow border border-primary/10">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[20px]">local_activity</span>
+<h3 class="font-title-md text-title-md font-bold text-on-surface">Mã ưu đãi / Hỗ trợ tư pháp</h3>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Áp dụng 1 mã</span>
+</div>
+<div class="relative mt-2">
+<div class="flex gap-2">
+<div class="relative flex-1">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-primary">
+<span class="material-symbols-outlined text-[18px]">confirmation_number</span>
+</span>
+<input class="w-full bg-surface-container-low/70 border border-primary text-primary font-bold text-sm rounded-lg pl-9 pr-8 py-2.5 tracking-wider focus:outline-none focus:ring-2 focus:ring-primary/20" readonly="" type="text" value="VNELAW2024"/>
+<span class="absolute inset-y-0 right-0 pr-3 flex items-center text-primary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</span>
+</div>
+<button class="bg-surface-container-high text-primary hover:bg-primary-fixed/40 px-3.5 py-2.5 rounded-lg font-label-md text-label-md font-bold transition-colors" type="button">
+              Đổi mã
+            </button>
+</div>
+<!-- Applied Message -->
+<div class="mt-2 flex items-center gap-1.5 text-xs text-primary font-medium">
+<span class="material-symbols-outlined text-[15px]">verified</span>
+<span>Đã giảm <strong class="font-bold">50.000 đ</strong> từ Quỹ Trợ cấp Pháp lý VNeLaw 2024.</span>
+</div>
+</div>
+</section>
+<!-- 3. BILLING BREAKDOWN (Financial Itemization) -->
+<section class="bg-surface-container-lowest rounded-xl p-4 civic-card-shadow border border-primary/10 space-y-2.5">
+<h3 class="font-title-md text-title-md font-bold text-on-surface mb-2 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[20px]">receipt_long</span>
+          Bảng kê thanh toán
+        </h3>
+<div class="flex justify-between items-center text-body-md font-body-md text-on-surface-variant">
+<span>Phí tư vấn luật sư (30 phút)</span>
+<span class="font-medium text-on-surface">300.000 đ</span>
+</div>
+<div class="flex justify-between items-center text-body-md font-body-md text-primary">
+<span class="flex items-center gap-1">
+            Ưu đãi trợ cấp (VNELAW2024)
+            <span class="px-1.5 py-0.2 bg-primary-fixed/40 text-[10px] rounded font-bold">-17%</span>
+</span>
+<span class="font-semibold">-50.000 đ</span>
+</div>
+<div class="flex justify-between items-center text-body-md font-body-md text-on-surface-variant">
+<span class="flex items-center gap-1" title="Bảo mật ghi nhận điện tử &amp; lưu trữ đám mây có giá trị pháp lý">
+            Phí nền tảng &amp; Lưu trữ biên bản điện tử
+            <span class="material-symbols-outlined text-outline text-[15px]">info</span>
+</span>
+<span class="text-emerald-600 font-medium">Miễn phí (0 đ)</span>
+</div>
+<div class="pt-3 border-t border-surface-container-highest flex justify-between items-baseline">
+<div>
+<div class="font-title-md text-title-md font-bold text-on-surface">Tổng tiền thanh toán</div>
+<div class="font-label-sm text-label-sm text-outline">Đã bao gồm thuế GTGT &amp; bảo hiểm dịch vụ</div>
+</div>
+<div class="text-right">
+<span class="font-headline-md text-headline-md font-bold text-primary">250.000 đ</span>
+</div>
+</div>
+</section>
+<!-- 4. PAYMENT METHODS ACCORDION / RADIO SELECTOR -->
+<section class="bg-surface-container-lowest rounded-xl p-4 civic-card-shadow border border-primary/10 space-y-3">
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md font-bold text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[20px]">account_balance_wallet</span>
+            Phương thức thanh toán
+          </h3>
+<span class="font-label-sm text-label-sm text-primary flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+            Bảo mật 256-bit
+          </span>
+</div>
+<div class="space-y-2.5">
+<!-- Option 1: VNeID / Dịch vụ công (Recommended - Selected) -->
+<label class="relative flex items-center gap-3 p-3 rounded-xl border-2 border-primary bg-primary-fixed/10 cursor-pointer transition-all">
+<input checked="" class="w-4 h-4 text-primary border-outline focus:ring-primary focus:ring-offset-0" name="payment_method" type="radio" value="vneid"/>
+<div class="w-9 h-9 rounded-lg bg-surface-container-lowest border border-outline-variant flex items-center justify-center flex-shrink-0 shadow-xs">
+<span class="material-symbols-outlined text-red-600 text-[24px]" style="font-variation-settings: 'FILL' 1;">shield_person</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-title-sm text-title-sm font-bold text-on-surface">Tài khoản VNeID / Cổng DVCQG</span>
+<span class="px-1.5 py-0.5 bg-primary text-on-primary text-[10px] font-bold rounded">Khuyên dùng</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Định danh điện tử mức 2 • Xác thực khuôn mặt</p>
+</div>
+</label>
+<!-- Option 2: VietQR / Chuyển khoản NAPAS 247 -->
+<label class="relative flex items-center gap-3 p-3 rounded-xl border border-surface-container-highest hover:border-primary/50 bg-surface cursor-pointer transition-all">
+<input class="w-4 h-4 text-primary border-outline focus:ring-primary focus:ring-offset-0" name="payment_method" type="radio" value="vietqr"/>
+<div class="w-9 h-9 rounded-lg bg-surface-container-lowest border border-outline-variant flex items-center justify-center flex-shrink-0 shadow-xs">
+<span class="material-symbols-outlined text-primary text-[22px]">qr_code_scanner</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-title-sm text-title-sm font-bold text-on-surface">Quét mã VietQR (Tất cả Ngân hàng)</span>
+<span class="px-1.5 py-0.5 bg-surface-container-highest text-on-surface-variant text-[10px] font-semibold rounded">NAPAS 24/7</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline truncate">Tự động điền số tiền và nội dung biên lai</p>
+</div>
+</label>
+<!-- Option 3: Ví Điện Tử (MoMo / ZaloPay / ShopeePay) -->
+<label class="relative flex items-center gap-3 p-3 rounded-xl border border-surface-container-highest hover:border-primary/50 bg-surface cursor-pointer transition-all">
+<input class="w-4 h-4 text-primary border-outline focus:ring-primary focus:ring-offset-0" name="payment_method" type="radio" value="ewallet"/>
+<div class="w-9 h-9 rounded-lg bg-surface-container-lowest border border-outline-variant flex items-center justify-center flex-shrink-0 shadow-xs">
+<span class="material-symbols-outlined text-pink-600 text-[22px]">wallet</span>
+</div>
+<div class="flex-1 min-w-0">
+<span class="font-title-sm text-title-sm font-bold text-on-surface">Ví điện tử MoMo / ZaloPay</span>
+<p class="font-body-sm text-body-sm text-outline truncate">Liên kết ví một chạm, miễn phí giao dịch</p>
+</div>
+</label>
+<!-- Option 4: Thẻ Quốc Tế (Visa / Mastercard) -->
+<label class="relative flex items-center gap-3 p-3 rounded-xl border border-surface-container-highest hover:border-primary/50 bg-surface cursor-pointer transition-all">
+<input class="w-4 h-4 text-primary border-outline focus:ring-primary focus:ring-offset-0" name="payment_method" type="radio" value="card"/>
+<div class="w-9 h-9 rounded-lg bg-surface-container-lowest border border-outline-variant flex items-center justify-center flex-shrink-0 shadow-xs">
+<span class="material-symbols-outlined text-blue-600 text-[22px]">credit_card</span>
+</div>
+<div class="flex-1 min-w-0">
+<span class="font-title-sm text-title-sm font-bold text-on-surface">Thẻ Quốc Tế (Visa, MasterCard, JCB)</span>
+<p class="font-body-sm text-body-sm text-outline truncate">Hỗ trợ 3D-Secure 2.0 chống gian lận</p>
+</div>
+</label>
+</div>
+</section>
+<!-- 5. TRUST & LEGAL GUARANTEE BANNER -->
+<section class="bg-gradient-to-br from-primary/5 to-surface-container-low rounded-xl p-3.5 border border-primary/20 space-y-2">
+<div class="flex items-center gap-2 text-primary font-bold text-title-sm font-title-sm">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">security</span>
+          Cam kết bảo hộ quyền lợi công dân
+        </div>
+<ul class="space-y-1.5 font-body-sm text-body-sm text-on-surface-variant">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-emerald-600 text-[16px] mt-0.5 flex-shrink-0">check_circle</span>
+<span><strong>Hoàn tiền 100%</strong> nếu hủy lịch trước 02 giờ hoặc kết nối gặp trục trặc kỹ thuật.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-emerald-600 text-[16px] mt-0.5 flex-shrink-0">check_circle</span>
+<span><strong>Biên bản tư vấn có chữ ký số</strong> lưu trữ tại mục "Hồ sơ của tôi" ngay sau phiên gọi.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-emerald-600 text-[16px] mt-0.5 flex-shrink-0">check_circle</span>
+<span>Bảo mật tuyệt đối theo <strong>Nghị định 13/2023/NĐ-CP</strong> và Quy tắc Đạo đức Luật sư.</span>
+</li>
+</ul>
+</section>
+<!-- Security Trust Footer Indicator -->
+<div class="py-2 text-center">
+<div class="inline-flex items-center gap-2 text-[11px] font-medium text-outline">
+<span class="material-symbols-outlined text-[15px] text-primary">verified_user</span>
+<span>Bảo trợ tư pháp bởi Bộ Tư Pháp &amp; Liên đoàn Luật sư Việt Nam</span>
+</div>
+</div>
+</main>
+<!-- 6. STICKY BOTTOM TRANSACTION CTA BAR -->
+<!-- Prohibiting top border line, using subtle shadow elevation per specification -->
+<div class="fixed bottom-0 left-0 w-full z-50 bg-surface-container-lowest/98 backdrop-blur-lg civic-bottom-shadow">
+<div class="max-w-md mx-auto px-margin py-3">
+<div class="flex items-center justify-between gap-4">
+<!-- Price summary -->
+<div>
+<div class="text-[11px] font-medium text-outline flex items-center gap-1">
+<span>Tổng thanh toán</span>
+<span class="line-through text-outline/80">300.000đ</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg text-headline-lg font-bold text-primary tracking-tight">250.000 đ</span>
+</div>
+</div>
+<!-- Main CTA Button -->
+<button class="flex-1 bg-primary hover:bg-on-primary-fixed-variant active:scale-95 text-on-primary font-bold text-title-md font-title-md py-3.5 px-4 rounded-xl shadow-lg shadow-primary/25 flex items-center justify-center gap-2 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">lock</span>
+<span>Thanh toán ngay</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+<!-- Tiny legal consent terms -->
+<p class="text-center font-label-sm text-label-sm text-outline mt-2 leading-none">
+          Bằng việc thanh toán, bạn đồng ý với <a class="text-primary underline hover:text-on-primary-fixed-variant" href="#">Điều khoản tư vấn VNeLaw</a>
+</p>
+</div>
+</div>
+</div>
+<!-- Interactive micro-feedback script for radio options -->
+<script>
+    document.querySelectorAll('input[name="payment_method"]').forEach((radio) => {
+      radio.addEventListener('change', (e) => {
+        document.querySelectorAll('label:has(input[name="payment_method"])').forEach((label) => {
+          label.classList.remove('border-primary', 'bg-primary-fixed/10');
+          label.classList.add('border-surface-container-highest', 'bg-surface');
+        });
+        const currentLabel = e.target.closest('label');
+        if (currentLabel) {
+          currentLabel.classList.remove('border-surface-container-highest', 'bg-surface');
+          currentLabel.classList.add('border-primary', 'bg-primary-fixed/10');
+        }
+      });
+    });
+  </script>
+<script src="../assets/navigation.js" defer></script></body></html>

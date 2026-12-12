@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VNeLaw - Công Cụ Tính Thuế &amp; Lệ Phí Pháp Lý</title>
+<!-- Material Symbols & Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-container": "#00352e",
+            "error": "#ba1a1a",
+            "inverse-primary": "#59dbc7",
+            "tertiary-fixed": "#d9e6dd",
+            "on-background": "#111c2d",
+            "surface-container": "#e7eeff",
+            "on-secondary": "#ffffff",
+            "tertiary-container": "#8c9891",
+            "primary-fixed": "#79f7e3",
+            "on-tertiary-fixed-variant": "#3e4943",
+            "outline": "#6c7a76",
+            "secondary-fixed-dim": "#77d4e5",
+            "inverse-surface": "#263143",
+            "inverse-on-surface": "#ecf1ff",
+            "surface-tint": "#006b5f",
+            "surface-container-low": "#f0f3ff",
+            "on-primary-fixed": "#00201c",
+            "on-tertiary": "#ffffff",
+            "surface": "#f9f9ff",
+            "on-primary": "#ffffff",
+            "secondary": "#006876",
+            "surface-bright": "#f9f9ff",
+            "on-primary-fixed-variant": "#005047",
+            "background": "#f9f9ff",
+            "on-tertiary-container": "#25302b",
+            "on-surface": "#111c2d",
+            "primary-fixed-dim": "#59dbc7",
+            "primary-container": "#00a896",
+            "secondary-fixed": "#9eefff",
+            "surface-container-highest": "#d8e3fb",
+            "surface-container-high": "#dee8ff",
+            "on-error-container": "#93000a",
+            "on-tertiary-fixed": "#131e19",
+            "on-surface-variant": "#3c4946",
+            "tertiary": "#55615a",
+            "surface-container-lowest": "#ffffff",
+            "on-error": "#ffffff",
+            "on-secondary-container": "#006d7b",
+            "error-container": "#ffdad6",
+            "tertiary-fixed-dim": "#bdcac1",
+            "secondary-container": "#92edff",
+            "surface-dim": "#cfdaf2",
+            "on-secondary-fixed-variant": "#004e59",
+            "outline-variant": "#bbcac5",
+            "on-secondary-fixed": "#001f24",
+            "primary": "#006b5f",
+            "surface-variant": "#d8e3fb"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "0.75rem",
+            "gutter": "1rem",
+            "margin-lg": "1.25rem",
+            "space-lg": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "gutter-sm": "0.75rem"
+          },
+          "fontFamily": {
+            "title-md": ["Be Vietnam Pro"],
+            "body-sm": ["Be Vietnam Pro"],
+            "headline-sm": ["Be Vietnam Pro"],
+            "headline-lg": ["Be Vietnam Pro"],
+            "label-lg": ["Be Vietnam Pro"],
+            "headline-md": ["Be Vietnam Pro"],
+            "label-sm": ["Be Vietnam Pro"],
+            "title-sm": ["Be Vietnam Pro"],
+            "body-md": ["Be Vietnam Pro"],
+            "body-lg": ["Be Vietnam Pro"],
+            "display-lg": ["Be Vietnam Pro"],
+            "label-md": ["Be Vietnam Pro"]
+          },
+          "fontSize": {
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "title-sm": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md antialiased min-h-screen pb-24 selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Mobile Container Wrapper -->
+<div class="max-w-md mx-auto min-h-screen bg-background relative shadow-2xl flex flex-col">
+<!-- TopAppBar (from JSON specs) -->
+<header class="sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant/30 shadow-sm">
+<div class="flex justify-between items-center w-full px-margin h-16 max-w-md mx-auto">
+<button aria-label="Quay lại" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low hover:text-primary active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</button>
+<div class="text-center">
+<h1 class="text-headline-sm font-headline-sm font-bold text-primary">Tính Thuế &amp; Lệ Phí Tự Động</h1>
+<p class="text-label-sm font-label-sm text-outline">Cơ sở dữ liệu VNeLaw 2024</p>
+</div>
+<button aria-label="Lịch sử tính toán" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low hover:text-primary active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-[24px]">history</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 px-margin py-space-md space-y-space-lg">
+<!-- Badge Info Cập Nhật -->
+<div class="flex items-center gap-2 p-3 bg-primary-fixed/20 border border-primary/20 rounded-xl">
+<span class="material-symbols-outlined text-primary text-[20px] flex-shrink-0" style="font-variation-settings: 'FILL' 1;">verified</span>
+<p class="text-body-sm font-body-sm text-on-primary-container leading-tight">
+          Áp dụng mức giảm trừ <strong>11 triệu/tháng</strong> (bản thân) &amp; <strong>4,4 triệu/tháng</strong> (người phụ thuộc) theo NQ 954/2020/UBTVQH14.
+        </p>
+</div>
+<!-- Category Filter Tabs (Horizontal Scrollable) -->
+<div>
+<div class="flex items-center gap-2 overflow-x-auto hide-scrollbar py-1">
+<!-- Tab 1: Active -->
+<button class="flex-shrink-0 px-3.5 py-2 rounded-full border border-primary-container bg-primary-fixed/30 text-primary font-semibold text-title-sm flex items-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">person</span>
+            Thuế TNCN
+          </button>
+<!-- Tab 2 -->
+<button class="flex-shrink-0 px-3.5 py-2 rounded-full border border-outline-variant/60 bg-surface-container-lowest text-on-surface-variant text-title-sm flex items-center gap-1.5 hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-[18px]">real_estate_agent</span>
+            BĐS &amp; Trước bạ
+          </button>
+<!-- Tab 3 -->
+<button class="flex-shrink-0 px-3.5 py-2 rounded-full border border-outline-variant/60 bg-surface-container-lowest text-on-surface-variant text-title-sm flex items-center gap-1.5 hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-[18px]">storefront</span>
+            Thuế Môn Bài
+          </button>
+<!-- Tab 4 -->
+<button class="flex-shrink-0 px-3.5 py-2 rounded-full border border-outline-variant/60 bg-surface-container-lowest text-on-surface-variant text-title-sm flex items-center gap-1.5 hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-[18px]">description</span>
+            Phí Công Chứng
+          </button>
+</div>
+</div>
+<!-- Main Calculator Card Form -->
+<section class="bg-surface-container-lowest rounded-xl p-space-lg border border-primary/10 shadow-[0_4px_16px_-2px_rgba(0,168,150,0.06)] space-y-space-md">
+<div class="flex items-center justify-between border-b border-outline-variant/30 pb-3">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-primary-fixed/40 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">calculate</span>
+</div>
+<h2 class="text-title-md font-title-md text-on-surface">Thuế Thu Nhập Cá Nhân (TNCN)</h2>
+</div>
+<span class="text-label-sm font-label-sm px-2.5 py-1 bg-surface-container text-primary rounded-full">Lũy tiến từng phần</span>
+</div>
+<!-- 1. Chọn Đối tượng cư trú -->
+<div class="space-y-1.5">
+<label class="text-label-md font-label-md text-on-surface-variant">Đối tượng áp dụng</label>
+<div class="grid grid-cols-2 gap-2">
+<label class="flex items-center gap-2 p-2.5 rounded-lg border-2 border-primary bg-primary-fixed/10 cursor-pointer">
+<input checked="" class="text-primary focus:ring-primary h-4 w-4" name="resident_type" type="radio"/>
+<div class="text-left">
+<span class="block text-title-sm font-title-sm text-primary">Cư trú (HĐLĐ)</span>
+<span class="block text-label-sm font-label-sm text-on-surface-variant">Hợp đồng ≥ 3 tháng</span>
+</div>
+</label>
+<label class="flex items-center gap-2 p-2.5 rounded-lg border border-outline-variant/40 bg-surface-container-lowest hover:bg-surface-container-low cursor-pointer">
+<input class="text-primary focus:ring-primary h-4 w-4" name="resident_type" type="radio"/>
+<div class="text-left">
+<span class="block text-title-sm font-title-sm text-on-surface">Không cư trú</span>
+<span class="block text-label-sm font-label-sm text-on-surface-variant">Khoán 20% toàn phần</span>
+</div>
+</label>
+</div>
+</div>
+<!-- 2. Tổng thu nhập chịu thuế hàng tháng -->
+<div class="space-y-1.5">
+<div class="flex justify-between items-center">
+<label class="text-label-md font-label-md text-on-surface-variant">Tổng thu nhập hàng tháng (Gross)</label>
+<span class="text-label-sm font-label-sm text-primary font-semibold">VNĐ / tháng</span>
+</div>
+<div class="relative rounded-lg shadow-sm">
+<div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+<span class="material-symbols-outlined text-outline text-[20px]">payments</span>
+</div>
+<input class="block w-full rounded-lg border-outline-variant/50 pl-10 pr-12 text-title-md font-title-md text-on-surface font-semibold focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 py-2.5 bg-surface-container-low/40" placeholder="0" type="text" value="35,000,000"/>
+<div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+<span class="text-label-md font-label-md text-outline">₫</span>
+</div>
+</div>
+<p class="text-label-sm font-label-sm text-outline">Gồm: Lương cứng, phụ cấp, thưởng chịu thuế theo quy định.</p>
+</div>
+<!-- 3. Số người phụ thuộc (Bộ đếm +/-) -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low/50 border border-outline-variant/30">
+<div>
+<span class="text-title-sm font-title-sm text-on-surface block">Số người phụ thuộc</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Giảm trừ 4.400.000₫/người/tháng</span>
+</div>
+<div class="flex items-center gap-3">
+<button aria-label="Giảm phụ thuộc" class="w-8 h-8 rounded-full border border-outline-variant/60 bg-surface-container-lowest flex items-center justify-center text-on-surface hover:bg-surface-container active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="text-title-md font-title-md text-primary font-bold min-w-[20px] text-center">1</span>
+<button aria-label="Tăng phụ thuộc" class="w-8 h-8 rounded-full border border-outline-variant/60 bg-surface-container-lowest flex items-center justify-center text-on-surface hover:bg-surface-container active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+<!-- 4. Khoản đóng bảo hiểm bắt buộc -->
+<div class="space-y-1.5">
+<div class="flex justify-between items-center">
+<label class="text-label-md font-label-md text-on-surface-variant">Bảo hiểm bắt buộc (10.5%)</label>
+<span class="text-label-sm font-label-sm text-secondary font-medium">Tự động tính theo lương</span>
+</div>
+<div class="grid grid-cols-3 gap-2 text-center">
+<div class="p-2 rounded bg-surface border border-outline-variant/20">
+<span class="block text-label-sm font-label-sm text-outline">BHXH (8%)</span>
+<span class="block text-title-sm font-title-sm text-on-surface">2.800.000₫</span>
+</div>
+<div class="p-2 rounded bg-surface border border-outline-variant/20">
+<span class="block text-label-sm font-label-sm text-outline">BHYT (1.5%)</span>
+<span class="block text-title-sm font-title-sm text-on-surface">525.000₫</span>
+</div>
+<div class="p-2 rounded bg-surface border border-outline-variant/20">
+<span class="block text-label-sm font-label-sm text-outline">BHTN (1%)</span>
+<span class="block text-title-sm font-title-sm text-on-surface">350.000₫</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm px-1 text-on-surface-variant">
+<span>Tổng khấu trừ bảo hiểm:</span>
+<span class="font-semibold text-on-surface">3.675.000₫</span>
+</div>
+</div>
+<!-- 5. Đóng góp từ thiện, nhân đạo (Tùy chọn) -->
+<div class="space-y-1.5">
+<label class="text-label-md font-label-md text-on-surface-variant flex items-center justify-between">
+<span>Đóng góp từ thiện, khuyến học (nếu có)</span>
+<span class="text-outline text-label-sm font-label-sm">Có chứng từ hợp lệ</span>
+</label>
+<div class="relative">
+<input class="block w-full rounded-lg border-outline-variant/50 pr-12 text-body-md font-body-md text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container py-2 bg-surface-container-low/20" placeholder="0" type="text" value="0"/>
+<div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+<span class="text-label-md font-label-md text-outline">₫</span>
+</div>
+</div>
+</div>
+<!-- CTA Button -->
+<button class="w-full py-3.5 px-4 rounded-xl bg-primary-container hover:bg-primary text-on-primary font-headline-sm text-headline-sm flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-[22px]">flash_on</span>
+<span>Tính toán chi tiết ngay</span>
+</button>
+</section>
+<!-- Calculator Result Section (Card Bóc Tách Trực Quan) -->
+<section class="space-y-space-md">
+<div class="flex items-center justify-between">
+<h2 class="text-headline-sm font-headline-sm font-bold text-on-surface">Kết Quả Ước Tính</h2>
+<span class="text-label-sm font-label-sm text-outline">Tháng 05/2024</span>
+</div>
+<!-- Hero Result Card -->
+<div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary to-secondary p-5 text-on-primary shadow-lg">
+<!-- Subtle Glow Pattern -->
+<div class="absolute top-0 right-0 -mr-12 -mt-12 w-48 h-48 rounded-full bg-primary-fixed-dim/20 blur-2xl"></div>
+<div class="relative z-10 space-y-3">
+<div class="flex justify-between items-start">
+<div>
+<span class="text-label-sm font-label-sm text-primary-fixed uppercase tracking-wider font-semibold">Số tiền thuế tạm nộp</span>
+<div class="flex items-baseline gap-1 mt-1">
+<span class="text-display-lg font-display-lg font-bold">1.875.000</span>
+<span class="text-title-md font-title-md font-medium text-primary-fixed">VNĐ</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest/15 backdrop-blur-md px-3 py-1.5 rounded-full border border-surface-container-lowest/20 text-center">
+<span class="block text-label-sm font-label-sm text-primary-fixed">Thuế suất thực tế</span>
+<span class="block text-title-sm font-title-sm font-bold">5.36%</span>
+</div>
+</div>
+<!-- Thu nhập thực nhận (Net) -->
+<div class="pt-3 border-t border-surface-container-lowest/20 flex items-center justify-between">
+<div>
+<span class="text-body-sm font-body-sm text-surface-container-low">Lương thực nhận (Net):</span>
+<span class="text-title-md font-title-md font-bold text-on-primary ml-1.5">29.450.000 VNĐ</span>
+</div>
+<span class="material-symbols-outlined text-primary-fixed text-[24px]">account_balance_wallet</span>
+</div>
+</div>
+</div>
+<!-- Breakdown Accordion / Table -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg border border-outline-variant/30 space-y-3 shadow-sm">
+<h3 class="text-title-sm font-title-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">table_rows</span>
+            Bóc tách từng bậc thuế lũy tiến
+          </h3>
+<div class="divide-y divide-outline-variant/20 text-body-sm font-body-sm">
+<!-- Row summary items -->
+<div class="py-2 flex justify-between">
+<span class="text-outline">Thu nhập tính thuế:</span>
+<span class="font-medium text-on-surface">15.925.000₫</span>
+</div>
+<!-- Bậc 1 -->
+<div class="py-2.5 flex justify-between items-center">
+<div>
+<span class="font-medium text-on-surface block">Bậc 1: Thu nhập ≤ 5 triệu</span>
+<span class="text-label-sm font-label-sm text-outline">Thuế suất 5% (5tr × 5%)</span>
+</div>
+<span class="font-semibold text-on-surface">250.000₫</span>
+</div>
+<!-- Bậc 2 -->
+<div class="py-2.5 flex justify-between items-center">
+<div>
+<span class="font-medium text-on-surface block">Bậc 2: Trên 5 đến 10 triệu</span>
+<span class="text-label-sm font-label-sm text-outline">Thuế suất 10% (5tr × 10%)</span>
+</div>
+<span class="font-semibold text-on-surface">500.000₫</span>
+</div>
+<!-- Bậc 3 -->
+<div class="py-2.5 flex justify-between items-center">
+<div>
+<span class="font-medium text-on-surface block">Bậc 3: Trên 10 đến 18 triệu</span>
+<span class="text-label-sm font-label-sm text-outline">Thuế suất 15% (5.925tr × 15%)</span>
+</div>
+<span class="font-semibold text-primary">1.125.000₫</span>
+</div>
+</div>
+<div class="p-2.5 bg-surface rounded-lg border border-outline-variant/30 flex justify-between items-center text-label-md font-label-md">
+<span class="text-on-surface-variant font-medium">Tổng giảm trừ bản thân &amp; phụ thuộc:</span>
+<span class="text-primary font-bold">15.400.000₫</span>
+</div>
+</div>
+<!-- AI Legal Advisory Card -->
+<div class="bg-gradient-to-r from-surface to-primary-fixed/20 rounded-xl p-4 border border-primary/20 space-y-2.5">
+<div class="flex items-center gap-2 text-primary font-bold text-title-sm">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<span>Khuyến nghị &amp; Căn cứ pháp lý VNeLaw</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface leading-relaxed">
+            Áp dụng chuẩn theo <strong>Thông tư 111/2013/TT-BTC</strong> và sửa đổi bởi <strong>Thông tư 92/2015/TT-BTC</strong>.
+          </p>
+<div class="flex items-start gap-2 bg-surface-container-lowest/80 p-2.5 rounded-lg border border-outline-variant/30 text-body-sm">
+<span class="material-symbols-outlined text-primary text-[18px] flex-shrink-0 mt-0.5">tips_and_updates</span>
+<span class="text-on-surface-variant">
+<strong>Mẹo tối ưu:</strong> Nếu bạn đang đóng các quỹ hưu trí tự nguyện hoặc có người thân thuộc diện cấp dưỡng ngoài danh mục cha mẹ/con, bạn có thể lập hồ sơ chứng minh người phụ thuộc trước ngày 31/12 để được quyết toán lại thuế.
+            </span>
+</div>
+</div>
+<!-- Action Row: Share & Export PDF -->
+<div class="grid grid-cols-2 gap-3 pt-1">
+<button class="py-2.5 px-3 rounded-xl border border-primary text-primary hover:bg-primary-fixed/20 font-label-lg flex items-center justify-center gap-1.5 transition-all active:scale-95">
+<span class="material-symbols-outlined text-[18px]">share</span>
+<span>Chia sẻ kết quả</span>
+</button>
+<button class="py-2.5 px-3 rounded-xl bg-secondary text-on-secondary hover:bg-secondary/90 font-label-lg flex items-center justify-center gap-1.5 transition-all shadow-sm active:scale-95">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+<span>Xuất phiếu PDF (QR)</span>
+</button>
+</div>
+</section>
+<!-- Quick Section: Xem Nhanh Thuế & Trước Bạ BĐS (Bento Preview Card) -->
+<section class="bg-surface-container-lowest rounded-xl p-space-lg border border-outline-variant/30 space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-secondary-container/50 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">villa</span>
+</div>
+<div>
+<h3 class="text-title-sm font-title-sm text-on-surface">Tính nhanh Mua Bán BĐS</h3>
+<p class="text-label-sm font-label-sm text-outline">Thuế chuyển nhượng 2% + Lệ phí trước bạ 0.5%</p>
+</div>
+</div>
+<button class="text-primary text-label-md font-semibold hover:underline">Mở form</button>
+</div>
+<div class="p-3 bg-surface rounded-lg border border-outline-variant/20 flex items-center justify-between">
+<div>
+<span class="text-label-sm font-label-sm text-outline block">Ước tính giá trị hợp đồng ví dụ:</span>
+<span class="text-title-sm font-title-sm text-on-surface font-semibold">3.000.000.000 VNĐ</span>
+</div>
+<div class="text-right">
+<span class="text-label-sm font-label-sm text-outline block">Tổng thuế &amp; phí (2.5%):</span>
+<span class="text-title-md font-title-md text-error font-bold">75.000.000 VNĐ</span>
+</div>
+</div>
+</section>
+<!-- Civic Assurance Footer Stamp -->
+<div class="text-center py-2 space-y-1">
+<div class="flex items-center justify-center gap-1.5 text-primary text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+<span>Hệ Thống Tra Cứu Pháp Luật VNeLaw - Bộ Tư Pháp Đồng Hành</span>
+</div>
+<p class="text-label-sm font-label-sm text-outline">Bản quyền số hóa dữ liệu chuẩn xác © 2024</p>
+</div>
+</main>
+<!-- BottomNavBar (from JSON specs) -->
+<!-- Active Destination: "Tra cứu" as this screen is the Tax & Fee Calculator / Lookup Tool -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-gutter-sm h-16 max-w-md mx-auto bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_-4px_20px_rgba(0,70,60,0.04)]">
+<!-- Trang chủ -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary px-4 py-1.5 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]">home</span>
+<span class="text-label-sm font-label-sm mt-0.5">Trang chủ</span>
+</a>
+<!-- Tra cứu (ACTIVE ITEM) -->
+<a class="flex flex-col items-center justify-center bg-surface-container-high text-primary rounded-full px-4 py-1.5 transition-all active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">search</span>
+<span class="text-label-sm font-label-sm mt-0.5 font-bold">Tra cứu</span>
+</a>
+<!-- Tin pháp luật -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary px-4 py-1.5 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]">newspaper</span>
+<span class="text-label-sm font-label-sm mt-0.5">Tin pháp luật</span>
+</a>
+<!-- Cá nhân -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary px-4 py-1.5 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]">person</span>
+<span class="text-label-sm font-label-sm mt-0.5">Cá nhân</span>
+</a>
+</nav>
+</div>
+<script src="../assets/navigation.js" defer></script></body></html>

@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VNeLaw - Tin tức &amp; Phổ biến pháp luật</title>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Be Vietnam Pro -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed": "#001f24",
+            "on-tertiary-container": "#25302b",
+            "outline-variant": "#bbcac5",
+            "on-primary-fixed": "#00201c",
+            "primary": "#006b5f",
+            "secondary-fixed": "#9eefff",
+            "primary-fixed": "#79f7e3",
+            "inverse-primary": "#59dbc7",
+            "tertiary-container": "#8c9891",
+            "surface-variant": "#d8e3fb",
+            "surface-container-high": "#dee8ff",
+            "secondary-fixed-dim": "#77d4e5",
+            "secondary-container": "#92edff",
+            "inverse-surface": "#263143",
+            "surface-container-low": "#f0f3ff",
+            "background": "#f9f9ff",
+            "on-secondary-container": "#006d7b",
+            "secondary": "#006876",
+            "on-tertiary-fixed": "#131e19",
+            "on-tertiary": "#ffffff",
+            "on-secondary-fixed-variant": "#004e59",
+            "on-surface-variant": "#3c4946",
+            "surface-container": "#e7eeff",
+            "primary-fixed-dim": "#59dbc7",
+            "error-container": "#ffdad6",
+            "on-error": "#ffffff",
+            "on-primary-container": "#00352e",
+            "on-error-container": "#93000a",
+            "surface-container-highest": "#d8e3fb",
+            "outline": "#6c7a76",
+            "surface-tint": "#006b5f",
+            "tertiary": "#55615a",
+            "tertiary-fixed-dim": "#bdcac1",
+            "inverse-on-surface": "#ecf1ff",
+            "tertiary-fixed": "#d9e6dd",
+            "surface-bright": "#f9f9ff",
+            "on-primary-fixed-variant": "#005047",
+            "surface": "#f9f9ff",
+            "primary-container": "#00a896",
+            "surface-dim": "#cfdaf2",
+            "on-secondary": "#ffffff",
+            "on-primary": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "error": "#ba1a1a",
+            "on-tertiary-fixed-variant": "#3e4943",
+            "on-background": "#111c2d",
+            "on-surface": "#111c2d"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "2xl": "1rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter-sm": "0.75rem",
+            "margin": "1rem",
+            "margin-lg": "1.25rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "0.75rem",
+            "space-lg": "1rem",
+            "space-xl": "1.5rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "display-lg": ["Be Vietnam Pro", "sans-serif"],
+            "body-sm": ["Be Vietnam Pro", "sans-serif"],
+            "body-lg": ["Be Vietnam Pro", "sans-serif"],
+            "label-sm": ["Be Vietnam Pro", "sans-serif"],
+            "headline-md": ["Be Vietnam Pro", "sans-serif"],
+            "headline-lg": ["Be Vietnam Pro", "sans-serif"],
+            "label-md": ["Be Vietnam Pro", "sans-serif"],
+            "label-lg": ["Be Vietnam Pro", "sans-serif"],
+            "headline-sm": ["Be Vietnam Pro", "sans-serif"],
+            "body-md": ["Be Vietnam Pro", "sans-serif"],
+            "title-sm": ["Be Vietnam Pro", "sans-serif"],
+            "title-md": ["Be Vietnam Pro", "sans-serif"]
+          },
+          "fontSize": {
+            "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "title-sm": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased font-body-md min-h-screen flex justify-center selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Mobile Container Wrapper -->
+<div class="w-full max-w-md bg-surface min-h-screen relative pb-28 shadow-2xl flex flex-col">
+<!-- Top App Bar (Sticky) -->
+<header class="sticky top-0 z-40 bg-surface-container-lowest/95 backdrop-blur-md shadow-sm transition-all">
+<div class="flex justify-between items-center w-full px-margin h-14 max-w-md mx-auto">
+<div class="flex items-center gap-space-sm">
+<button aria-label="Quay lại" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container-low transition-colors active:scale-95">
+<span class="material-symbols-outlined text-xl">arrow_back</span>
+</button>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="text-label-sm font-label-sm text-primary uppercase tracking-wider">Cổng Dịch Vụ Pháp Lý Số</span>
+</div>
+<h1 class="text-title-md font-title-md font-bold text-on-surface leading-tight">Tin tức &amp; Phổ biến luật</h1>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button aria-label="Tìm kiếm tin pháp luật" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors active:scale-95">
+<span class="material-symbols-outlined text-xl">search</span>
+</button>
+<button aria-label="Tin đã lưu" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors active:scale-95 relative">
+<span class="material-symbols-outlined text-xl">bookmark</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full ring-2 ring-surface-container-lowest"></span>
+</button>
+</div>
+</div>
+<!-- Quick Search / AI Question Bar -->
+<div class="px-margin pb-2.5">
+<div class="relative flex items-center w-full bg-surface-container-low rounded-xl px-3 py-2 border border-outline-variant/30 focus-within:border-primary-container focus-within:bg-surface-container-lowest focus-within:shadow-[0_0_0_3px_rgba(0,168,150,0.12)] transition-all">
+<span class="material-symbols-outlined text-secondary mr-2 text-[20px]">psychology</span>
+<input class="bg-transparent border-none p-0 text-body-sm font-body-sm text-on-surface placeholder:text-outline w-full focus:ring-0" placeholder="Tìm kiếm luật mới hoặc hỏi AI pháp luật..." type="text"/>
+<button class="text-primary hover:text-primary-container transition-colors ml-1" title="Tìm bằng giọng nói">
+<span class="material-symbols-outlined text-[19px]">mic</span>
+</button>
+</div>
+</div>
+<!-- Topic Filter Chips (Horizontal Scroll) -->
+<div class="flex items-center gap-2 overflow-x-auto px-margin pb-3 pt-0.5 no-scrollbar">
+<button class="shrink-0 px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-primary-container text-on-primary font-semibold shadow-sm transition-transform active:scale-95">
+          Tất cả
+        </button>
+<button class="shrink-0 px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container-lowest text-on-surface-variant border border-outline-variant/60 hover:border-primary-container transition-all flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+          Luật mới có hiệu lực
+        </button>
+<button class="shrink-0 px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container-lowest text-on-surface-variant border border-outline-variant/60 hover:border-primary-container transition-all">
+          Đất đai &amp; Nhà ở
+        </button>
+<button class="shrink-0 px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container-lowest text-on-surface-variant border border-outline-variant/60 hover:border-primary-container transition-all">
+          Lao động &amp; BHXH
+        </button>
+<button class="shrink-0 px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container-lowest text-on-surface-variant border border-outline-variant/60 hover:border-primary-container transition-all">
+          Giao thông
+        </button>
+<button class="shrink-0 px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container-lowest text-on-surface-variant border border-outline-variant/60 hover:border-primary-container transition-all">
+          Hôn nhân &amp; Gia đình
+        </button>
+<button class="shrink-0 px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container-lowest text-on-surface-variant border border-outline-variant/60 hover:border-primary-container transition-all">
+          Thuế &amp; Tài chính
+        </button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-margin pt-space-md space-y-6">
+<!-- 2. Hero Highlight Card (Banner Tiêu điểm) -->
+<section aria-labelledby="hero-title">
+<div class="relative overflow-hidden rounded-2xl bg-surface-container-lowest border border-primary/10 shadow-[0_4px_20px_-2px_rgba(0,168,150,0.08)] group">
+<!-- Background image & overlay -->
+<div class="relative h-48 w-full overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A clean, modern Vietnamese digital legal infographic illustration with architectural government icons, scales of justice, land deed symbols, and teal geometric overlays in bright high-key lighting. The aesthetic uses soft teal, cyan, and pristine white colors to evoke official authority and serene modern civic technology." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDu3Zj-09YPz-hmFVVnoxqPH8QCVBOJiKi7h-c08-pVgdsHbXi1axFV0KBt8SXyVY6VoA7vtaE1cNu8-Zet5f26MSZzmULrBcpR3t48KYNZU_KlkPbL8lRLQJi0dxYyD5aQjtpj9ldi7gyWgKX5tkWxAqtkG7_x_z1MZMoLkeSRjSP44iKLGxZ6gpSB5fnUwPlb_Xy06O5d5SIqa6HHGNYUbSYMp6-Up9AkBSRcKtjz"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-background/90 via-on-background/40 to-transparent"></div>
+<!-- Badges Bar -->
+<div class="absolute top-3 left-3 right-3 flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-primary-container text-on-primary font-bold shadow-sm backdrop-blur-sm">
+<span class="material-symbols-outlined text-[14px]">flag</span>
+                Trọng điểm Quốc gia
+              </span>
+<button aria-label="Lưu tin" class="w-8 h-8 rounded-full bg-surface-container-lowest/80 backdrop-blur-md flex items-center justify-center text-on-surface hover:bg-surface-container-lowest transition-all">
+<span class="material-symbols-outlined text-lg">bookmark_border</span>
+</button>
+</div>
+<!-- Overlay text & stats -->
+<div class="absolute bottom-3 left-3 right-3">
+<div class="flex items-center gap-2 text-surface-container-lowest/90 text-label-sm font-label-sm mb-1">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">verified</span>
+                  Bộ Tư pháp &amp; Cổng TTĐT Chính phủ
+                </span>
+<span>•</span>
+<span>5 phút đọc</span>
+</div>
+</div>
+</div>
+<!-- Card Content Body -->
+<div class="p-space-lg">
+<h2 class="text-headline-sm font-headline-sm text-on-surface font-bold leading-snug mb-2 hover:text-primary transition-colors cursor-pointer" id="hero-title">
+              Infographic: 10 Điểm Mới Luật Đất Đai 2024 Có Hiệu Lực Từ 01/08/2024 Mà Mọi Người Dân Cần Biết
+            </h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-2 mb-4 leading-relaxed">
+              Bỏ khung giá đất, cấp sổ đỏ cho đất không giấy tờ trước 01/07/2014, quy định mới về bồi thường tái định cư và bảo vệ tối đa quyền lợi người sử dụng đất chính đáng.
+            </p>
+<!-- Action Toolbar within Card -->
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/20">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-fixed/40 text-primary hover:bg-primary-fixed/60 text-label-md font-label-md font-semibold transition-all active:scale-95">
+<span class="material-symbols-outlined text-[18px]">volume_up</span>
+                Nghe bản tin AI (3:45)
+              </button>
+<div class="flex items-center gap-1 text-primary text-label-md font-label-md font-semibold cursor-pointer group-hover:translate-x-0.5 transition-all">
+<span>Xem chi tiết</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Chuyên mục "Chính sách mới có hiệu lực tháng này" -->
+<section aria-labelledby="policy-section-title" class="space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-1.5 h-4.5 bg-primary-container rounded-full"></div>
+<h2 class="text-title-md font-title-md font-bold text-on-surface" id="policy-section-title">Chính sách &amp; Hiệu lực tháng này</h2>
+</div>
+<a class="text-label-md font-label-md text-primary font-semibold flex items-center hover:underline" href="#">
+            Xem 18 luật
+            <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+<div class="space-y-3">
+<!-- Policy Card 1 -->
+<article class="p-3.5 rounded-2xl bg-surface-container-lowest border border-outline-variant/30 shadow-[0_4px_16px_-2px_rgba(0,168,150,0.05)] hover:border-primary-container/40 transition-all">
+<div class="flex items-center justify-between gap-2 mb-2">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-md text-label-sm font-label-sm bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200">
+                  Đang có hiệu lực
+                </span>
+<span class="text-label-sm font-label-sm text-outline">Luật số 27/2023/QH15</span>
+</div>
+<span class="px-2 py-0.5 rounded text-label-sm font-label-sm bg-amber-50 text-amber-800 font-medium">
+                Ảnh hưởng: Cao
+              </span>
+</div>
+<h3 class="text-title-sm font-title-sm font-bold text-on-surface mb-1.5 line-clamp-2">
+              Luật Nhà ở 2023 &amp; Luật Kinh doanh BĐS 2023
+            </h3>
+<div class="bg-surface-container-low/70 rounded-xl p-2.5 mb-2.5 border-l-2 border-primary-container space-y-1">
+<p class="text-body-sm font-body-sm text-on-surface-variant flex items-start gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-primary shrink-0 mt-0.5">check_circle</span>
+<span>Tiền đặt cọc mua nhà ở hình thành trong tương lai <strong>tối đa 5%</strong> giá bán.</span>
+</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant flex items-start gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-primary shrink-0 mt-0.5">check_circle</span>
+<span>Siết chặt quy chuẩn PCCC, cấp sổ hồng chung cư mini đủ điều kiện.</span>
+</p>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm text-outline">
+<span class="text-label-sm font-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">event_available</span>
+                Áp dụng từ: 01/08/2024
+              </span>
+<button class="text-label-md font-label-md text-primary font-semibold hover:text-on-primary-container flex items-center gap-0.5">
+                Tóm tắt 1 phút
+                <span class="material-symbols-outlined text-[15px]">read_more</span>
+</button>
+</div>
+</article>
+<!-- Policy Card 2 -->
+<article class="p-3.5 rounded-2xl bg-surface-container-lowest border border-outline-variant/30 shadow-[0_4px_16px_-2px_rgba(0,168,150,0.05)] hover:border-primary-container/40 transition-all">
+<div class="flex items-center justify-between gap-2 mb-2">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-md text-label-sm font-label-sm bg-blue-50 text-blue-700 font-semibold border border-blue-200">
+                  Hiệu lực từ 01/11/2024
+                </span>
+<span class="text-label-sm font-label-sm text-outline">Nghị định 73/2024/NĐ-CP</span>
+</div>
+<span class="px-2 py-0.5 rounded text-label-sm font-label-sm bg-emerald-50 text-emerald-800 font-medium">
+                Ảnh hưởng: Rất cao
+              </span>
+</div>
+<h3 class="text-title-sm font-title-sm font-bold text-on-surface mb-1.5 line-clamp-2">
+              Nghị định mới về tăng lương cơ sở 2,34 triệu &amp; Lương hưu BHXH
+            </h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant mb-2.5">
+              Tăng 30% mức lương cơ sở, điều chỉnh tăng 15% lương hưu và trợ cấp bảo hiểm xã hội hàng tháng cho hơn 3,3 triệu người thụ hưởng.
+            </p>
+<div class="flex items-center justify-between text-body-sm font-body-sm text-outline">
+<span class="text-label-sm font-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">calendar_clock</span>
+                Đếm ngược: Còn 12 ngày
+              </span>
+<button class="text-label-md font-label-md text-primary font-semibold hover:text-on-primary-container flex items-center gap-0.5">
+                Bảng tính trợ cấp
+                <span class="material-symbols-outlined text-[15px]">calculate</span>
+</button>
+</div>
+</article>
+</div>
+</section>
+<!-- 4. Cẩm nang Pháp luật đời sống - Hỏi nhanh Đáp gọn (AI Tóm tắt) -->
+<section aria-labelledby="life-law-title" class="space-y-space-md">
+<div class="flex items-center justify-between">
+<div>
+<div class="flex items-center gap-2">
+<div class="w-1.5 h-4.5 bg-secondary rounded-full"></div>
+<h2 class="text-title-md font-title-md font-bold text-on-surface" id="life-law-title">Cẩm nang Pháp luật đời sống</h2>
+</div>
+<p class="text-label-sm font-label-sm text-outline mt-0.5 pl-3.5">Hỏi nhanh - Đáp gọn tình huống thường nhật</p>
+</div>
+<span class="px-2 py-1 rounded-full bg-secondary-fixed/40 text-on-secondary-fixed text-label-sm font-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">auto_awesome</span>
+            AI Tóm lược
+          </span>
+</div>
+<div class="grid grid-cols-1 gap-3">
+<!-- Situation Card 1 -->
+<div class="p-3.5 rounded-2xl bg-surface-container-lowest border border-outline-variant/30 shadow-[0_4px_16px_-2px_rgba(0,168,150,0.04)] space-y-2.5">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded text-label-sm font-label-sm font-semibold bg-surface-container-low text-secondary">
+                #DânSự #ThuêNhà
+              </span>
+<span class="text-label-sm font-label-sm text-outline">Căn cứ: Điều 132 Luật Nhà ở</span>
+</div>
+<h3 class="text-title-sm font-title-sm font-bold text-on-surface leading-snug">
+              Bị chủ nhà tăng giá thuê bất ngờ: Quyền lợi người thuê được bảo vệ thế nào?
+            </h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant bg-surface-container-low/40 p-2.5 rounded-xl border border-outline-variant/20 leading-relaxed">
+<strong>Trả lời nhanh:</strong> Bên cho thuê chỉ được điều chỉnh giá nếu trong hợp đồng có thỏa thuận. Nếu tăng đơn phương không báo trước tối thiểu 30 ngày hoặc trái cam kết, người thuê có quyền từ chối và khiếu nại.
+            </p>
+<button class="w-full py-2 px-3 rounded-xl bg-surface-container-low hover:bg-primary-fixed/30 text-primary text-label-md font-label-md font-semibold flex items-center justify-center gap-1.5 transition-colors border border-primary/20">
+<span class="material-symbols-outlined text-[16px]">smart_toy</span>
+              Hỏi AI chi tiết về trường hợp này
+            </button>
+</div>
+<!-- Situation Card 2 -->
+<div class="p-3.5 rounded-2xl bg-surface-container-lowest border border-outline-variant/30 shadow-[0_4px_16px_-2px_rgba(0,168,150,0.04)] space-y-2.5">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded text-label-sm font-label-sm font-semibold bg-surface-container-low text-secondary">
+                #GiaoThông #DịchVụCông
+              </span>
+<span class="text-label-sm font-label-sm text-outline">Quy trình 3 bước</span>
+</div>
+<h3 class="text-title-sm font-title-sm font-bold text-on-surface leading-snug">
+              Phạt nguội giao thông: Cách nộp phạt trực tuyến qua Cổng DVCQG không cần đi xa
+            </h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant bg-surface-container-low/40 p-2.5 rounded-xl border border-outline-variant/20 leading-relaxed">
+<strong>Hướng dẫn:</strong> Tra cứu mã biên bản trên ứng dụng VNeID/DVCQG &gt; Chọn thanh toán ngân hàng trực tuyến &gt; Nhận giấy tờ xe qua bưu chính công ích trong vòng 3 ngày làm việc.
+            </p>
+<button class="w-full py-2 px-3 rounded-xl bg-surface-container-low hover:bg-primary-fixed/30 text-primary text-label-md font-label-md font-semibold flex items-center justify-center gap-1.5 transition-colors border border-primary/20">
+<span class="material-symbols-outlined text-[16px]">smart_toy</span>
+              Hỏi AI hướng dẫn tra cứu biển số phạt nguội
+            </button>
+</div>
+<!-- Situation Card 3 -->
+<div class="p-3.5 rounded-2xl bg-surface-container-lowest border border-outline-variant/30 shadow-[0_4px_16px_-2px_rgba(0,168,150,0.04)] space-y-2.5">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded text-label-sm font-label-sm font-semibold bg-surface-container-low text-secondary">
+                #ĐấtĐai #ThừaKế
+              </span>
+<span class="text-label-sm font-label-sm text-outline">Hồ sơ 2024</span>
+</div>
+<h3 class="text-title-sm font-title-sm font-bold text-on-surface leading-snug">
+              Thủ tục sang tên Sổ đỏ thừa kế: Các bước chuẩn bị hồ sơ tránh bị trả lại
+            </h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant bg-surface-container-low/40 p-2.5 rounded-xl border border-outline-variant/20 leading-relaxed">
+<strong>Lưu ý vàng:</strong> Phải hoàn tất văn bản thỏa thuận phân chia di sản có công chứng tại văn phòng công chứng nơi có đất, kèm giấy khai tử và giấy tờ chứng minh quan hệ hàng thừa kế thứ nhất.
+            </p>
+<button class="w-full py-2 px-3 rounded-xl bg-surface-container-low hover:bg-primary-fixed/30 text-primary text-label-md font-label-md font-semibold flex items-center justify-center gap-1.5 transition-colors border border-primary/20">
+<span class="material-symbols-outlined text-[16px]">smart_toy</span>
+              Hỏi AI biểu mẫu &amp; chi phí thuế trước bạ
+            </button>
+</div>
+</div>
+</section>
+<!-- 6. Phổ biến đa phương tiện (Infographic & Podcast / Video ngắn) -->
+<section aria-labelledby="media-title" class="space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-1.5 h-4.5 bg-primary rounded-full"></div>
+<h2 class="text-title-md font-title-md font-bold text-on-surface" id="media-title">Đa phương tiện &amp; Podcast Pháp luật</h2>
+</div>
+<span class="text-label-md font-label-md text-primary font-semibold">Tất cả</span>
+</div>
+<!-- Horizontal scroll of Multimedia Cards -->
+<div class="flex gap-3.5 overflow-x-auto no-scrollbar -mx-margin px-margin pb-2">
+<!-- Media Item 1: Podcast -->
+<div class="shrink-0 w-64 p-3.5 rounded-2xl bg-gradient-to-br from-surface-container-lowest to-surface-container-low border border-outline-variant/40 shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-primary text-on-primary font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">mic</span>
+                  Podcast 3 Phút
+                </span>
+<span class="text-label-sm font-label-sm text-outline">Tập 42</span>
+</div>
+<h4 class="text-title-sm font-title-sm font-bold text-on-surface mb-1">
+                Lao động nghỉ việc trước Tết: Quyền lợi thưởng và phép năm
+              </h4>
+<p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-2">
+                Bản tin Radio Pháp luật &amp; Đời sống tuần này giải đáp điều kiện nhận lương tháng 13 theo Bộ Luật Lao động.
+              </p>
+</div>
+<div class="mt-3 pt-2.5 border-t border-outline-variant/30 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<button class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-md active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+</button>
+<span class="text-label-sm font-label-sm font-semibold text-on-surface">03:15</span>
+</div>
+<span class="text-label-sm font-label-sm text-outline">12.4k lượt nghe</span>
+</div>
+</div>
+<!-- Media Item 2: Visual Infographic Guide -->
+<div class="shrink-0 w-64 p-3.5 rounded-2xl bg-gradient-to-br from-surface-container-lowest to-surface-container-low border border-outline-variant/40 shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-secondary text-on-secondary font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">photo_library</span>
+                  Infographic
+                </span>
+<span class="text-label-sm font-label-sm text-outline">6 Trang</span>
+</div>
+<h4 class="text-title-sm font-title-sm font-bold text-on-surface mb-1">
+                Sơ đồ quy trình ly hôn thuận tình tại Tòa án nhân dân cấp huyện
+              </h4>
+<p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-2">
+                Bản tóm tắt trực quan các mốc thời gian hòa giải, án phí và phân chia tài sản chuẩn hóa theo Luật Hôn nhân.
+              </p>
+</div>
+<div class="mt-3 pt-2.5 border-t border-outline-variant/30 flex items-center justify-between">
+<button class="text-label-md font-label-md text-primary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+                Xem đồ họa
+              </button>
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</div>
+<!-- Media Item 3: Video Short -->
+<div class="shrink-0 w-64 p-3.5 rounded-2xl bg-gradient-to-br from-surface-container-lowest to-surface-container-low border border-outline-variant/40 shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-error text-on-error font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">play_circle</span>
+                  Video 60s
+                </span>
+<span class="text-label-sm font-label-sm text-outline">VNeLaw Shorts</span>
+</div>
+<h4 class="text-title-sm font-title-sm font-bold text-on-surface mb-1">
+                Lừa đảo mạo danh Công an qua điện thoại: Dấu hiệu nhận biết tức thì
+              </h4>
+<p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-2">
+                Bộ Công an cảnh báo: Cơ quan chức năng không làm việc qua điện thoại hay yêu cầu chuyển tiền bảo lãnh.
+              </p>
+</div>
+<div class="mt-3 pt-2.5 border-t border-outline-variant/30 flex items-center justify-between">
+<button class="text-label-md font-label-md text-primary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">play_arrow</span>
+                Xem clip 60 giây
+              </button>
+<span class="text-label-sm font-label-sm text-outline">45k xem</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. Chuyên mục "Góc Nhìn Luật Sư & Phân Tích Thực Tiễn" -->
+<section aria-labelledby="lawyer-perspective-title" class="space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-1.5 h-4.5 bg-primary-container rounded-full"></div>
+<h2 class="text-title-md font-title-md font-bold text-on-surface" id="lawyer-perspective-title">Góc Nhìn Chuyên Gia Pháp Lý</h2>
+</div>
+<span class="text-label-sm font-label-sm text-outline">Bài viết chuyên sâu</span>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-lowest border border-outline-variant/30 shadow-[0_4px_18px_-2px_rgba(0,168,150,0.06)] relative overflow-hidden">
+<!-- Top subtle badge -->
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2.5">
+<div class="relative">
+<img class="w-11 h-11 rounded-full object-cover border-2 border-primary-container" data-alt="Portrait of an experienced Vietnamese senior lawyer wearing glasses and a formal business suit, smiling confidently with a blurred bookshelf of legal code books in the background. High-key natural lighting, authoritative, professional civic tone." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFU65S9HxxBA5yhsj9BylBeRkDPu6yglJW4kOrrnMYADON3WbXrKRoH8oD09r37PTkGaPM76ro5e2WMruRL52WNhOd0NZSTaSQCao-qu2RMYFldZdiUIE5wvoShQDIVf1AoXBF5kvNXewr0BPuK3ODLpsS49h4qNWLGNJGpCkKT2kgbX0fdMaPdZI87w__A-e-dloE6yond6EMQAasQF7M4rY2jJKx2QrQ7JoTRA_K"/>
+<span class="absolute -bottom-1 -right-1 w-4 h-4 bg-primary text-on-primary rounded-full flex items-center justify-center" title="Xác thực Bộ Tư pháp">
+<span class="material-symbols-outlined text-[10px]">check</span>
+</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="text-title-sm font-title-sm font-bold text-on-surface">ThS. LS. Nguyễn Văn Bình</span>
+</div>
+<p class="text-label-sm font-label-sm text-outline">Đoàn Luật sư TP. Hà Nội • 18 năm kinh nghiệm</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded text-label-sm font-label-sm bg-primary-fixed/40 text-on-primary-fixed font-semibold">
+              Bất động sản
+            </span>
+</div>
+<h3 class="text-headline-sm font-headline-sm font-bold text-on-surface mb-2 leading-snug">
+            "Lưu ý sống còn trước khi ký hợp đồng đặt cọc mua nhà dự án chưa hoàn thiện móng"
+          </h3>
+<!-- Quote Block -->
+<blockquote class="bg-surface-container-low/60 rounded-xl p-3 border-l-2 border-secondary mb-3 text-body-sm font-body-sm text-on-surface-variant italic">
+            "Khoản 5 Điều 23 Luật Kinh doanh BĐS mới đã cấm tuyệt đối việc ủy quyền thu tiền đặt cọc trái phép. Người mua nhà cần yêu cầu văn bản nghiệm thu phần móng và bảo lãnh ngân hàng trước khi xuống tiền."
+          </blockquote>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/20">
+<div class="flex items-center gap-3 text-label-sm font-label-sm text-outline">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">thumb_up</span>
+                348 hữu ích
+              </span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">chat_bubble</span>
+                42 bình luận
+              </span>
+</div>
+<button class="text-label-md font-label-md text-primary font-semibold flex items-center gap-0.5 hover:underline">
+              Đọc toàn bài
+              <span class="material-symbols-outlined text-[15px]">east</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Trust & Transparency Footer Note -->
+<div class="p-3.5 rounded-2xl bg-surface-container-low/80 border border-outline-variant/30 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container text-2xl shrink-0">verified_user</span>
+<p class="text-label-sm font-label-sm text-on-surface-variant leading-relaxed">
+          Tất cả thông tin, văn bản và giải đáp trên VNeLaw được đồng bộ từ Cơ sở Dữ liệu Quốc gia về Văn bản Pháp luật và kiểm chứng bởi các Chuyên gia Pháp lý.
+        </p>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Synchronized with Shared Components JSON) -->
+<!-- JSON: labels: ["Trang chủ", "Tra cứu", "Thủ tục", "Cá nhân"], icons: ["home", "search", "description", "person"] -->
+<nav aria-label="Thanh điều hướng chính" class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-gutter-sm h-16 max-w-md mx-auto bg-surface-container-lowest shadow-[0_-4px_20px_rgba(0,70,60,0.04)] backdrop-blur-lg bg-surface-container-lowest/95">
+<!-- Tab 1: Trang chủ -->
+<a class="flex flex-col items-center justify-center text-outline px-3 py-1 hover:text-primary transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-2xl">home</span>
+<span class="text-label-sm font-label-sm mt-0.5">Trang chủ</span>
+</a>
+<!-- Tab 2: Tra cứu (Active on Lookup & Policy News Context) -->
+<a class="flex flex-col items-center justify-center bg-primary-fixed/30 text-primary rounded-full px-4 py-1 font-semibold hover:text-primary transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">search</span>
+<span class="text-label-sm font-label-sm mt-0.5">Tra cứu</span>
+</a>
+<!-- Tab 3: Thủ tục -->
+<a class="flex flex-col items-center justify-center text-outline px-3 py-1 hover:text-primary transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-2xl">description</span>
+<span class="text-label-sm font-label-sm mt-0.5">Thủ tục</span>
+</a>
+<!-- Tab 4: Cá nhân -->
+<a class="flex flex-col items-center justify-center text-outline px-3 py-1 hover:text-primary transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-2xl">person</span>
+<span class="text-label-sm font-label-sm mt-0.5">Cá nhân</span>
+</a>
+</nav>
+</div>
+<script src="../assets/navigation.js" defer></script></body></html>

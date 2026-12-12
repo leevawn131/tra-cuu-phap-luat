@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Thư viện xem trước các giao diện VNeLaw."
+    />
+    <title>VNeLaw — Thư viện giao diện</title>
+    <script>
+      if (new URLSearchParams(window.location.search).get("dev") !== "1") {
+        window.location.replace(
+          "./trang_ch_c_ng_tra_c_u_ph_p_lu_t_desktop/code.html",
+        );
+      }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap");
+
+      :root {
+        font-family: "Be Vietnam Pro", Arial, sans-serif;
+        color: #172b3b;
+        background: #f3f6f8;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+      }
+
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+      body { margin: 0; min-width: 320px; }
+      button, input { font: inherit; }
+      button { -webkit-tap-highlight-color: transparent; }
+
+      .app {
+        --navy: #092d49;
+        --teal: #00a896;
+        display: flex;
+        width: 100%;
+        height: 100vh;
+        min-height: 520px;
+        overflow: hidden;
+        background: #f3f6f8;
+      }
+
+      .sidebar {
+        position: fixed;
+        z-index: 20;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        width: 292px;
+        flex-direction: column;
+        height: 100vh;
+        transform: translateX(-102%);
+        transition: transform .2s ease;
+        background: #fff;
+        border-right: 1px solid #e6ebef;
+        box-shadow: 10px 0 30px rgba(12, 35, 50, .12);
+      }
+      .sidebar.open { transform: translateX(0); }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        min-height: 76px;
+        padding: 14px 20px;
+        border-bottom: 1px solid #eef1f4;
+      }
+      .brand-mark {
+        display: grid;
+        width: 40px;
+        height: 40px;
+        place-items: center;
+        border-radius: 12px;
+        color: #fff;
+        background: linear-gradient(145deg, #00a896, #087267);
+        font-family: Georgia, serif;
+        font-size: 24px;
+        font-weight: 700;
+      }
+      .brand-name { color: var(--navy); font-size: 17px; font-weight: 700; }
+      .brand-caption { margin-top: 3px; color: #94a3b2; font-size: 9px; font-weight: 700; letter-spacing: 1.15px; }
+      .close-menu, .menu-toggle { display: grid; }
+      .close-menu { width: 30px; height: 30px; place-items: center; margin-left: auto; border: 0; border-radius: 7px; color: #6d7f8d; background: #f4f7f8; cursor: pointer; font-size: 22px; }
+      .menu-toggle { flex: 0 0 32px; width: 32px; height: 32px; place-items: center; border: 1px solid #e3eaed; border-radius: 8px; color: #49606e; background: #fff; cursor: pointer; font-size: 15px; }
+
+      .sidebar-intro { display: grid; gap: 5px; padding: 20px 20px 15px; }
+      .eyebrow, .screen-category {
+        color: #8190a0;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+      .sidebar-intro strong { color: #1d3448; font-size: 14px; }
+      .screen-count { color: #8a98a6; font-size: 11px; }
+
+      .search-box {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        height: 40px;
+        margin: 0 14px 12px;
+        padding: 0 11px;
+        border: 1px solid #e5ebef;
+        border-radius: 9px;
+        color: #778897;
+        background: #f8fafb;
+      }
+      .search-box > span { font-size: 23px; line-height: 1; }
+      .search-box input { width: 100%; min-width: 0; border: 0; outline: 0; color: #243b4e; background: transparent; font-size: 12px; }
+      .search-box input::placeholder { color: #9aa8b4; }
+      .search-box input::-webkit-search-cancel-button { display: none; }
+      .clear-search { padding: 0 2px; border: 0; color: #718096; background: transparent; cursor: pointer; font-size: 19px; }
+
+      .screen-nav { flex: 1; overflow: auto; padding: 0 10px 12px; scrollbar-color: #d7e0e5 transparent; scrollbar-width: thin; }
+      .nav-group { margin: 5px 0 13px; }
+      .nav-group h2 { margin: 0; padding: 9px 10px 6px; color: #8c9aa7; font-size: 10px; font-weight: 700; letter-spacing: .55px; text-transform: uppercase; }
+      .nav-item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px; margin: 2px 0; padding: 7px 10px; border: 0; border-radius: 7px; color: #596c7a; background: transparent; text-align: left; cursor: pointer; transition: background .15s, color .15s; }
+      .nav-item:hover { color: #087c71; background: #f0f8f6; }
+      .nav-item.active { color: #087c71; background: #e8f6f3; font-weight: 600; }
+      .nav-icon { display: grid; flex: 0 0 19px; place-items: center; color: #718795; font-size: 16px; }
+      .nav-item.active .nav-icon { color: #008c7d; }
+      .nav-label { overflow: hidden; font-size: 11px; line-height: 1.45; text-overflow: ellipsis; white-space: nowrap; }
+      .empty-search { padding: 18px 10px; color: #80909e; font-size: 12px; line-height: 1.6; }
+      .sidebar-footer { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px; border-top: 1px solid #edf1f3; color: #7d8b98; font-size: 10px; }
+      .status-dot, .live-dot, .source-dot { width: 7px; height: 7px; border-radius: 50%; background: #18a779; }
+
+      .main-panel { display: flex; flex: 1; flex-direction: column; min-width: 0; height: 100%; }
+      .topbar { display: flex; flex: 0 0 54px; align-items: center; justify-content: space-between; gap: 16px; padding: 0 23px; border-bottom: 1px solid #e6ebef; background: #fff; }
+      .breadcrumbs { display: flex; align-items: center; gap: 9px; overflow: hidden; color: #82909d; font-size: 11px; white-space: nowrap; }
+      .breadcrumbs strong { overflow: hidden; color: #34495b; font-weight: 600; text-overflow: ellipsis; }
+      .crumb-separator { color: #c1cbd2; }
+      .topbar-meta { display: flex; align-items: center; gap: 7px; color: #7c8b96; font-size: 10px; }
+      .live-dot { width: 6px; height: 6px; }
+      .preview-toolbar { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 15px; min-height: 78px; padding: 12px 24px; }
+      .screen-heading { display: flex; align-items: center; gap: 12px; min-width: 0; }
+      .screen-icon { display: grid; flex: 0 0 40px; width: 40px; height: 40px; place-items: center; border: 1px solid #dcece8; border-radius: 11px; color: #078679; background: #fff; font-size: 20px; }
+      .screen-category { display: block; margin-bottom: 4px; font-size: 9px; }
+      .screen-heading h1 { overflow: hidden; max-width: min(60vw, 700px); margin: 0; color: #1a3448; font-size: 15px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+      .toolbar-actions { display: flex; align-items: center; gap: 10px; }
+      .source-badge { display: flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid #e4ebee; border-radius: 20px; color: #71818d; background: #fff; font-size: 10px; white-space: nowrap; }
+      .source-dot { width: 6px; height: 6px; }
+      .refresh-button { display: grid; width: 33px; height: 33px; place-items: center; border: 1px solid #e0e8ec; border-radius: 8px; color: #607482; background: #fff; cursor: pointer; font-size: 20px; }
+      .refresh-button:hover { border-color: #9accc3; color: #078679; }
+      .preview-stage { flex: 1; min-height: 0; margin: 0 18px 18px; overflow: hidden; border: 1px solid #dfe7eb; border-radius: 11px; background: #fff; box-shadow: 0 5px 20px rgba(27, 55, 74, .045); }
+      .preview-stage iframe { display: block; width: 100%; height: 100vh; border: 0; background: #fff; }
+      .mobile-backdrop { position: fixed; z-index: 10; inset: 0; display: block; border: 0; background: rgba(15, 31, 43, .28); }
+
+      @media (max-width: 980px) {
+        .sidebar { width: min(310px, 86vw); height: 100dvh; }
+        .topbar { justify-content: flex-start; gap: 10px; padding: 0 14px; }
+        .breadcrumbs { flex: 1; }
+        .breadcrumbs > span:first-child, .breadcrumbs > span:nth-child(2) { display: none; }
+        .breadcrumbs strong { max-width: 45vw; }
+        .topbar-meta { font-size: 9px; }
+        .preview-toolbar { min-height: 72px; padding: 10px 13px; }
+        .screen-icon { flex-basis: 36px; width: 36px; height: 36px; }
+        .screen-heading h1 { max-width: 48vw; font-size: 13px; }
+        .screen-category { font-size: 8px; }
+        .source-badge { padding: 6px 8px; font-size: 9px; }
+        .refresh-button { width: 31px; height: 31px; }
+        .preview-stage { margin: 0 8px 8px; border-radius: 8px; }
+      }
+      @media (max-width: 420px) {
+        .topbar-meta { display: none; }
+        .screen-heading { gap: 8px; }
+        .screen-icon { flex-basis: 32px; width: 32px; height: 32px; border-radius: 9px; }
+        .screen-heading h1 { max-width: 45vw; font-size: 12px; }
+        .toolbar-actions { gap: 6px; }
+        .source-badge { gap: 5px; padding: 6px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-mark">V</div>
+          <div>
+            <div class="brand-name">VNeLaw</div>
+            <div class="brand-caption">THƯ VIỆN GIAO DIỆN</div>
+          </div>
+          <button class="close-menu" id="close-menu" aria-label="Đóng danh mục">×</button>
+        </div>
+        <div class="sidebar-intro">
+          <span class="eyebrow">BỘ SƯU TẬP</span>
+          <strong>Giao diện sản phẩm</strong>
+          <span class="screen-count">33 màn hình</span>
+        </div>
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="search" type="search" placeholder="Tìm giao diện..." aria-label="Tìm giao diện" />
+          <button class="clear-search" id="clear-search" type="button" aria-label="Xóa tìm kiếm" hidden>×</button>
+        </label>
+        <nav class="screen-nav" id="screen-nav" aria-label="Danh sách giao diện"></nav>
+        <div class="sidebar-footer">
+          <span class="status-dot"></span>
+          <span>33 giao diện Stitch đã sẵn sàng</span>
+        </div>
+      </aside>
+
+      <button class="mobile-backdrop" id="backdrop" aria-label="Đóng danh mục" hidden></button>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <button class="menu-toggle" id="menu-toggle" aria-label="Mở danh mục"><span class="material-symbols-outlined" aria-hidden="true">menu</span></button>
+          <div class="breadcrumbs">
+            <span>VNeLaw</span><span class="crumb-separator">/</span>
+            <span id="breadcrumb-group">Khám phá</span><span class="crumb-separator">/</span>
+            <strong id="breadcrumb-title">Trang chủ VNeLaw</strong>
+          </div>
+          <div class="topbar-meta"><span class="live-dot"></span><span>Preview</span></div>
+        </header>
+        <section class="preview-toolbar">
+          <div class="screen-heading">
+            <div class="screen-icon" id="screen-icon">⌂</div>
+            <div>
+              <span class="screen-category" id="screen-category">Khám phá</span>
+              <h1 id="screen-title">Trang chủ VNeLaw</h1>
+            </div>
+          </div>
+          <div class="toolbar-actions">
+            <span class="source-badge"><span class="source-dot"></span><span id="view-mode-label">Giao diện gốc</span></span>
+            <button class="refresh-button" id="refresh" title="Tải lại giao diện" aria-label="Tải lại giao diện">↻</button>
+          </div>
+        </section>
+        <section class="preview-stage" id="preview-stage" aria-label="Xem trước giao diện">
+          <div class="preview-canvas" id="preview-canvas">
+            <iframe id="preview" title="Trang chủ VNeLaw"></iframe>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const screens = [
+        { folder: "trang_ch_c_ng_tra_c_u_ph_p_lu_t_desktop", title: "Trang chủ VNeLaw", group: "Khám phá", icon: "⌂" },
+        { folder: "giao_di_n_ch_nh_khi_v_o_app", title: "Màn hình khi vào ứng dụng", group: "Khám phá", icon: "✦" },
+        { folder: "c_ng_tra_c_u_ph_p_lu_t_h_p_ng_s", title: "Cổng tra cứu pháp luật hợp đồng số", group: "Tra cứu & văn bản", icon: "⌕" },
+        { folder: "giao_di_n_ch_c_n_ng_tra_c_u_h_p_ng", title: "Tra cứu hợp đồng", group: "Tra cứu & văn bản", icon: "⌕" },
+        { folder: "tra_c_u_r_so_t_h_p_ng_desktop", title: "Rà soát hợp đồng bằng AI", group: "Tra cứu & văn bản", icon: "◈" },
+        { folder: "giao_di_n_ch_c_n_ng_tra_c_u_h_p_ng_t_i_t_i_li_u_l_n_ngay", title: "Tóm tắt tài liệu vừa tải lên", group: "Tra cứu & văn bản", icon: "▤" },
+        { folder: "t_m_t_t_v_n_b_n_ph_p_lu_t_h_p_ng_v_i_u_kho_n_desktop", title: "Tóm tắt văn bản & điều khoản", group: "Tra cứu & văn bản", icon: "▤" },
+        { folder: "danh_m_c_v_n_b_n_ph_p_lu_t_so_s_nh_hi_u_l_c", title: "Danh mục & so sánh văn bản", group: "Tra cứu & văn bản", icon: "☷" },
+        { folder: "c_m_nang_h_ng_d_n_tra_c_u_h_p_ng", title: "Cẩm nang tra cứu hợp đồng", group: "Tra cứu & văn bản", icon: "▣" },
+        { folder: "vnelaw_b_i_en_tra_c_u_h_p_ng_desktop", title: "Điều khoản hợp đồng thuê nhà", group: "Tra cứu & văn bản", icon: "⌂" },
+        { folder: "tra_c_u_h_p_ng_b_i_en_h_i_desktop", title: "Hỏi đáp hợp đồng thuê nhà", group: "Tra cứu & văn bản", icon: "?" },
+        { folder: "kho_h_p_ng_m_u_bi_u_m_u_chu_n_desktop", title: "Kho hợp đồng & biểu mẫu", group: "Hợp đồng", icon: "▧" },
+        { folder: "giao_di_n_ch_c_n_ng_h_p_ng_m_u", title: "Chi tiết hợp đồng mẫu", group: "Hợp đồng", icon: "▧" },
+        { folder: "ai_h_tr_so_n_th_o_h_p_ng_t_m_u_chu_n", title: "Soạn thảo hợp đồng bằng AI", group: "Hợp đồng", icon: "✎" },
+        { folder: "qu_n_l_h_p_ng_c_nh_n_nh_c_h_n_th_ng_minh_desktop", title: "Quản lý & nhắc hạn hợp đồng", group: "Hợp đồng", icon: "◷" },
+        { folder: "qu_n_l_h_p_ng_c_nh_b_o_lu_t_m_i", title: "Cảnh báo luật mới cho hợp đồng", group: "Hợp đồng", icon: "◉" },
+        { folder: "c_nh_b_o_v_n_b_n_m_i_theo_h_p_ng_desktop", title: "Cảnh báo văn bản mới", group: "Hợp đồng", icon: "♧" },
+        { folder: "c_i_t_th_ng_b_o_c_nh_b_o_thay_i_lu_t", title: "Cài đặt thông báo & cảnh báo", group: "Hợp đồng", icon: "⚙" },
+        { folder: "c_ng_c_t_nh_thu_l_ph_t_ng", title: "Công cụ tính thuế & lệ phí", group: "Tiện ích", icon: "＄" },
+        { folder: "h_ng_d_n_th_t_c_h_nh_ch_nh_mobile", title: "Hướng dẫn thủ tục hành chính", group: "Tiện ích", icon: "☷" },
+        { folder: "trung_t_m_ti_n_ch_d_ch_v_ph_p_l_s", title: "Trung tâm tiện ích pháp lý", group: "Tiện ích", icon: "✣" },
+        { folder: "tin_t_c_ph_bi_n_ph_p_lu_t_desktop", title: "Tin tức pháp luật (máy tính)", group: "Tin tức", icon: "▤" },
+        { folder: "tin_t_c_ph_bi_n_ph_p_lu_t_mobile", title: "Tin tức pháp luật (điện thoại)", group: "Tin tức", icon: "▤" },
+        { folder: "chatbot_ph_p_l_h_i_p_ph_p_lu_t_desktop", title: "Chatbot hỏi đáp pháp luật", group: "Tư vấn luật sư", icon: "☏" },
+        { folder: "tr_l_ai_h_i_p_ph_p_lu_t_24_7_mobile", title: "Trợ lý pháp luật AI 24/7", group: "Tư vấn luật sư", icon: "✦" },
+        { folder: "h_i_p_v_i_lu_t_s_desktop", title: "Hỏi đáp với luật sư", group: "Tư vấn luật sư", icon: "☏" },
+        { folder: "chi_ti_t_h_s_lu_t_s_ch_n_l_ch_t_v_n", title: "Hồ sơ luật sư & chọn lịch", group: "Tư vấn luật sư", icon: "♙" },
+        { folder: "k_t_n_i_t_l_ch_t_v_n_lu_t_s_mobile", title: "Kết nối & đặt lịch luật sư", group: "Tư vấn luật sư", icon: "▦" },
+        { folder: "x_c_nh_n_t_l_ch_thanh_to_n_t_v_n_lu_t_s", title: "Xác nhận lịch & thanh toán", group: "Tư vấn luật sư", icon: "✓" },
+        { folder: "phi_n_t_v_n_video_call_tr_c_tuy_n_v_i_lu_t_s", title: "Tư vấn luật sư qua video", group: "Tư vấn luật sư", icon: "▣" },
+        { folder: "bi_n_b_n_t_m_t_t_ph_p_l_s_sau_phi_n_t_v_n", title: "Biên bản sau phiên tư vấn", group: "Tư vấn luật sư", icon: "▤" },
+        { folder: "qu_n_l_h_s_c_nh_n_v_gi_y_t_s_mobile", title: "Hồ sơ cá nhân & ví giấy tờ", group: "Tài khoản", icon: "♙" },
+        { folder: "f7_b_o_m_t_che_th_ng_tin_nh_y_c_m_mobile", title: "Bảo mật thông tin cá nhân", group: "Tài khoản", icon: "♧" }
+      ];
+
+      const groups = [
+        "Khám phá", "Tra cứu & văn bản", "Hợp đồng", "Tiện ích",
+        "Tin tức", "Tư vấn luật sư", "Tài khoản"
+      ];
+      const nav = document.getElementById("screen-nav");
+      const search = document.getElementById("search");
+      const clearSearch = document.getElementById("clear-search");
+      const preview = document.getElementById("preview");
+      const viewModeLabel = document.getElementById("view-mode-label");
+      const sidebar = document.getElementById("sidebar");
+      const backdrop = document.getElementById("backdrop");
+      let activeFolder = "";
+
+      function updateViewModeLabel() {
+        viewModeLabel.textContent = "Giao diện gốc";
+      }
+
+      function selectScreen(screen) {
+        activeFolder = screen.folder;
+        preview.src = "./" + screen.folder + "/code.html";
+        preview.title = screen.title;
+        updateViewModeLabel();
+        document.getElementById("screen-title").textContent = screen.title;
+        document.getElementById("screen-category").textContent = screen.group;
+        document.getElementById("screen-icon").textContent = screen.icon;
+        document.getElementById("breadcrumb-group").textContent = screen.group;
+        document.getElementById("breadcrumb-title").textContent = screen.title;
+        document.querySelectorAll(".nav-item").forEach((item) => {
+          const selected = item.dataset.folder === activeFolder;
+          item.classList.toggle("active", selected);
+          if (selected) item.setAttribute("aria-current", "page");
+          else item.removeAttribute("aria-current");
+        });
+        closeMenu();
+      }
+
+      function renderNavigation() {
+        const query = search.value.trim().toLocaleLowerCase("vi");
+        nav.replaceChildren();
+        let visibleCount = 0;
+
+        groups.forEach((group) => {
+          const items = screens.filter((screen) =>
+            screen.group === group &&
+            screen.title.toLocaleLowerCase("vi").includes(query)
+          );
+          if (!items.length) return;
+          visibleCount += items.length;
+
+          const section = document.createElement("section");
+          section.className = "nav-group";
+          const heading = document.createElement("h2");
+          heading.textContent = group;
+          section.appendChild(heading);
+
+          items.forEach((screen) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "nav-item";
+            button.dataset.folder = screen.folder;
+            button.title = screen.title;
+            if (screen.folder === activeFolder) button.classList.add("active");
+
+            const icon = document.createElement("span");
+            icon.className = "nav-icon";
+            icon.setAttribute("aria-hidden", "true");
+            icon.textContent = screen.icon;
+            const label = document.createElement("span");
+            label.className = "nav-label";
+            label.textContent = screen.title;
+            button.append(icon, label);
+            button.addEventListener("click", () => selectScreen(screen));
+            section.appendChild(button);
+          });
+          nav.appendChild(section);
+        });
+
+        if (!visibleCount) {
+          const empty = document.createElement("div");
+          empty.className = "empty-search";
+          empty.textContent = "Không tìm thấy giao diện phù hợp.";
+          nav.appendChild(empty);
+        }
+      }
+
+      function openMenu() {
+        sidebar.classList.add("open");
+        backdrop.hidden = false;
+      }
+      function closeMenu() {
+        sidebar.classList.remove("open");
+        backdrop.hidden = true;
+      }
+
+      search.addEventListener("input", () => {
+        clearSearch.hidden = !search.value;
+        renderNavigation();
+      });
+      clearSearch.addEventListener("click", () => {
+        search.value = "";
+        clearSearch.hidden = true;
+        renderNavigation();
+        search.focus();
+      });
+      document.getElementById("refresh").addEventListener("click", () => {
+        if (activeFolder) preview.src = "./" + activeFolder + "/code.html";
+      });
+      document.getElementById("menu-toggle").addEventListener("click", openMenu);
+      document.getElementById("close-menu").addEventListener("click", closeMenu);
+      backdrop.addEventListener("click", closeMenu);
+      renderNavigation();
+      selectScreen(screens[0]);
+    </script>
+  </body>
+</html>

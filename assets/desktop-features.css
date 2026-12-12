@@ -1,0 +1,89 @@
+@media (min-width: 1024px) {
+  body.feature-web-page {
+    display: block !important;
+    min-width: 1024px;
+    padding: 0 !important;
+    background: #f4f8f7;
+  }
+
+  .feature-page-shell {
+    width: calc(100% - 260px) !important;
+    max-width: none !important;
+    min-height: 100vh;
+    margin: 0 0 0 260px !important;
+    padding-bottom: 32px !important;
+    overflow: visible !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .feature-page-shell [class*="max-w-"] {
+    max-width: none !important;
+  }
+
+  .feature-page-shell > header {
+    position: sticky !important;
+    top: 0;
+    z-index: 60 !important;
+    width: 100% !important;
+    background: #fff;
+  }
+
+  .feature-page-shell > div[class~="h-8"] {
+    display: none !important;
+  }
+
+  .feature-page-shell > main {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 32px clamp(24px, 4vw, 56px) !important;
+  }
+
+  .feature-page-shell main .grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
+  }
+
+  body.feature-web-page nav[class*="fixed"][class*="bottom"] {
+    display: none !important;
+  }
+
+  .feature-web-sidebar {
+    position: fixed;
+    z-index: 100;
+    inset: 0 auto 0 0;
+    display: flex;
+    width: 260px;
+    flex-direction: column;
+    gap: 6px;
+    padding: 24px 16px;
+    border-right: 1px solid #e1e9e7;
+    background: #fff;
+    box-shadow: 4px 0 18px rgba(0, 70, 60, 0.04);
+  }
+
+  .feature-web-sidebar a {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 10px;
+    color: #3c4946;
+    font: 500 14px/1.4 "Be Vietnam Pro", Arial, sans-serif;
+    text-decoration: none;
+  }
+
+  .feature-web-sidebar a:hover,
+  .feature-web-sidebar a[aria-current="page"] {
+    color: #006b5f;
+    background: #e6fffa;
+  }
+
+  .feature-web-sidebar .feature-web-brand {
+    min-height: 56px;
+    margin-bottom: 16px;
+    color: #006b5f;
+    font-size: 20px;
+    font-weight: 700;
+  }
+}

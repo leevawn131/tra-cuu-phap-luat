@@ -1,0 +1,24 @@
+@media (min-width: 1024px) {
+  body.mobile-app-page {
+    display: flex !important;
+    justify-content: center;
+    min-height: 100vh;
+    background: #edf3f1 !important;
+  }
+
+  body.mobile-app-page .mobile-app-shell {
+    width: 430px !important;
+    max-width: 430px !important;
+    min-height: 100vh;
+    margin: 0 auto !important;
+    overflow: visible !important;
+    box-shadow: 0 0 32px rgba(15, 61, 52, 0.12);
+  }
+
+  body.mobile-app-page nav[class*="fixed"][class*="bottom"],
+  body.mobile-app-page [class*="fixed"][class*="bottom"][class*="inset-x"] {
+    left: calc(50% - 215px) !important;
+    right: auto !important;
+    width: 430px !important;
+  }
+}
