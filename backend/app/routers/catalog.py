@@ -13,7 +13,7 @@ from app.core.clock import now_utc
 from app.core.config import get_settings
 from app.db.session import get_db
 from app.deps import current_user
-from app.models import DocRow, LawyerProfileRow, LawyerRow, NewsRow, TemplateRow, User
+from app.models import DocRow, LawyerProfileRow, LawyerRow, LegalDocument, LegalUnit, NewsRow, TemplateRow, User
 from app.schemas import LawyerProfileIn, PromoIn
 
 router = APIRouter(tags=["Tra cứu"])
@@ -32,9 +32,7 @@ def hit(text: str, q: str | None) -> bool:
 @router.get("/news")
 def list_news(category: str | None = None, q: str | None = None, db: Session = Depends(get_db)):
     rows = db.query(NewsRow).order_by(NewsRow.date.desc(), NewsRow.id.desc()).all()
-    return [
-        r.data for r in rows if (not category or r.category == category) and hit(r.data["title"] + r.data["summary"], q)
-    ]
+    return [r.data for r in rows if (not category or r.category == category) and hit(r.data["title"] + r.data["summary"], q)]
 
 
 @router.get("/news/{news_id}")
@@ -43,6 +41,35 @@ def get_news(news_id: int, db: Session = Depends(get_db)):
     if row is None:
         raise HTTPException(404, "Không tìm thấy bài viết")
     return row.data
+
+
+def _real_doc(d: LegalDocument, outline: list[str]) -> dict:
+    return {
+        "id": d.id,
+        "title": d.title,
+        "kind": d.kind,
+        "number": d.number or "chưa rõ",
+        "issuer": d.issuer or "",
+        "year": d.issued_date.year if d.issued_date else (d.effective_date.year if d.effective_date else 0),
+        "effectiveDate": d.effective_date.isoformat() if d.effective_date else "",
+        "status": d.status,
+        "field": d.field,
+        "summary": d.summary,
+        "outline": outline,
+        "isNew": bool(d.effective_date and (date.today() - d.effective_date).days <= 365),
+        "sample": False,
+        "sourceName": d.source_name,
+        "sourceUrl": d.source_url,
+        "note": "Nội dung lấy từ bản công bố công khai, có thể chưa hợp nhất các lần sửa đổi. Hãy đối chiếu bản chính thức khi sử dụng.",
+    }
+
+
+def _chapters(db: Session, doc_id: str) -> list[str]:
+    seen: list[str] = []
+    for (ch,) in db.query(LegalUnit.chapter).filter_by(doc_id=doc_id).order_by(LegalUnit.ordinal):
+        if ch and ch not in seen:
+            seen.append(ch)
+    return seen
 
 
 @router.get("/documents")
@@ -55,44 +82,66 @@ def list_documents(
     only_new: bool = False,
     db: Session = Depends(get_db),
 ):
-    query = db.query(DocRow)
-    if kind:
-        query = query.filter(DocRow.kind.in_(kind))
-    if field:
-        query = query.filter(DocRow.field == field)
-    if year:
-        query = query.filter(DocRow.year == year)
-    if status:
-        query = query.filter(DocRow.status == status)
-    if only_new:
-        query = query.filter(DocRow.is_new.is_(True))
-    rows = query.order_by(DocRow.effective.desc()).all()
-    return [
-        r.data
-        for r in rows
-        if hit(
-            " ".join([r.data["title"], r.data["number"], r.data["field"], r.data["summary"]]),
-            q,
-        )
-    ]
+    """Văn bản thật đã nạp (sample=false) và văn bản minh hoạ cho lĩnh vực chưa có dữ liệu thật (sample=true)."""
+    real = [_real_doc(d, _chapters(db, d.id)) for d in db.query(LegalDocument)]
+    real_numbers = {d["number"] for d in real}
+    demo = [r.data for r in db.query(DocRow) if r.data.get("number") not in real_numbers]
+    out = []
+    for d in real + demo:
+        if kind and d["kind"] not in kind:
+            continue
+        if field and d["field"] != field:
+            continue
+        if year and d["year"] != year:
+            continue
+        if status and d["status"] != status:
+            continue
+        if only_new and not d.get("isNew"):
+            continue
+        if not hit(" ".join([d["title"], d["number"], d["field"], d["summary"]]), q):
+            continue
+        out.append(d)
+    return sorted(out, key=lambda d: (d["sample"], -int((d["effectiveDate"] or "0").replace("-", ""))))
 
 
 @router.get("/documents/{doc_id}")
 def get_document(doc_id: str, db: Session = Depends(get_db)):
-    row = db.get(DocRow, doc_id)
-    if row is None:
-        raise HTTPException(404, "Không tìm thấy văn bản")
-    return row.data
+    d = db.get(LegalDocument, doc_id)
+    if d is None:
+        row = db.get(DocRow, doc_id)
+        if row is None:
+            raise HTTPException(404, "Không tìm thấy văn bản")
+        return row.data
+    arts: list[dict] = []
+    for u in db.query(LegalUnit).filter_by(doc_id=doc_id).order_by(LegalUnit.ordinal):
+        if not arts or arts[-1]["no"] != u.article_no:
+            arts.append({"no": u.article_no, "title": u.article_title, "chapter": u.chapter, "section": u.section, "units": []})
+        arts[-1]["units"].append({"id": u.id, "clauseNo": u.clause_no, "text": u.text})
+    return {**_real_doc(d, [a for a in dict.fromkeys(a["chapter"] for a in arts) if a]), "articles": arts}
+
+
+@router.get("/legal/units/{unit_id}")
+def get_unit(unit_id: str, db: Session = Depends(get_db)):
+    u = db.get(LegalUnit, unit_id)
+    if u is None:
+        raise HTTPException(404, "Không tìm thấy điều khoản")
+    d = db.get(LegalDocument, u.doc_id)
+    return {
+        "id": u.id,
+        "docId": u.doc_id,
+        "docTitle": d.title,
+        "articleTitle": u.article_title,
+        "clauseNo": u.clause_no,
+        "text": u.text,
+        "url": f"/van-ban/xem/{u.doc_id}#dieu-{u.article_no}",
+        "sourceUrl": d.source_url,
+    }
 
 
 @router.get("/templates")
 def list_templates(q: str | None = None, kind: str | None = None, db: Session = Depends(get_db)):
     rows = db.query(TemplateRow).all()
-    return [
-        r.data
-        for r in rows
-        if (not kind or r.kind == kind) and hit(" ".join([r.data["name"], r.data["desc"], r.data["kind"]]), q)
-    ]
+    return [r.data for r in rows if (not kind or r.kind == kind) and hit(" ".join([r.data["name"], r.data["desc"], r.data["kind"]]), q)]
 
 
 @router.get("/templates/{template_id}")

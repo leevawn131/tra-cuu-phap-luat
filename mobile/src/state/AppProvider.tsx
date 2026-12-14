@@ -7,6 +7,8 @@ import { PLANS, TRIAL_DAYS } from "../shared/config/plans";
 import type { PlanId } from "../shared/config/plans";
 import { sampleContracts } from "../shared/data/contracts";
 import { addDays, daysUntil, todayISO } from "../shared/lib/format";
+import { DEMO, hasSession, logout as authLogout } from "../api/auth";
+import { contractsApi } from "../api/ai";
 
 const KEY = "vnelaw-demo-v1";
 
@@ -35,6 +37,21 @@ export default function AppProvider({ children }: { children: ReactNode }) {
 
   const patch = useCallback((p: Partial<AppData>) => setD((s) => (s ? { ...s, ...p } : s)), []);
 
+  // Đăng nhập thật (có phiên trên máy chủ): tải hợp đồng của tài khoản thay cho hợp đồng mẫu, và đồng bộ mọi thay đổi.
+  const [sessionOf, setSessionOf] = useState<string | null>(null);
+  const userEmail = d?.user?.email;
+  const server = !!userEmail && sessionOf === userEmail;
+  useEffect(() => {
+    if (!userEmail || DEMO) return;
+    let live = true;
+    void hasSession().then((ok) => {
+      if (!live) return;
+      setSessionOf(ok ? userEmail : null);
+      if (ok) contractsApi.list().then((list) => { if (live) patch({ contracts: list }); }).catch(() => undefined);
+    });
+    return () => { live = false; };
+  }, [userEmail, patch]);
+
   const value = useMemo<AppCtx | null>(() => {
     if (!d) return null;
     const expired = d.planExpires !== null && daysUntil(d.planExpires) < 0;
@@ -42,10 +59,19 @@ export default function AppProvider({ children }: { children: ReactNode }) {
     const limit = PLANS[plan].dailyQuestions;
     const used = d.usage.date === todayISO() ? d.usage.count : 0;
     const up = (fn: (s: AppData) => AppData) => setD((s) => (s ? fn(s) : s));
+    const push = (fn: () => Promise<unknown>) => { if (server) void fn().catch(() => undefined); };
     return {
       ...d, plan, limit, questionsLeft: Math.max(0, limit - used),
       login: (user, server) => patch(server ? { user, planId: server.plan, planExpires: server.planExpires, trialUsed: server.trialUsed || d.trialUsed } : { user }),
-      logout: () => patch({ user: null }),
+      logout: () => {
+        void authLogout();
+        // Hợp đồng thật của tài khoản không để lại trên máy sau khi đăng xuất.
+        patch({ user: null, planId: "free", planExpires: null, ...(server ? { contracts: sampleContracts, chat: [] } : {}) });
+      },
+      applyServerUser: (u) => patch({
+        user: { name: u.name, email: u.email, role: u.role, emailVerified: u.emailVerified, aiConsent: u.aiConsent },
+        planId: u.plan, planExpires: u.planExpires, trialUsed: u.trialUsed,
+      }),
       subscribe: (planId, term) => patch({ planId, planExpires: addDays(todayISO(), term === "year" ? 365 : 30) }),
       startTrial: (extra = 0) => {
         if (d.trialUsed) return false;
@@ -58,12 +84,12 @@ export default function AppProvider({ children }: { children: ReactNode }) {
         return true;
       },
       syncUsage: (u) => up((s) => ({ ...s, usage: { date: todayISO(), count: u } })),
-      addContract: (c) => up((s) => ({ ...s, contracts: [c, ...s.contracts] })),
-      updateContract: (id, p) => up((s) => ({ ...s, contracts: s.contracts.map((c) => (c.id === id ? { ...c, ...p } : c)) })),
+      addContract: (c) => { up((s) => ({ ...s, contracts: [c, ...s.contracts] })); push(() => contractsApi.save(c)); },
+      updateContract: (id, p) => { up((s) => ({ ...s, contracts: s.contracts.map((c) => (c.id === id ? { ...c, ...p } : c)) })); push(() => contractsApi.update(id, p)); },
       setContracts: (contracts) => patch({ contracts }),
       addMember: (m) => up((s) => (s.team.some((x) => x.email === m.email) ? s : { ...s, team: [...s.team, m] })),
       removeMember: (email) => up((s) => ({ ...s, team: s.team.filter((x) => x.email !== email) })),
-      removeContract: (id) => up((s) => ({ ...s, contracts: s.contracts.filter((c) => c.id !== id) })),
+      removeContract: (id) => { up((s) => ({ ...s, contracts: s.contracts.filter((c) => c.id !== id) })); push(() => contractsApi.remove(id)); },
       markAlertRead: (id) => up((s) => (s.readAlerts.includes(id) ? s : { ...s, readAlerts: [...s.readAlerts, id] })),
       addConsultation: (c) => up((s) => ({ ...s, consultations: [c, ...s.consultations] })),
       addMessage: (id, m) => up((s) => ({ ...s, consultations: s.consultations.map((c) => (c.id === id ? { ...c, messages: [...c.messages, m], status: m.from === "lawyer" ? "Đã trả lời" : c.status } : c)) })),
@@ -76,7 +102,7 @@ export default function AppProvider({ children }: { children: ReactNode }) {
       setChat: (updater) => up((s) => ({ ...s, chat: updater(s.chat) })),
       resetDemo: () => setD(initial()),
     };
-  }, [d, patch]);
+  }, [d, patch, server]);
 
   if (!value) return null;
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

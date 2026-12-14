@@ -7,9 +7,10 @@ from pathlib import Path
 
 from sqlalchemy.orm import Session
 
-from app.core.security import hash_password
+from app.core.clock import now_utc
+from app.core.security import encrypt_json, hash_password
 from app.db.session import Base, SessionLocal, engine
-from app.models import AlertRow, ContractRow, DocRow, LawyerRow, NewsRow, TemplateRow, User
+from app.models import ContractRow, DocRow, LawyerRow, NewsRow, TemplateRow, User
 
 DIR = Path(__file__).resolve().parent / "seed_data"
 
@@ -60,22 +61,20 @@ def _shift(iso: str, delta: int) -> str:
 
 
 def seed_user_demo_data(db: Session, user_id: int) -> None:
-    """Tạo các hợp đồng mẫu và thông báo luật mới (minh hoạ) cho người dùng. Chạy lại an toàn."""
+    """Tạo các hợp đồng mẫu (mã hoá) cho tài khoản demo. Chạy lại an toàn. Không tạo cảnh báo luật mới giả."""
     raw = _load("contracts")
     delta = (date.today() - date.fromisoformat(raw["baseDate"])).days
     for c in raw["contracts"]:
-        c = json.loads(json.dumps(c))  # bản sao
+        c = json.loads(json.dumps(c))
         cid = f"{c['id']}-u{user_id}"
         c["id"] = cid
         for k in ("startDate", "endDate"):
             c[k] = _shift(c[k], delta)
         for m in c["milestones"]:
             m["date"] = _shift(m["date"], delta)
-        db.merge(ContractRow(id=cid, user_id=user_id, data=c))
-    for a in raw["alerts"]:
-        aid = f"{a['id']}-u{user_id}"
-        data = {**a, "id": aid, "contractId": f"{a['contractId']}-u{user_id}", "date": _shift(a["date"], delta)}
-        db.merge(AlertRow(id=aid, user_id=user_id, data=data))
+        row = db.get(ContractRow, cid)
+        if row is None:
+            db.add(ContractRow(id=cid, user_id=user_id, data_enc=encrypt_json(c)))
     db.commit()
 
 
@@ -93,7 +92,7 @@ DEMO_ACCOUNTS = [
 
 
 def seed_demo_accounts(db: Session) -> list[str]:
-    """Tạo (hoặc cập nhật gói) hai tài khoản demo: premium và doanhnghiep, hạn dùng 1 năm."""
+    """Chỉ dùng cho môi trường dev. Tạo (hoặc cập nhật gói) hai tài khoản demo: premium và doanhnghiep, hạn dùng 1 năm."""
     made = []
     for a in DEMO_ACCOUNTS:
         user = db.query(User).filter_by(username=a["username"]).first()
@@ -104,6 +103,9 @@ def seed_demo_accounts(db: Session) -> list[str]:
                 email=a["email"],
                 password_hash=hash_password(DEMO_PASSWORD),
                 role="user",
+                email_verified=True,
+                tos_accepted_at=now_utc(),
+                ai_consent_at=now_utc(),
             )
             db.add(user)
             db.commit()

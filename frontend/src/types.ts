@@ -32,8 +32,9 @@ export type ContractTemplate = {
   clauses: TemplateClause[];
 };
 
-export type Citation = { docId: string; label: string; note?: string };
-export type ChatMessage = { id: string; role: "user" | "assistant"; text: string; citations?: Citation[]; followUps?: string[]; suggestLawyer?: boolean };
+/** Trích dẫn. Từ server: unitId, url (mở đúng điều), sourceUrl (nguồn gốc), excerpt (đoạn trích). */
+export type Citation = { docId: string; label: string; note?: string | null; unitId?: string; url?: string; sourceUrl?: string; excerpt?: string };
+export type ChatMessage = { id: string; role: "user" | "assistant"; text: string; citations?: Citation[]; followUps?: string[]; suggestLawyer?: boolean; notice?: string | null; sample?: boolean };
 
 export type Clause = { id: string; title: string; text: string; tags: string[] };
 export type Milestone = { id: string; label: string; date: string; kind: "payment" | "expire" | "renew" | "start"; done?: boolean };

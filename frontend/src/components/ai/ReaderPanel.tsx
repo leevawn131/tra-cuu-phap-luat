@@ -6,6 +6,7 @@ import Disclaimer from "../common/Disclaimer";
 import CitationCard from "../common/CitationCard";
 import QuotaBar from "./QuotaBar";
 import { api } from "../../api";
+import { ApiError } from "../../api/client";
 import { canUse } from "../../config/plans";
 import { useApp } from "../../state/context";
 import { norm } from "../../lib/format";
@@ -63,13 +64,16 @@ export default function ReaderPanel({ initialContractId, focusClause }: { initia
     const base: Answer = { mode, quote: sel.text, clauseId: sel.clauseId };
     setErr("");
     if (mode === "related") { setAnswer(base); setSel(null); return; }
-    if (!app.consumeQuestion()) { setErr("Bạn đã hết lượt hỏi hôm nay."); setSel(null); return; }
+    if (app.questionsLeft <= 0) { setErr("Bạn đã hết lượt hỏi hôm nay."); setSel(null); return; }
     setBusy(true); setAnswer(base); setSel(null);
+    const clauseText = contract.clauses.find((c) => c.id === base.clauseId)?.text ?? "";
     try {
-      const canned = await api.ask(base.quote);
+      const canned = await api.explain(base.quote, mode, clauseText);
+      if (canned.quota) app.syncUsage(canned.quota.limit - canned.quota.left);
+      else app.consumeQuestion();
       setAnswer({ ...base, canned });
-    } catch {
-      setErr("Không lấy được câu trả lời. Hãy thử lại.");
+    } catch (e) {
+      setErr(e instanceof ApiError ? e.message : "Không lấy được câu trả lời. Hãy thử lại.");
     } finally {
       setBusy(false);
     }
@@ -112,9 +116,8 @@ export default function ReaderPanel({ initialContractId, focusClause }: { initia
               ) : busy || !answer.canned ? <p className="muted"><span className="typing"><i /><i /><i /></span> Đang tra cứu căn cứ...</p> : (
                 <>
                   {answer.mode === "explain" && <p>{answer.canned.text}</p>}
-                  <div className="citations"><strong className="small">Căn cứ (bấm để xem nguồn)</strong>{answer.canned.citations.map((c) => <CitationCard key={c.label} c={c} />)}</div>
+                  <div className="citations"><strong className="small">Căn cứ (bấm để xem nguồn)</strong>{answer.canned.citations.length === 0 ? <p className="muted small">Chưa tìm thấy căn cứ trong dữ liệu hiện có.</p> : answer.canned.citations.map((c, i) => <CitationCard key={c.unitId ?? c.label} c={c} index={c.unitId ? i + 1 : undefined} />)}</div>
                   {relatedClauses.length > 0 && <p className="small muted">Điều khoản liên quan đã được tô nhẹ: {relatedClauses.map((c) => c.title.split(".")[0]).join(", ")}.</p>}
-                  <span className="small muted">Câu trả lời mẫu (dữ liệu minh hoạ)</span>
                 </>
               )}
               <Disclaimer />

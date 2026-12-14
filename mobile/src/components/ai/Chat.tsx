@@ -6,7 +6,8 @@ import Quota from "./Quota";
 import Upgrade from "../Upgrade";
 import Icon from "../Icon";
 import { Button, Chip, Disclaimer, H3, Muted, Row } from "../ui";
-import { api } from "../../api";
+import { ask } from "../../api/ai";
+import { AuthError } from "../../api/auth";
 import { starterQuestions } from "../../shared/data/chat";
 import { uid } from "../../shared/lib/format";
 import { useApp } from "../../shared/state/context";
@@ -27,11 +28,13 @@ export default function Chat({ initialQuestion }: { initialQuestion: string }) {
     app.setChat((p) => [...p, { id: uid("u"), role: "user", text: q }]);
     setBusy(true);
     try {
-      const a = await api.ask(q);
-      app.setChat((p) => [...p, { id: uid("a"), role: "assistant", text: a.text, citations: a.citations, followUps: a.followUps, suggestLawyer: a.suggestLawyer }]);
+      const a = await ask(q);
+      const text = [a.notice, a.text, a.sample ? "(Câu trả lời mẫu, dữ liệu minh hoạ)" : null].filter(Boolean).join("\n\n");
+      app.setChat((p) => [...p, { id: uid("a"), role: "assistant", text, citations: a.citations, followUps: a.followUps, suggestLawyer: a.suggestLawyer }]);
       app.setLegalContext({ topic: q, summary: a.text.slice(0, 220) });
-    } catch {
-      setFailed(q);
+    } catch (e) {
+      if (e instanceof AuthError) app.setChat((p) => [...p, { id: uid("a"), role: "assistant", text: e.message }]);
+      else setFailed(q);
     } finally {
       setBusy(false);
       setTimeout(() => scroll.current?.scrollToEnd({ animated: true }), 80);

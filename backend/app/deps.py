@@ -1,28 +1,29 @@
-"""Phụ thuộc dùng chung: người dùng hiện tại, gói đang hiệu lực, hạn mức câu hỏi."""
+"""Phụ thuộc dùng chung: người dùng hiện tại (JWT), gói đang hiệu lực, hạn mức câu hỏi."""
 
 from datetime import date
 
-from fastapi import Depends, Header, HTTPException, Request
+from fastapi import Depends, Header, Request
 from sqlalchemy.orm import Session
 
+from app.core.errors import AppError
 from app.core.plans import PAID_FEATURES_PLANS, PLAN_LIMITS
-from app.core.security import read_token
+from app.core.security import read_access_token
 from app.db.session import get_db
 from app.models import Usage, User
 
 
-def current_user_optional(
-    authorization: str | None = Header(default=None), db: Session = Depends(get_db)
-) -> User | None:
+def current_user_optional(authorization: str | None = Header(default=None), db: Session = Depends(get_db)) -> User | None:
     if not authorization or not authorization.lower().startswith("bearer "):
         return None
-    uid = read_token(authorization[7:].strip())
-    return db.get(User, uid) if uid else None
+    uid = read_access_token(authorization[7:].strip())
+    if uid is None:
+        raise AppError(401, "token_expired", "Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại.")
+    return db.get(User, uid)
 
 
 def current_user(user: User | None = Depends(current_user_optional)) -> User:
     if user is None:
-        raise HTTPException(status_code=401, detail="Bạn cần đăng nhập")
+        raise AppError(401, "unauthorized", "Bạn cần đăng nhập")
     return user
 
 
@@ -36,7 +37,18 @@ def effective_plan(user: User | None) -> str:
 
 def premium_user(user: User = Depends(current_user)) -> User:
     if effective_plan(user) not in PAID_FEATURES_PLANS:
-        raise HTTPException(status_code=403, detail="Tính năng này thuộc gói Premium")
+        raise AppError(403, "premium_required", "Tính năng này thuộc gói Premium")
+    return user
+
+
+def consented_user(user: User = Depends(current_user)) -> User:
+    """Bắt buộc đã đồng ý cho phép gửi nội dung hợp đồng sang nhà cung cấp AI (Groq) trước khi tải hợp đồng lên."""
+    if user.ai_consent_at is None:
+        raise AppError(
+            403,
+            "consent_required",
+            "Bạn cần đồng ý cho phép xử lý nội dung hợp đồng bằng AI (xem Chính sách bảo mật) trước khi tải lên.",
+        )
     return user
 
 
@@ -44,7 +56,7 @@ def quota_subject(request: Request, user: User | None, client_id: str | None) ->
     if user is not None:
         return f"user:{user.id}"
     host = request.client.host if request.client else "unknown"
-    return f"anon:{client_id or host}"
+    return f"anon:{(client_id or '')[:60]}:{host}"
 
 
 def used_today(db: Session, subject: str) -> int:

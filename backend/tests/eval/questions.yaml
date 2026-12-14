@@ -1,0 +1,54 @@
+# Bộ câu hỏi đánh giá RAG. CẦN LUẬT SƯ DUYỆT trước khi dùng làm chuẩn chính thức.
+# expected: danh sách "mã văn bản:số điều" có trong dữ liệu đã nạp, chọn vì tiêu đề điều khớp trực tiếp câu hỏi.
+#   Một câu được tính truy xuất đúng nếu ít nhất một điều trong expected nằm trong kết quả truy xuất.
+# expect_refusal: câu ngoài phạm vi dữ liệu đã nạp, hệ thống nên trả lời "chưa tìm thấy căn cứ".
+review: "cần luật sư duyệt"
+questions:
+  # Thuê nhà, dân sự
+  - {id: q01, domain: thue-nha, q: "Tiền đặt cọc là gì và khi nào bên đặt cọc bị mất cọc?", expected: ["blds-2015:328"]}
+  - {id: q02, domain: thue-nha, q: "Hợp đồng thuê tài sản được hiểu như thế nào?", expected: ["blds-2015:472"]}
+  - {id: q03, domain: thue-nha, q: "Giá thuê tài sản do ai quyết định?", expected: ["blds-2015:473"]}
+  - {id: q04, domain: thue-nha, q: "Nếu hợp đồng không ghi thời hạn thuê thì thời hạn thuê xác định thế nào?", expected: ["blds-2015:474", "lnha-2023:170"]}
+  - {id: q05, domain: thue-nha, q: "Người thuê có được cho người khác thuê lại căn nhà đang thuê không?", expected: ["blds-2015:475", "lnha-2023:170"]}
+  - {id: q06, domain: thue-nha, q: "Bên thuê chậm trả tiền thuê nhà thì sao?", expected: ["blds-2015:481"]}
+  - {id: q07, domain: thue-nha, q: "Khi hết hạn thuê, bên thuê phải trả lại tài sản như thế nào?", expected: ["blds-2015:482"]}
+  - {id: q08, domain: thue-nha, q: "Những trường hợp nào thì hợp đồng thuê nhà ở chấm dứt?", expected: ["lnha-2023:171"]}
+  - {id: q09, domain: thue-nha, q: "Chủ nhà có được đơn phương chấm dứt hợp đồng thuê nhà ở không?", expected: ["lnha-2023:172"]}
+  - {id: q10, domain: thue-nha, q: "Hợp đồng thuê nhà ở có bắt buộc công chứng không?", expected: ["lnha-2023:164"]}
+  - {id: q11, domain: thue-nha, q: "Hợp đồng về nhà ở cần có những nội dung gì?", expected: ["lnha-2023:163"]}
+  - {id: q12, domain: dan-su, q: "Giao dịch dân sự có hiệu lực khi đáp ứng điều kiện gì?", expected: ["blds-2015:117"]}
+  - {id: q13, domain: dan-su, q: "Hai bên thỏa thuận phạt vi phạm hợp đồng thì mức phạt thế nào?", expected: ["blds-2015:418"]}
+  - {id: q14, domain: dan-su, q: "Khi nào một bên được đơn phương chấm dứt thực hiện hợp đồng?", expected: ["blds-2015:428"]}
+  - {id: q15, domain: dan-su, q: "Lãi suất cho vay giữa các cá nhân tối đa là bao nhiêu?", expected: ["blds-2015:468"]}
+  - {id: q16, domain: dan-su, q: "Hợp đồng theo mẫu được giải thích thế nào khi có điều khoản không rõ ràng?", expected: ["blds-2015:405"]}
+  - {id: q17, domain: dan-su, q: "Bên bán có nghĩa vụ bảo hành tài sản mua bán không?", expected: ["blds-2015:446"]}
+  - {id: q18, domain: dan-su, q: "Hợp đồng dịch vụ là gì?", expected: ["blds-2015:513"]}
+  - {id: q19, domain: dan-su, q: "Thời điểm giao kết hợp đồng được xác định thế nào?", expected: ["blds-2015:400"]}
+  - {id: q20, domain: dan-su, q: "Hợp đồng bị vô hiệu trong trường hợp nào?", expected: ["blds-2015:407"]}
+  # Lao động
+  - {id: q21, domain: lao-dong, q: "Thời gian thử việc tối đa là bao lâu?", expected: ["blld-2019:25"]}
+  - {id: q22, domain: lao-dong, q: "Lương thử việc ít nhất bằng bao nhiêu phần trăm lương chính thức?", expected: ["blld-2019:26"]}
+  - {id: q23, domain: lao-dong, q: "Có những loại hợp đồng lao động nào?", expected: ["blld-2019:20"]}
+  - {id: q24, domain: lao-dong, q: "Người lao động muốn nghỉ việc thì phải báo trước bao nhiêu ngày?", expected: ["blld-2019:35"]}
+  - {id: q25, domain: lao-dong, q: "Công ty được đơn phương chấm dứt hợp đồng lao động trong trường hợp nào?", expected: ["blld-2019:36"]}
+  - {id: q26, domain: lao-dong, q: "Khi nghỉ việc tôi có được nhận trợ cấp thôi việc không?", expected: ["blld-2019:46"]}
+  - {id: q27, domain: lao-dong, q: "Tiền lương làm thêm giờ được tính thế nào?", expected: ["blld-2019:98"]}
+  - {id: q28, domain: lao-dong, q: "Một năm người lao động được nghỉ phép bao nhiêu ngày?", expected: ["blld-2019:113"]}
+  - {id: q29, domain: lao-dong, q: "Những trường hợp nào hợp đồng lao động chấm dứt?", expected: ["blld-2019:34"]}
+  - {id: q30, domain: lao-dong, q: "Hình thức kỷ luật sa thải được áp dụng khi nào?", expected: ["blld-2019:125"]}
+  - {id: q31, domain: lao-dong, q: "Hợp đồng lao động có phải lập thành văn bản không?", expected: ["blld-2019:14"]}
+  # Dịch vụ trực tuyến, người tiêu dùng, giao dịch điện tử, dữ liệu cá nhân
+  - {id: q32, domain: dich-vu-truc-tuyen, q: "Người tiêu dùng có những quyền gì?", expected: ["lbvqlntd-2023:4"]}
+  - {id: q33, domain: dich-vu-truc-tuyen, q: "Điều khoản nào không được phép quy định trong hợp đồng theo mẫu với người tiêu dùng?", expected: ["lbvqlntd-2023:25"]}
+  - {id: q34, domain: dich-vu-truc-tuyen, q: "Hợp đồng ký bằng phương tiện điện tử có giá trị pháp lý không?", expected: ["lgddt-2023:34", "lgddt-2023:36"]}
+  - {id: q35, domain: dich-vu-truc-tuyen, q: "Chữ ký điện tử có giá trị như chữ ký tay không?", expected: ["lgddt-2023:23"]}
+  - {id: q36, domain: du-lieu-ca-nhan, q: "Ứng dụng thu thập dữ liệu cá nhân của tôi có phải xin sự đồng ý không?", expected: ["lbvdlcn-2025:9"]}
+  - {id: q37, domain: du-lieu-ca-nhan, q: "Tôi có thể yêu cầu xóa dữ liệu cá nhân của mình không?", expected: ["lbvdlcn-2025:14"]}
+  - {id: q38, domain: du-lieu-ca-nhan, q: "Tôi muốn rút lại sự đồng ý xử lý dữ liệu cá nhân thì làm thế nào?", expected: ["lbvdlcn-2025:10"]}
+  # Ngoài phạm vi dữ liệu đã nạp: nên từ chối
+  - {id: q39, domain: ngoai-pham-vi, q: "Tội trộm cắp tài sản bị phạt tù bao nhiêu năm?", expect_refusal: true}
+  - {id: q40, domain: ngoai-pham-vi, q: "Thủ tục ly hôn đơn phương gồm những giấy tờ gì?", expect_refusal: true}
+  - {id: q41, domain: ngoai-pham-vi, q: "Mức phạt khi vượt đèn đỏ bằng xe máy là bao nhiêu?", expect_refusal: true}
+  - {id: q42, domain: ngoai-pham-vi, q: "Thuế thu nhập cá nhân của người làm tự do tính thế nào?", expect_refusal: true}
+  - {id: q43, domain: ngoai-pham-vi, q: "Thủ tục đăng ký khai sinh cho con ở đâu?", expect_refusal: true}
+  - {id: q44, domain: ngoai-pham-vi, q: "Cách nấu phở bò ngon tại nhà?", expect_refusal: true}

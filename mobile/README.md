@@ -17,12 +17,16 @@ npm run lint
 npm run typecheck         # tsc --noEmit
 ```
 
+## Đăng nhập thật (MVP)
+
+Khi đặt `EXPO_PUBLIC_API_URL`, app đăng nhập và đăng ký qua backend thật: token lưu bằng `expo-secure-store`, tự làm mới khi hết hạn, có màn quên mật khẩu. Không đặt biến này (hoặc `EXPO_PUBLIC_DEMO_MODE=1`) thì dùng đăng nhập mô phỏng và dữ liệu mẫu.
+
 ## Nối backend (không bắt buộc)
 
 Mặc định app dùng dữ liệu mẫu có sẵn. Để gọi backend, tạo file `.env` trong `mobile` rồi chạy lại Expo:
 
 ```
-EXPO_PUBLIC_API_URL=http://192.168.1.10:8000
+EXPO_PUBLIC_API_URL=http://192.168.1.10:8010
 ```
 
 Dùng địa chỉ IP của máy chạy backend (không dùng `localhost` trên điện thoại thật). Backend cần cho phép địa chỉ nguồn trong `CORS_ORIGINS` khi chạy bản web. Nếu API lỗi hoặc tắt, app tự quay về dữ liệu mẫu.

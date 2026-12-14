@@ -1,0 +1,80 @@
+# Danh sách văn bản pháp luật nạp vào CSDL (phạm vi MVP). Thêm văn bản mới: thêm một mục rồi chạy
+#   cd backend; .\.venv\Scripts\python.exe -m app.legal.cli update
+#
+# source: wikisource  -> lấy qua API chính thức của vi.wikisource.org (phạm vi công cộng), title là tên trang
+# source: file        -> tệp do bạn tự đặt trong data/raw/files/ (PDF, DOCX, HTML, TXT), path là tên tệp
+# domains: lĩnh vực dùng để đối chiếu với hợp đồng (thue-nha, dan-su, lao-dong, dich-vu-truc-tuyen, du-lieu-ca-nhan, bat-dong-san, tieu-dung)
+# status, replaced_by: ghi đè tình trạng hiệu lực nếu biết chắc (không thì để hệ thống đọc từ nguồn)
+
+documents:
+  - id: blds-2015
+    title: Bộ luật Dân sự 2015
+    kind: Bộ luật
+    field: Dân sự
+    domains: [dan-su, thue-nha, mua-ban, dich-vu-truc-tuyen, vay]
+    source: wikisource
+    page: Bộ luật Dân sự nước Cộng hòa xã hội chủ nghĩa Việt Nam 2015
+
+  - id: blld-2019
+    title: Bộ luật Lao động 2019
+    kind: Bộ luật
+    field: Lao động
+    domains: [lao-dong]
+    source: wikisource
+    page: Bộ luật Lao động nước Cộng hòa xã hội chủ nghĩa Việt Nam 2019
+
+  - id: lnha-2023
+    title: Luật Nhà ở 2023
+    kind: Luật
+    field: Nhà ở
+    domains: [thue-nha, bat-dong-san]
+    source: wikisource
+    page: Luật Nhà ở nước Cộng hòa xã hội chủ nghĩa Việt Nam 2023
+
+  - id: lkdbds-2023
+    title: Luật Kinh doanh bất động sản 2023
+    kind: Luật
+    field: Nhà ở
+    domains: [thue-nha, bat-dong-san]
+    source: wikisource
+    page: Luật Kinh doanh bất động sản nước Cộng hòa xã hội chủ nghĩa Việt Nam 2023
+
+  - id: lbvqlntd-2023
+    title: Luật Bảo vệ quyền lợi người tiêu dùng 2023
+    kind: Luật
+    field: Tiêu dùng
+    domains: [dich-vu-truc-tuyen, tieu-dung, mua-ban]
+    source: wikisource
+    page: Luật Bảo vệ quyền lợi người tiêu dùng nước Cộng hòa xã hội chủ nghĩa Việt Nam 2023
+
+  - id: lgddt-2023
+    title: Luật Giao dịch điện tử 2023
+    kind: Luật
+    field: Dân sự
+    domains: [dich-vu-truc-tuyen]
+    source: wikisource
+    page: Luật Giao dịch điện tử nước Cộng hòa xã hội chủ nghĩa Việt Nam 2023
+
+  - id: lbvdlcn-2025
+    title: Luật Bảo vệ dữ liệu cá nhân 2025
+    kind: Luật
+    field: Dữ liệu cá nhân
+    domains: [du-lieu-ca-nhan, dich-vu-truc-tuyen]
+    source: wikisource
+    page: Luật Bảo vệ dữ liệu cá nhân nước Cộng hòa xã hội chủ nghĩa Việt Nam 2025
+
+# Chưa tìm thấy trên nguồn được phép (cần đặt tệp vào data/raw/files/ rồi bỏ dấu # ở dưới):
+#  - id: nd145-2020
+#    title: Nghị định 145/2020/NĐ-CP hướng dẫn Bộ luật Lao động về điều kiện lao động và quan hệ lao động
+#    kind: Nghị định
+#    field: Lao động
+#    domains: [lao-dong]
+#    source: file
+#    path: nd-145-2020.pdf
+#  - id: nd13-2023
+#    title: Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân
+#    kind: Nghị định
+#    field: Dữ liệu cá nhân
+#    domains: [du-lieu-ca-nhan]
+#    source: file
+#    path: nd-13-2023.pdf

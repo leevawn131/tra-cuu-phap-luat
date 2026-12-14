@@ -7,7 +7,8 @@ import type { PlanId } from "../config/plans";
 import { sampleContracts } from "../data/contracts";
 import { addDays, daysUntil, todayISO } from "../lib/format";
 import { api } from "../api";
-import { setToken } from "../api/client";
+import { DEMO, getRefreshToken } from "../api/client";
+import type { ServerUserLike } from "./context";
 
 const KEY = "vnelaw-demo-v1";
 
@@ -41,6 +42,15 @@ function load(): AppData {
   return initial();
 }
 
+function fromServer(s: AppData, u: ServerUserLike): AppData {
+  return {
+    ...s,
+    user: { name: u.name, email: u.email, role: u.role, emailVerified: u.emailVerified, aiConsent: u.aiConsent },
+    planId: u.plan, planExpires: u.planExpires, trialUsed: u.trialUsed,
+    reminders: { days: u.settings?.reminderDays ?? s.reminders.days, email: u.settings?.emailNotify ?? s.reminders.email },
+  };
+}
+
 export default function AppProvider({ children }: { children: ReactNode }) {
   const [d, setD] = useState<AppData>(load);
 
@@ -51,6 +61,22 @@ export default function AppProvider({ children }: { children: ReactNode }) {
       /* bộ nhớ đầy hoặc bị chặn */
     }
   }, [d]);
+
+  // Khôi phục phiên đăng nhập thật khi mở lại trang; đăng xuất khi phiên hết hạn hẳn
+  useEffect(() => {
+    const expired = () => setD((s) => ({ ...s, user: null }));
+    window.addEventListener("vnelaw:session-expired", expired);
+    if (!DEMO && getRefreshToken()) {
+      api.me()
+        .then(async (u) => {
+          setD((s) => fromServer(s, u));
+          const list = await api.listContracts();
+          if (list) setD((s) => ({ ...s, contracts: list }));
+        })
+        .catch(() => undefined);
+    }
+    return () => window.removeEventListener("vnelaw:session-expired", expired);
+  }, []);
 
   const patch = useCallback((p: Partial<AppData>) => setD((s) => ({ ...s, ...p })), []);
 
@@ -66,9 +92,10 @@ export default function AppProvider({ children }: { children: ReactNode }) {
       questionsLeft: Math.max(0, limit - used),
       login: (user, server) => patch(server ? { user, planId: server.plan, planExpires: server.planExpires, trialUsed: server.trialUsed || d.trialUsed } : { user }),
       logout: () => {
-        setToken(null);
-        patch({ user: null });
+        void api.logout();
+        patch({ user: null, planId: "free", planExpires: null });
       },
+      applyServerUser: (u) => setD((s) => fromServer(s, u)),
       subscribe: (planId, term) => {
         patch({ planId, planExpires: addDays(todayISO(), term === "year" ? 365 : 30) });
         api.pushSubscribe(planId, term);
@@ -119,7 +146,10 @@ export default function AppProvider({ children }: { children: ReactNode }) {
         if (p.promo && !d.lawyerProfile?.promo) api.pushPromo();
         setD((s) => (s.lawyerProfile ? { ...s, lawyerProfile: { ...s.lawyerProfile, ...p } } : s));
       },
-      setReminders: (reminders) => patch({ reminders }),
+      setReminders: (reminders) => {
+        patch({ reminders });
+        if (!DEMO && d.user) void api.saveSettings(reminders.days, reminders.email).catch(() => undefined);
+      },
       setLegalContext: (legalContext) => patch({ legalContext }),
       setChat: (updater) => setD((s) => ({ ...s, chat: updater(s.chat) })),
       resetDemo: () => setD(initial()),

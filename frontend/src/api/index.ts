@@ -7,16 +7,24 @@ import { sampleAlerts } from "../data/contracts";
 import { cannedAnswer } from "../data/chat";
 import type { Canned } from "../data/chat";
 import { matches } from "../lib/format";
-import { ApiError, getToken, http, pushBestEffort, qs, setToken, withFallback } from "./client";
-import type { AlertItem, ConsultMessage, Consultation, ContractTemplate, DocKind, LegalDoc, Lawyer, LawyerProfile, NewsItem, UserContract } from "../types";
+import { ApiError, DEMO, getRefreshToken, getToken, http, pushBestEffort, qs, setTokens, withFallback } from "./client";
+import type { AlertItem, Citation, ConsultMessage, Consultation, ContractTemplate, DocKind, LegalDoc, Lawyer, LawyerProfile, NewsItem, UserContract } from "../types";
 
 const wait = <T,>(v: T, ms = 300) => new Promise<T>((res) => setTimeout(() => res(v), ms));
 const notFound = <T,>(p: Promise<T>) => p.catch((e) => { if (e instanceof ApiError && e.status === 404) return undefined; throw e; });
 
 export type DocQuery = { q?: string; kinds?: DocKind[]; field?: string; year?: string; status?: string; onlyNew?: boolean };
 export type Quota = { left: number; limit: number; plan: string };
-export type ServerUser = { id: number; name: string; email: string; role: "user" | "lawyer"; plan: "free" | "premium" | "business"; planExpires: string | null; trialUsed: boolean };
-export type AuthResult = { token: string; user: ServerUser };
+export type ServerUser = {
+  id: number; name: string; username?: string | null; email: string; role: "user" | "lawyer"; plan: "free" | "premium" | "business";
+  planExpires: string | null; trialUsed: boolean; emailVerified: boolean; aiConsent: boolean; settings: { reminderDays?: number[]; emailNotify?: boolean };
+};
+export type AuthResult = { token: string; refreshToken: string; user: ServerUser };
+export type AiAnswer = Canned & { quota?: Quota; source?: string; grounded?: boolean; notice?: string | null };
+export type ServerSummary = { kind: string; sections: { label: string; value: string }[]; flags: { clause: string; level: "Cao" | "Trung bình" | "Thấp"; note: string; citations?: Citation[] }[]; quota?: Quota };
+export type ServerExtract = Omit<UserContract, "id"> & { uncertain: string[]; confidence: Record<string, number>; source: "llm" | "rules" };
+export type ServerNotification = { id: number; kind: "reminder" | "law_alert" | "system"; title: string; body: string; link: string | null; data: Record<string, unknown>; relevance: number | null; read: boolean; createdAt: string };
+export type LegalDocDetail = LegalDoc & { sourceName?: string; sourceUrl?: string; note?: string; articles?: { no: string; title: string; chapter: string | null; section: string | null; units: { id: string; clauseNo: string | null; text: string }[] }[] };
 
 export const api = {
   searchDocuments: (f: DocQuery): Promise<LegalDoc[]> =>
@@ -58,28 +66,60 @@ export const api = {
       () => wait(sampleAlerts, 250),
     ).catch(() => wait(sampleAlerts, 250)),
 
-  /** Hỏi đáp. Trả thêm hạn mức do máy chủ tính khi backend đang bật. Lỗi 429 nghĩa là hết lượt. */
-  ask: (question: string): Promise<Canned & { quota?: Quota }> =>
+  /** Hỏi đáp RAG (trích dẫn đã hậu kiểm ở server). Lỗi 429: hết lượt hoặc hỏi quá nhanh. Backend tắt hoặc demo: trả lời mẫu. */
+  ask: (question: string): Promise<AiAnswer> =>
     withFallback(
-      async () => {
-        const r = await http<{ text: string; citations: Canned["citations"]; followUps: string[]; suggestLawyer: boolean; quota: Quota }>("/chat", { method: "POST", body: { question } });
-        return { text: r.text, citations: r.citations, followUps: r.followUps, suggestLawyer: r.suggestLawyer, quota: r.quota };
-      },
-      () => wait(cannedAnswer(question), 900),
+      () => http<AiAnswer>("/chat", { body: { question } }),
+      async () => ({ ...(await wait(cannedAnswer(question), 900)), source: "mock", grounded: true }),
     ),
+  /** F3: giải thích đoạn bôi đen (mode explain) hoặc nêu căn cứ (mode basis). */
+  explain: (quote: string, mode: "explain" | "basis", context: string): Promise<AiAnswer> =>
+    withFallback(
+      () => http<AiAnswer>("/ai/explain", { body: { quote, mode, context } }),
+      async () => ({ ...(await wait(cannedAnswer(quote), 800)), source: "mock", grounded: true }),
+    ),
+  /** F2: tóm tắt văn bản dán vào (server dùng LLM). Ném lỗi 503 nếu AI tạm thời không dùng được. */
+  summarize: (text: string) => http<ServerSummary>("/ai/summarize", { body: { text } }),
 
+  // Tài khoản
   login: (email: string, password: string): Promise<AuthResult | null> =>
     withFallback(async () => {
-      const r = await http<AuthResult>("/auth/login", { method: "POST", body: { email, password } });
-      setToken(r.token);
+      const r = await http<AuthResult>("/auth/login", { body: { email, password } });
+      setTokens(r.token, r.refreshToken);
       return r;
     }, () => null),
-  register: (name: string, email: string, password: string, role: "user" | "lawyer"): Promise<AuthResult | null> =>
+  register: (name: string, email: string, password: string, role: "user" | "lawyer", acceptTerms: boolean, aiConsent: boolean): Promise<AuthResult | null> =>
     withFallback(async () => {
-      const r = await http<AuthResult>("/auth/register", { method: "POST", body: { name, email, password, role } });
-      setToken(r.token);
+      const r = await http<AuthResult>("/auth/register", { body: { name, email, password, role, acceptTerms, aiConsent } });
+      setTokens(r.token, r.refreshToken);
       return r;
     }, () => null),
+  logout: async () => {
+    const rt = getRefreshToken();
+    setTokens(null, null);
+    if (rt && !DEMO) await http("/auth/logout", { body: { refreshToken: rt } }).catch(() => undefined);
+  },
+  me: () => http<ServerUser>("/me"),
+  forgotPassword: (email: string) => http<void>("/auth/forgot-password", { body: { email } }),
+  resetPassword: (token: string, newPassword: string) => http<void>("/auth/reset-password", { body: { token, newPassword } }),
+  verifyEmail: (token: string) => http<ServerUser>("/auth/verify-email", { body: { token } }),
+  resendVerify: () => http<void>("/auth/verify-email/request", { method: "POST" }),
+  changePassword: (currentPassword: string, newPassword: string) => http<void>("/me/change-password", { body: { currentPassword, newPassword } }),
+  deleteAccount: (password: string) => http<void>("/me/delete", { body: { password } }),
+  exportData: () => http<Record<string, unknown>>("/me/export"),
+  setConsent: (aiConsent: boolean) => http<ServerUser>("/me/consent", { body: { aiConsent } }),
+  saveSettings: (reminderDays: number[], emailNotify: boolean) => http<ServerUser>("/me/settings", { method: "PATCH", body: { reminderDays, emailNotify } }),
+
+  // Hợp đồng thật
+  uploadContract: (file: File) => {
+    const form = new FormData();
+    form.append("file", file);
+    return http<{ fileName: string; text: string; pages: number; ocrUsed: boolean }>("/contracts/upload", { form, timeoutMs: 180000 });
+  },
+  extractContract: (text: string, fileName: string) => http<ServerExtract>("/contracts/extract", { body: { text, fileName }, timeoutMs: 180000 }),
+  notifications: () => http<ServerNotification[]>("/notifications"),
+  readNotification: (id: number) => http(`/notifications/${id}/read`, { method: "POST" }),
+  getDocumentDetail: (id: string) => withFallback(() => notFound(http<LegalDocDetail>(`/documents/${id}`)), () => wait(docById(id) as LegalDocDetail | undefined)),
 
   // Đẩy dữ liệu lên backend khi đã đăng nhập bằng API (cố gắng hết sức, lỗi thì bỏ qua; giao diện vẫn dùng dữ liệu cục bộ).
   pushSubscribe: (plan: string, term: string) => pushBestEffort(() => http("/payments/mock", { method: "POST", body: { plan, term } })),

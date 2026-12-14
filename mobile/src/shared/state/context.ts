@@ -3,11 +3,17 @@ import type { PlanId } from "../config/plans";
 import type { ChatMessage, Consultation, LawyerProfile, TeamMember, UserContract } from "../types";
 
 export type Role = "user" | "lawyer";
-export type AppUser = { name: string; email: string; role: Role };
+export type AppUser = { name: string; email: string; role: Role; emailVerified?: boolean; aiConsent?: boolean };
 export type Term = "month" | "year";
 /** Nhắc trước bao nhiêu ngày (mặc định 7 và 1, người dùng cài đặt được). */
 export type Reminders = { days: number[]; email: boolean };
 export type LegalContext = { topic: string; summary: string };
+
+/** Thông tin tài khoản do máy chủ trả về (dùng chung web và mobile). */
+export type ServerUserLike = {
+  name: string; email: string; role: Role; plan: PlanId; planExpires: string | null; trialUsed: boolean;
+  emailVerified?: boolean; aiConsent?: boolean; settings?: { reminderDays?: number[]; emailNotify?: boolean };
+};
 
 export type ServerPlan = { plan: PlanId; planExpires: string | null; trialUsed: boolean };
 
@@ -32,6 +38,8 @@ export type AppCtx = AppData & {
   limit: number;
   questionsLeft: number;
   login: (u: AppUser, server?: ServerPlan) => void;
+  /** Áp dụng thông tin tài khoản từ máy chủ (gói, xác thực email, đồng ý AI, cài đặt nhắc). */
+  applyServerUser: (u: ServerUserLike) => void;
   logout: () => void;
   subscribe: (plan: PlanId, term: Term) => void;
   startTrial: (extraDays?: number) => boolean;

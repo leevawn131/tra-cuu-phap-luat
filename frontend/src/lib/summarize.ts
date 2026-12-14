@@ -2,7 +2,7 @@
 export type Summary = {
   kind: string;
   sections: { label: string; value: string }[];
-  flags: { clause: string; level: "Cao" | "Trung bình" | "Thấp"; note: string }[];
+  flags: { clause: string; level: "Cao" | "Trung bình" | "Thấp"; note: string; citations?: import("../types").Citation[] }[];
 };
 
 const rules: { re: RegExp; level: "Cao" | "Trung bình" | "Thấp"; note: string }[] = [

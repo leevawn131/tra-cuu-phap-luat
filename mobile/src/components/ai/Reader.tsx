@@ -5,8 +5,9 @@ import Upgrade from "../Upgrade";
 import { CitationCard } from "../Cite";
 import { Card, Chip, Disclaimer, H2, H3, Muted, Row, Small } from "../ui";
 import Icon from "../Icon";
-import { api } from "../../api";
-import type { Canned } from "../../shared/data/chat";
+import { explain } from "../../api/ai";
+import type { AiAnswer } from "../../api/ai";
+import { AuthError } from "../../api/auth";
 import { canUse } from "../../shared/config/plans";
 import { norm } from "../../shared/lib/format";
 import { useApp } from "../../shared/state/context";
@@ -22,7 +23,7 @@ export default function Reader({ contractId, focusClause }: { contractId?: strin
   const [cid, setCid] = useState(contractId ?? app.contracts[0]?.id ?? "");
   const [sel, setSel] = useState<Sel | null>(null);
   const [mode, setMode] = useState<Mode | null>(null);
-  const [canned, setCanned] = useState<Canned | null>(null);
+  const [canned, setCanned] = useState<AiAnswer | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
 
@@ -55,7 +56,11 @@ export default function Reader({ contractId, focusClause }: { contractId?: strin
     if (m === "related") return;
     if (!app.consumeQuestion()) { setErr("Bạn đã hết lượt hỏi hôm nay."); return; }
     setBusy(true);
-    try { setCanned(await api.ask(quote)); } catch { setErr("Không lấy được câu trả lời. Hãy thử lại."); } finally { setBusy(false); }
+    const own = contract.clauses.find((c) => c.id === sel?.clauseId);
+    const context = `${contract.name} (${contract.kind}). ${own ? `${own.title}: ${own.text}` : ""}`;
+    try { setCanned(await explain(quote, m, context)); }
+    catch (e) { setErr(e instanceof AuthError ? e.message : "Không lấy được câu trả lời. Hãy thử lại."); }
+    finally { setBusy(false); }
   };
 
   const relatedClauses = contract.clauses.filter((c) => related.has(c.id));
@@ -96,9 +101,11 @@ export default function Reader({ contractId, focusClause }: { contractId?: strin
           {mode && mode !== "related" && (busy || !canned ? <Muted>Đang tra cứu căn cứ...</Muted> : (
             <View style={{ gap: space[2] }}>
               {mode === "explain" && <Text style={{ fontFamily: font.regular, fontSize: 15, lineHeight: 22, color: color.ink }}>{canned.text}</Text>}
-              <Small>Căn cứ (chạm để xem nguồn)</Small>
+              {!!canned.notice && <Muted>{canned.notice}</Muted>}
+              {mode === "basis" && canned.citations.length === 0 && <Text style={{ fontFamily: font.regular, color: color.ink }}>{canned.text}</Text>}
+              {canned.citations.length > 0 && <Small>Căn cứ (chạm để xem nguồn)</Small>}
               {canned.citations.map((c) => <CitationCard key={c.label} c={c} />)}
-              <Small>Câu trả lời mẫu (dữ liệu minh hoạ)</Small>
+              {canned.sample && <Small>Câu trả lời mẫu (dữ liệu minh hoạ)</Small>}
             </View>
           ))}
           <Disclaimer />

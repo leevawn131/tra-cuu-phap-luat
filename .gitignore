@@ -5,3 +5,23 @@
 !/backend/
 !/frontend/
 !/mobile/
+
+# Hạ tầng MVP ở thư mục gốc được theo dõi
+!/docker-compose.yml
+!/docker-compose.prod.yml
+!/Caddyfile
+!/docs/
+!/.github/
+!/data/
+/data/raw/*
+!/data/raw/README.md
+/data/processed/
+/data/cache/
+
+# Không bao giờ commit bí mật hay dữ liệu người dùng
+**/.env
+**/.env.*
+!**/.env.example
+**/*.db
+**/uploads/
+**/models_cache/

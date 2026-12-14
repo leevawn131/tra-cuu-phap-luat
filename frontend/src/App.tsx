@@ -30,6 +30,8 @@ import RegisterPage from "./pages/RegisterPage";
 import AccountPage from "./pages/AccountPage";
 import PaymentPage from "./pages/PaymentPage";
 import AboutPage from "./pages/AboutPage";
+import { ForgotPasswordPage, ResetPasswordPage, VerifyEmailPage } from "./pages/AuthFlowPages";
+import { PrivacyPage, TermsPage } from "./pages/LegalPages";
 import NewsPage from "./pages/NewsPage";
 import NewsDetailPage from "./pages/NewsDetailPage";
 import NotFoundPage from "./pages/NotFoundPage";
@@ -86,6 +88,11 @@ export default function App() {
           <Route path="/tai-khoan" element={<AccountPage />} />
           <Route path="/thanh-toan" element={<PaymentPage />} />
           <Route path="/gioi-thieu" element={<AboutPage />} />
+          <Route path="/quen-mat-khau" element={<ForgotPasswordPage />} />
+          <Route path="/dat-lai-mat-khau" element={<ResetPasswordPage />} />
+          <Route path="/xac-thuc-email" element={<VerifyEmailPage />} />
+          <Route path="/dieu-khoan-su-dung" element={<TermsPage />} />
+          <Route path="/chinh-sach-bao-mat" element={<PrivacyPage />} />
           <Route path="/tin-tuc" element={<NewsPage />} />
           <Route path="/tin-tuc/:id" element={<NewsDetailPage />} />
           <Route path="*" element={<NotFoundPage />} />

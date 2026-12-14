@@ -12,9 +12,12 @@ import { extractContract } from "../lib/extract";
 import type { Extracted } from "../lib/extract";
 import { sampleText } from "../lib/summarize";
 import { uid } from "../lib/format";
+import { api } from "../api";
+import { ApiError, DEMO } from "../api/client";
+import AiConsent from "../components/common/AiConsent";
 import type { UserContract } from "../types";
 
-const OK_EXT = /\.(pdf|docx?|jpe?g|png|txt)$/i;
+const OK_EXT = /\.(pdf|docx|jpe?g|png|txt)$/i;
 
 export default function AddContractPage() {
   const app = useApp();
@@ -34,27 +37,40 @@ export default function AddContractPage() {
     );
   }
 
+  /** Trích xuất qua máy chủ (LLM, có độ tin cậy từng trường). Backend tắt hoặc demo: trích xuất theo quy tắc trên máy. */
   const run = (text: string, name: string, why: string) => {
-    setError(""); setPhase("reading"); setProgress(0); setNote(why);
-    let p = 0;
-    const t = setInterval(() => {
-      p += 25; setProgress(p);
-      if (p >= 100) { clearInterval(t); setEx(extractContract(text, name)); setPhase("confirm"); }
-    }, 300);
+    setError(""); setPhase("reading"); setProgress(40); setNote(why);
+    void (async () => {
+      try {
+        if (DEMO) throw new ApiError(0, "demo");
+        const r = await api.extractContract(text, name);
+        setProgress(100);
+        setEx({ ...r, uncertain: r.uncertain } as Extracted);
+        setNote(why + (r.source === "llm" ? " Thông tin được AI trích xuất, hãy kiểm tra trước khi lưu." : " AI chưa sẵn sàng nên trích xuất theo quy tắc, hãy kiểm tra kỹ."));
+        setPhase("confirm");
+      } catch (e) {
+        if (e instanceof ApiError && e.status >= 400 && e.status < 500) { setError(e.message); setPhase("pick"); return; }
+        setEx(extractContract(text, name)); setPhase("confirm");
+      }
+    })();
   };
 
   const pick = (f?: File) => {
     if (!f) return;
-    if (!OK_EXT.test(f.name)) { setError("Định dạng không được hỗ trợ. Hãy chọn PDF, Word, ảnh (JPG, PNG) hoặc tệp văn bản .txt."); return; }
+    if (!OK_EXT.test(f.name)) { setError("Định dạng không được hỗ trợ. Hãy chọn PDF, Word (DOCX), ảnh (JPG, PNG) hoặc TXT."); return; }
     if (f.size > 10 * 1024 * 1024) { setError("Tài liệu quá lớn (trên 10 MB). Hãy chọn tệp nhỏ hơn."); return; }
-    if (/\.txt$/i.test(f.name)) {
-      const r = new FileReader();
-      r.onload = () => run(String(r.result ?? ""), f.name, "Đã đọc nội dung tệp văn bản.");
-      r.onerror = () => setError("Không đọc được tệp. Hãy thử lại.");
-      r.readAsText(f);
-    } else {
-      run(sampleText, f.name, "Bản demo chưa đọc được PDF, Word hoặc ảnh thật: thông tin dưới đây được trích từ văn bản mẫu. Hãy dán nội dung hoặc dùng tệp .txt để trích xuất thật.");
+    if (DEMO) {
+      if (/\.txt$/i.test(f.name)) {
+        const r = new FileReader();
+        r.onload = () => run(String(r.result ?? ""), f.name, "Đã đọc nội dung tệp văn bản.");
+        r.readAsText(f);
+      } else run(sampleText, f.name, "Chế độ demo: thông tin được trích từ văn bản mẫu.");
+      return;
     }
+    setError(""); setPhase("reading"); setProgress(15);
+    api.uploadContract(f)
+      .then((r) => run(r.text, f.name, `Đã đọc tệp "${f.name}"${r.ocrUsed ? " bằng nhận dạng chữ (OCR)" : ""}.`))
+      .catch((e) => { setError(e instanceof ApiError ? e.message : "Không đọc được tệp."); setPhase("pick"); });
   };
 
   const initial = (e: Extracted): UserContract => ({ ...e, id: uid("hd"), notes: "" });
@@ -70,17 +86,18 @@ export default function AddContractPage() {
               <h2>Dán nội dung hợp đồng</h2>
               <TextArea label="Nội dung" value={paste} onChange={(e) => setPaste(e.target.value)} rows={8} placeholder="Dán hợp đồng, mỗi điều bắt đầu bằng &quot;Điều 1.&quot;" />
               <div className="row">
-                <Button icon="manage_search" disabled={!paste.trim()} onClick={() => run(paste, "Hợp đồng dán vào", "Đã trích xuất từ nội dung bạn dán.")}>Trích xuất thông tin</Button>
+                <Button icon="manage_search" disabled={paste.trim().length < 20} onClick={() => run(paste, "Hợp đồng dán vào", "Đã trích xuất từ nội dung bạn dán.")}>Trích xuất thông tin</Button>
                 <Button variant="ghost" onClick={() => setPaste(sampleText)}>Dùng văn bản mẫu</Button>
               </div>
             </div>
             <div className="ui-card stack">
               <h2>Hoặc tải tệp lên</h2>
+              <AiConsent />
               <div className="dropzone">
                 <Icon name="upload_file" size={40} />
                 <strong>Chọn ảnh, PDF, Word hoặc tệp .txt</strong>
-                <span className="muted small">Tệp .txt được đọc thật. PDF, Word, ảnh: bản demo dùng nội dung mẫu. Tối đa 10 MB.</span>
-                <input ref={fileRef} type="file" hidden accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.txt" onChange={(e) => { pick(e.target.files?.[0]); e.target.value = ""; }} />
+                <span className="muted small">PDF, DOCX, ảnh chụp (nhận dạng chữ tiếng Việt) hoặc TXT. Tối đa 10 MB.</span>
+                <input ref={fileRef} type="file" hidden accept=".pdf,.docx,.jpg,.jpeg,.png,.txt" onChange={(e) => { pick(e.target.files?.[0]); e.target.value = ""; }} />
                 <Button icon="folder_open" onClick={() => fileRef.current?.click()}>Chọn tệp</Button>
               </div>
               {error && <p role="alert" style={{ color: "var(--c-danger)", margin: 0 }}><Icon name="error" size={18} /> {error}</p>}

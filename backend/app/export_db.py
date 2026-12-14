@@ -1,6 +1,6 @@
-"""Xuất toàn bộ CSDL ra file văn bản dễ đọc. Chạy: python -m app.export_db [đường_dẫn]
+"""Xuất CSDL ra file văn bản để theo dõi: python -m app.export_db [đường_dẫn] (mặc định DATABASE.txt ở thư mục gốc).
 
-Mặc định ghi vào DATABASE.txt ở thư mục gốc của repo.
+Không in: mã băm mật khẩu, mã băm token, nội dung hợp đồng đã mã hoá, vector embedding.
 """
 
 import json
@@ -8,65 +8,46 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from sqlalchemy import JSON, inspect, text
+from sqlalchemy import inspect, text
 
-from app.core.config import get_settings
+from app.core.config import REPO_DIR, get_settings
 from app.db.session import engine
-from app.seed import DEMO_PASSWORD
 
-ROOT = Path(__file__).resolve().parents[2]
-HIDE = {"password_hash"}  # không in mã băm mật khẩu
+HIDE = {"password_hash", "token_hash", "data_enc", "embedding", "search_tsv"}
+LIMIT_ROWS = {"legal_units": 30}  # bảng lớn chỉ in mẫu
 
 
 def _fmt(v) -> str:
     if isinstance(v, (dict, list)):
-        return json.dumps(v, ensure_ascii=False, indent=2).replace("\n", "\n      ")
-    return "NULL" if v is None else str(v)
+        return json.dumps(v, ensure_ascii=False)[:500]
+    return "NULL" if v is None else str(v)[:500]
 
 
 def export(path: Path) -> int:
     insp = inspect(engine)
-    out = [
-        "VNeLaw - XUẤT CƠ SỞ DỮ LIỆU (bản demo)",
-        f"Thời điểm xuất: {datetime.now():%d/%m/%Y %H:%M:%S}",
-        f"CSDL: {get_settings().DATABASE_URL}",
-        "",
-        "TÀI KHOẢN DEMO (mật khẩu chung %s)" % DEMO_PASSWORD,
-        "  - premium      : gói Premium",
-        "  - doanhnghiep  : gói Doanh nghiệp",
-        "Đăng nhập bằng tên đăng nhập hoặc email. Mã băm mật khẩu không được in ra file này.",
-        "",
-    ]
+    url = get_settings().DATABASE_URL.split("@")[-1]
+    out = ["VNeLaw - XUẤT CƠ SỞ DỮ LIỆU", f"Thời điểm: {datetime.now():%d/%m/%Y %H:%M}", f"CSDL: ...@{url}", ""]
     total = 0
     with engine.connect() as conn:
         for table in sorted(insp.get_table_names()):
             if table == "alembic_version":
                 continue
-            cols = insp.get_columns(table)
-            names = [c["name"] for c in cols]
-            json_cols = {c["name"] for c in cols if isinstance(c["type"], JSON)}
-            rows = conn.execute(text(f'SELECT * FROM "{table}"')).mappings().all()
-            total += len(rows)
-            out += [
-                "=" * 78,
-                f"BẢNG {table}  ({len(rows)} dòng)",
-                "Cột: " + ", ".join(f"{c['name']} {c['type']}" for c in cols),
-                "-" * 78,
-            ]
+            cols = [c["name"] for c in insp.get_columns(table) if c["name"] not in HIDE]
+            count = conn.execute(text(f'SELECT count(*) FROM "{table}"')).scalar()
+            lim = LIMIT_ROWS.get(table, 500)
+            rows = (
+                conn.execute(text(f'SELECT {", ".join(chr(34) + c + chr(34) for c in cols)} FROM "{table}" LIMIT {lim}')).mappings().all()
+            )
+            total += count
+            out += ["=" * 78, f"BẢNG {table} ({count} dòng{', in ' + str(lim) + ' dòng đầu' if count > lim else ''})", "-" * 78]
             for i, r in enumerate(rows, 1):
-                out.append(f"[{i}]")
-                for n in names:
-                    if n in HIDE:
-                        continue
-                    val = json.loads(r[n]) if n in json_cols and isinstance(r[n], str) else r[n]
-                    out.append(f"  {n}: {_fmt(val)}")
-                out.append("")
+                out.append(f"[{i}] " + " | ".join(f"{c}={_fmt(r[c])}" for c in cols))
             out.append("")
     path.write_text("\n".join(out), encoding="utf-8")
     return total
 
 
 if __name__ == "__main__":
-    sys.stdout.reconfigure(encoding="utf-8")  # in tiếng Việt được trên console Windows
-    target = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "DATABASE.txt"
+    sys.stdout.reconfigure(encoding="utf-8")
+    target = Path(sys.argv[1]) if len(sys.argv) > 1 else REPO_DIR / "DATABASE.txt"
     print(f"Đã xuất {export(target)} dòng vào {target}")

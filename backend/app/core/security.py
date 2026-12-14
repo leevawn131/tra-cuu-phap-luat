@@ -1,49 +1,73 @@
-"""Băm mật khẩu và token đăng nhập đơn giản (đủ cho demo, không dùng cho sản phẩm thật)."""
+"""Mật khẩu (argon2), JWT truy cập và làm mới, mã ngẫu nhiên, mã hoá nội dung hợp đồng (Fernet)."""
 
-import base64
 import hashlib
-import hmac
+import json
 import secrets
-import time
+from datetime import timedelta
 
+import jwt
+from argon2 import PasswordHasher
+from argon2.exceptions import InvalidHashError, VerificationError
+from cryptography.fernet import Fernet, InvalidToken, MultiFernet
+
+from app.core.clock import now_utc
 from app.core.config import get_settings
+
+_ph = PasswordHasher()
 
 
 def hash_password(password: str) -> str:
-    salt = secrets.token_hex(8)
-    digest = hashlib.pbkdf2_hmac("sha256", password.encode(), salt.encode(), 60_000)
-    return f"{salt}${digest.hex()}"
+    return _ph.hash(password)
 
 
 def verify_password(password: str, stored: str) -> bool:
     try:
-        salt, digest = stored.split("$", 1)
-    except ValueError:
+        return _ph.verify(stored, password)
+    except (VerificationError, InvalidHashError):
         return False
-    check = hashlib.pbkdf2_hmac("sha256", password.encode(), salt.encode(), 60_000)
-    return hmac.compare_digest(check.hex(), digest)
 
 
-def _sign(payload: str) -> str:
-    key = get_settings().SECRET_KEY.encode()
-    return hmac.new(key, payload.encode(), hashlib.sha256).hexdigest()
+def create_access_token(user_id: int) -> str:
+    s = get_settings()
+    now = now_utc()
+    payload = {"sub": str(user_id), "typ": "access", "iat": now, "exp": now + timedelta(minutes=s.ACCESS_TOKEN_MINUTES)}
+    return jwt.encode(payload, s.SECRET_KEY, algorithm="HS256")
 
 
-def create_token(user_id: int) -> str:
-    ttl = get_settings().TOKEN_TTL_HOURS * 3600
-    payload = f"{user_id}:{int(time.time()) + ttl}"
-    raw = f"{payload}:{_sign(payload)}"
-    return base64.urlsafe_b64encode(raw.encode()).decode()
-
-
-def read_token(token: str) -> int | None:
+def read_access_token(token: str) -> int | None:
     try:
-        raw = base64.urlsafe_b64decode(token.encode()).decode()
-        uid, exp, sig = raw.split(":")
-        if not hmac.compare_digest(_sign(f"{uid}:{exp}"), sig):
-            return None
-        if int(exp) < time.time():
-            return None
-        return int(uid)
-    except (ValueError, UnicodeError):
+        data = jwt.decode(token, get_settings().SECRET_KEY, algorithms=["HS256"])
+        return int(data["sub"]) if data.get("typ") == "access" else None
+    except (jwt.PyJWTError, KeyError, ValueError):
         return None
+
+
+def new_secret_token() -> str:
+    return secrets.token_urlsafe(32)
+
+
+def sha256(value: str) -> str:
+    return hashlib.sha256(value.encode()).hexdigest()
+
+
+def _fernet() -> MultiFernet:
+    keys = [k.strip() for k in get_settings().CONTRACT_ENCRYPTION_KEYS.split(",") if k.strip()]
+    if not keys:
+        raise RuntimeError("Chưa cấu hình CONTRACT_ENCRYPTION_KEYS trong .env")
+    return MultiFernet([Fernet(k) for k in keys])
+
+
+def encrypt_json(data: dict) -> bytes:
+    return _fernet().encrypt(json.dumps(data, ensure_ascii=False).encode())
+
+
+def decrypt_json(blob: bytes) -> dict:
+    try:
+        return json.loads(_fernet().decrypt(bytes(blob)).decode())
+    except InvalidToken as exc:
+        raise RuntimeError("Không giải mã được hợp đồng: sai khoá CONTRACT_ENCRYPTION_KEYS") from exc
+
+
+def rotate_blob(blob: bytes) -> bytes:
+    """Mã hoá lại bằng khoá mới nhất (dùng khi xoay khoá)."""
+    return _fernet().rotate(bytes(blob))

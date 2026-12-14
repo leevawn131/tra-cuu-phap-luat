@@ -1,0 +1,30 @@
+# Môi trường dev: PostgreSQL + pgvector và Mailpit (hộp thư thử nghiệm).
+# Chạy: docker compose up -d   |   Dừng: docker compose down
+# Cổng 5434 để không đụng PostgreSQL cài sẵn (5432) hay dự án khác (5433).
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    container_name: vnelaw-db
+    environment:
+      POSTGRES_DB: vnelaw
+      POSTGRES_USER: vnelaw
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-vnelaw_dev}
+    ports:
+      - "5434:5432"
+    volumes:
+      - vnelaw_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vnelaw -d vnelaw"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: vnelaw-mail
+    ports:
+      - "1025:1025"   # SMTP
+      - "8025:8025"   # giao diện xem thư: http://localhost:8025
+
+volumes:
+  vnelaw_pg:

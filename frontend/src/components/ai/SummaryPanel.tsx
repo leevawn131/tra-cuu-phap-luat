@@ -7,11 +7,15 @@ import UpgradePrompt from "../common/UpgradePrompt";
 import Disclaimer from "../common/Disclaimer";
 import QuotaBar from "./QuotaBar";
 import { summarize, sampleText } from "../../lib/summarize";
+import { api } from "../../api";
+import { ApiError, DEMO } from "../../api/client";
+import AiConsent from "../common/AiConsent";
+import CitationCard from "../common/CitationCard";
 import type { Summary } from "../../lib/summarize";
 import { canUse } from "../../config/plans";
 import { useApp } from "../../state/context";
 
-const OK_EXT = /\.(pdf|docx?|jpe?g|png)$/i;
+const OK_EXT = /\.(pdf|docx|jpe?g|png|txt)$/i;
 const MAX_MB = 10;
 
 export default function SummaryPanel() {
@@ -25,28 +29,40 @@ export default function SummaryPanel() {
   const fileRef = useRef<HTMLInputElement>(null);
   const canUpload = canUse(app.plan, "summarizeUpload");
 
-  const run = (source: string, label: string, delay = 1000) => {
-    if (!app.consumeQuestion()) { setError("Bạn đã hết lượt hôm nay. Hãy quay lại vào ngày mai hoặc nâng cấp gói."); return; }
+  const [sample, setSample] = useState(false);
+
+  /** Tóm tắt qua máy chủ (LLM). Khi backend tắt hoặc chế độ demo: dùng bản tóm tắt mẫu theo quy tắc. */
+  const run = (source: string, label: string) => {
     setError(""); setResult(null); setBusy(true); setNote(label);
-    setTimeout(() => { setResult(summarize(source)); setBusy(false); }, delay);
+    void (async () => {
+      try {
+        if (DEMO) throw new ApiError(0, "demo");
+        const r = await api.summarize(source);
+        if (r.quota) app.syncUsage(r.quota.limit - r.quota.left);
+        setResult(r); setSample(false);
+      } catch (e) {
+        if (e instanceof ApiError && e.status === 429) setError(e.message);
+        else if (e instanceof ApiError && e.status === 503) setError(`${e.message} Bạn hãy thử lại sau ít phút.`);
+        else if (e instanceof ApiError && e.status >= 400 && e.status < 500) setError(e.message);
+        else {
+          if (!app.consumeQuestion()) { setError("Bạn đã hết lượt hôm nay."); return; }
+          setResult(summarize(source)); setSample(true);
+        }
+      } finally {
+        setBusy(false);
+      }
+    })();
   };
 
   const onFile = (f: File | undefined) => {
     if (!f) return;
-    if (!OK_EXT.test(f.name)) { setError("Định dạng không được hỗ trợ. Hãy chọn tệp PDF, Word hoặc ảnh (JPG, PNG)."); return; }
-    if (f.size > MAX_MB * 1024 * 1024) { setError(`Tài liệu quá dài (hơn ${MAX_MB} MB). Hãy chọn tệp nhỏ hơn hoặc dán một phần nội dung.`); return; }
-    setError(""); setProgress(0); setResult(null); setBusy(true);
-    let p = 0;
-    const t = setInterval(() => {
-      p += 20; setProgress(p);
-      if (p >= 100) {
-        clearInterval(t);
-        setBusy(false);
-        if (!app.consumeQuestion()) { setError("Bạn đã hết lượt hôm nay."); return; }
-        setNote(`Tệp "${f.name}" (bản demo: nội dung được thay bằng văn bản mẫu, chưa đọc tệp thật)`);
-        setResult(summarize(sampleText));
-      }
-    }, 350);
+    if (!OK_EXT.test(f.name)) { setError("Định dạng không được hỗ trợ. Hãy chọn tệp PDF, Word (DOCX), ảnh (JPG, PNG) hoặc TXT."); return; }
+    if (f.size > MAX_MB * 1024 * 1024) { setError(`Tài liệu quá lớn (hơn ${MAX_MB} MB). Hãy chọn tệp nhỏ hơn hoặc dán một phần nội dung.`); return; }
+    setError(""); setResult(null); setBusy(true); setProgress(30);
+    api.uploadContract(f)
+      .then((r) => { setProgress(100); run(r.text, `Tệp "${f.name}"${r.ocrUsed ? " (đã nhận dạng chữ bằng OCR)" : ""}`); })
+      .catch((e) => { setError(e instanceof ApiError ? e.message : "Không đọc được tệp."); setBusy(false); })
+      .finally(() => setProgress(0));
   };
 
   return (
@@ -57,7 +73,7 @@ export default function SummaryPanel() {
         <p className="muted" style={{ margin: 0 }}>Dán hợp đồng, điều khoản sử dụng hoặc văn bản pháp luật. Mỗi lần tóm tắt tính vào số câu hỏi trong ngày.</p>
         <TextArea label="Nội dung văn bản" value={text} onChange={(e) => setText(e.target.value)} placeholder="Dán nội dung tại đây" rows={8} />
         <div className="row">
-          <Button icon="summarize" loading={busy && progress === 0} disabled={!text.trim() || busy || app.questionsLeft === 0} onClick={() => run(text, "Nội dung bạn vừa dán")}>Tóm tắt</Button>
+          <Button icon="summarize" loading={busy && progress === 0} disabled={text.trim().length < 20 || busy || app.questionsLeft === 0} onClick={() => run(text, "Nội dung bạn vừa dán")}>Tóm tắt</Button>
           <Button variant="ghost" onClick={() => setText(sampleText)}>Dùng văn bản mẫu</Button>
         </div>
       </div>
@@ -65,11 +81,12 @@ export default function SummaryPanel() {
       {canUpload ? (
         <div className="ui-card stack">
           <h2>Hoặc tải tệp lên <Badge tone="brand">Premium</Badge></h2>
+          <AiConsent />
           <div className="dropzone">
             <Icon name="upload_file" size={40} />
             <strong>Chọn ảnh, PDF hoặc Word</strong>
             <span className="muted small">Tối đa {MAX_MB} MB. Trên điện thoại có thể chụp ảnh hợp đồng giấy.</span>
-            <input ref={fileRef} type="file" hidden accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" onChange={(e) => { onFile(e.target.files?.[0]); e.target.value = ""; }} />
+            <input ref={fileRef} type="file" hidden accept=".pdf,.docx,.jpg,.jpeg,.png,.txt" onChange={(e) => { onFile(e.target.files?.[0]); e.target.value = ""; }} />
             <Button variant="secondary" icon="folder_open" disabled={busy} onClick={() => fileRef.current?.click()}>Chọn tệp</Button>
             {busy && progress > 0 && <div className="progress" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} aria-label="Đang đọc tài liệu"><i style={{ width: `${progress}%` }} /></div>}
           </div>
@@ -83,7 +100,7 @@ export default function SummaryPanel() {
 
       {result && (
         <div className="ui-card stack" aria-live="polite">
-          <div className="row"><h2 style={{ margin: 0 }}>Kết quả tóm tắt</h2><Badge tone="neutral">Bản tóm tắt mẫu (dữ liệu minh hoạ)</Badge></div>
+          <div className="row"><h2 style={{ margin: 0 }}>Kết quả tóm tắt</h2>{sample ? <Badge tone="neutral">Bản tóm tắt mẫu theo quy tắc (máy chủ AI chưa sẵn sàng)</Badge> : <Badge tone="brand">Tóm tắt bằng AI</Badge>}</div>
           <p className="muted small" style={{ margin: 0 }}>{note}</p>
           <p style={{ margin: 0 }}><strong>Loại văn bản:</strong> {result.kind}</p>
           <dl className="sum-grid">
@@ -92,7 +109,7 @@ export default function SummaryPanel() {
           <h3 style={{ margin: 0 }}>Điều khoản đáng chú ý</h3>
           {result.flags.length === 0 ? <p className="muted">Chưa phát hiện điều khoản đáng chú ý trong bản mẫu.</p> :
             result.flags.map((f, i) => (
-              <div key={i} className={`flag flag--${f.level}`}><Icon name="flag" /><div><strong>Mức lưu ý: {f.level}</strong><p><em>{f.clause}</em></p><p>{f.note}</p></div></div>
+              <div key={i} className={`flag flag--${f.level}`}><Icon name="flag" /><div className="stack-sm"><strong>Mức lưu ý: {f.level}</strong><p><em>{f.clause}</em></p><p>{f.note}</p>{"citations" in f && Array.isArray(f.citations) && f.citations.map((c) => <CitationCard key={c.unitId ?? c.label} c={c} />)}</div></div>
             ))}
           <Disclaimer />
         </div>

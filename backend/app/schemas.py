@@ -6,6 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from pydantic.alias_generators import to_camel
 
 EMAIL = r"^[^\s@]+@[^\s@]+\.[^\s@]+$"
+PASSWORD = Field(min_length=8, max_length=128)
 
 
 class Camel(BaseModel):
@@ -21,25 +22,66 @@ class UserOut(Camel):
     plan: str
     plan_expires: str | None = None
     trial_used: bool = False
+    email_verified: bool = False
+    ai_consent: bool = False
+    settings: dict = {}
 
 
 class RegisterIn(Camel):
     name: str = Field(min_length=1, max_length=120)
-    email: str = Field(pattern=EMAIL)
-    password: str = Field(min_length=6, max_length=100)
+    email: str = Field(pattern=EMAIL, max_length=200)
+    password: str = PASSWORD
     role: str = Field(default="user", pattern="^(user|lawyer)$")
+    accept_terms: bool = False
+    ai_consent: bool = False
 
 
 class LoginIn(Camel):
-    """Đăng nhập bằng email hoặc tên đăng nhập (ví dụ premium, doanhnghiep)."""
+    """Đăng nhập bằng email hoặc tên đăng nhập."""
 
     email: str = Field(min_length=1, max_length=200)
-    password: str
+    password: str = Field(min_length=1, max_length=128)
 
 
 class AuthOut(Camel):
     token: str
+    refresh_token: str
     user: UserOut
+
+
+class RefreshIn(Camel):
+    refresh_token: str = Field(min_length=10, max_length=200)
+
+
+class TokenIn(Camel):
+    token: str = Field(min_length=10, max_length=200)
+
+
+class EmailIn(Camel):
+    email: str = Field(pattern=EMAIL, max_length=200)
+
+
+class ResetIn(Camel):
+    token: str = Field(min_length=10, max_length=200)
+    new_password: str = PASSWORD
+
+
+class ChangePasswordIn(Camel):
+    current_password: str = Field(min_length=1, max_length=128)
+    new_password: str = PASSWORD
+
+
+class DeleteAccountIn(Camel):
+    password: str = Field(min_length=1, max_length=128)
+
+
+class SettingsIn(Camel):
+    reminder_days: list[int] | None = None
+    email_notify: bool | None = None
+
+
+class ConsentIn(Camel):
+    ai_consent: bool
 
 
 class SubscribeIn(Camel):
@@ -52,13 +94,28 @@ class TrialIn(Camel):
 
 
 class ChatIn(Camel):
-    question: str = Field(min_length=1, max_length=2000)
+    question: str = Field(min_length=1, max_length=1000)
+
+
+class ExplainIn(Camel):
+    quote: str = Field(min_length=2, max_length=2000)
+    mode: str = Field(default="explain", pattern="^(explain|basis)$")
+    context: str = Field(default="", max_length=3000)
+
+
+class TextIn(Camel):
+    text: str = Field(min_length=20, max_length=60000)
+    file_name: str = Field(default="Hợp đồng", max_length=200)
 
 
 class Citation(Camel):
+    unit_id: str
     doc_id: str
     label: str
     note: str | None = None
+    url: str
+    source_url: str
+    excerpt: str
 
 
 class QuotaOut(Camel):
@@ -72,8 +129,10 @@ class ChatOut(Camel):
     citations: list[Citation]
     follow_ups: list[str]
     suggest_lawyer: bool = False
+    grounded: bool = True
     quota: QuotaOut
-    source: str = "mock"
+    source: str
+    notice: str | None = None
 
 
 class ContractPatch(Camel):
@@ -81,10 +140,8 @@ class ContractPatch(Camel):
 
 
 class ContractIn(Camel):
-    """Hợp đồng người dùng gửi lên. Phần còn lại giữ nguyên như frontend (camelCase)."""
-
-    id: str
-    name: str
+    id: str = Field(min_length=1, max_length=80)
+    name: str = Field(min_length=1, max_length=300)
     data: dict[str, Any]
 
 

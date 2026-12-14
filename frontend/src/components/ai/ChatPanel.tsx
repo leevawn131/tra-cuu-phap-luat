@@ -34,12 +34,13 @@ export default function ChatPanel({ initialQuestion }: { initialQuestion: string
     setBusy(true);
     try {
       const a = await api.ask(q);
-      const m: ChatMessage = { id: uid("a"), role: "assistant", text: a.text, citations: a.citations, followUps: a.followUps, suggestLawyer: a.suggestLawyer };
+      const m: ChatMessage = { id: uid("a"), role: "assistant", text: a.text, citations: a.citations, followUps: a.followUps, suggestLawyer: a.suggestLawyer, notice: a.notice, sample: a.source === "mock" };
       app.setChat((p) => [...p, m]);
       app.setLegalContext({ topic: q, summary: a.text.slice(0, 220) });
       if (a.quota) app.syncUsage(a.quota.limit - a.quota.left);
     } catch (e) {
-      if (e instanceof ApiError && e.status === 429) app.syncUsage(app.limit);
+      if (e instanceof ApiError && e.code === "quota_exceeded") app.syncUsage(app.limit);
+      else if (e instanceof ApiError && e.status === 429) app.setChat((p) => [...p, { id: uid("a"), role: "assistant", text: e.message }]);
       else setFailed(q);
     } finally {
       setBusy(false);
