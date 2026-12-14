@@ -1,6 +1,6 @@
 /**
  * File cấu hình số liệu kinh doanh duy nhất (CLAUDE.md mục 3). Sửa số ở đây, không rải trong code.
- * Giá tính bằng đồng. Các mục có `provisional: true` hiển thị chữ "dự kiến" trên giao diện.
+ * Nguồn: báo cáo nhóm (DASTKN03), bảng 9.1. Giá tính bằng đồng; gói năm trả 10 tháng, dùng 12 tháng. Các mục có `provisional: true` hiển thị chữ "dự kiến" trên giao diện.
  */
 export type PlanId = "free" | "premium" | "business";
 
@@ -15,8 +15,8 @@ export type Plan = {
 
 export const PLANS: Record<PlanId, Plan> = {
   free: { id: "free", name: "Free", audience: "Người dùng bình thường", priceMonth: 0, priceYear: 0, dailyQuestions: 10 },
-  premium: { id: "premium", name: "Premium", audience: "Cá nhân cần quản lý hợp đồng, hỏi đáp nhiều", priceMonth: 59000, priceYear: 399000, dailyQuestions: 200 },
-  business: { id: "business", name: "Doanh nghiệp", audience: "Hộ kinh doanh, SME", priceMonth: 99000, priceYear: 699000, dailyQuestions: 200 },
+  premium: { id: "premium", name: "Premium", audience: "Cá nhân cần quản lý hợp đồng, hỏi đáp nhiều", priceMonth: 59000, priceYear: 590000, dailyQuestions: 200 },
+  business: { id: "business", name: "Doanh nghiệp", audience: "Hộ kinh doanh, SME", priceMonth: 199000, priceYear: 1990000, dailyQuestions: 200 },
 };
 
 export const TRIAL_DAYS = 7;
@@ -29,14 +29,16 @@ export const BUSINESS_VOLUME_DISCOUNT = {
   provisional: true,
 };
 
-/** Luật sư trả phí. */
+/** Gói năm chỉ trả bằng 10 tháng nhưng dùng 12 tháng (báo cáo nhóm, mục 8.3). */
+export const YEAR_PAID_MONTHS = 10;
+
+/** Gói Doanh nghiệp: số tài khoản thành viên tối đa trong một đơn vị (demo). */
+export const BUSINESS_MAX_MEMBERS = 10;
+
+/** Luật sư trả phí theo tháng (báo cáo nhóm, mục 9). */
 export const LAWYER_FEES = {
-  registration: 100000,
-  promotions: [
-    { id: "normal", name: "Normal", price: 69000, reach: 1000 },
-    { id: "max", name: "Max", price: 99000, reach: 3000 },
-    { id: "ultra", name: "Ultra", price: 159000, reach: 7000 },
-  ],
+  registrationPerMonth: 190000, // đăng ký hồ sơ trong danh sách gợi ý luật sư
+  priorityPerMonth: 490000, // ưu tiên hiển thị khi người dùng chọn đúng lĩnh vực và khu vực (tính thêm)
 };
 
 /** Quyền theo gói (bản thảo, CLAUDE.md mục 3). */

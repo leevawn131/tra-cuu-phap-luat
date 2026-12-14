@@ -53,3 +53,54 @@ export const sampleAlerts: AlertItem[] = [
     level: "Thấp", date: iso(-8),
     detail: "Thông báo minh hoạ: nên đối chiếu quy định mới với cách hoàn cọc đã thỏa thuận." },
 ];
+
+// Các hợp đồng mẫu thêm để thử quản lý hợp đồng: sắp hết hạn, còn hạn, đã hết hạn (dữ liệu minh hoạ).
+const laoDong: UserContract = {
+  id: "hd-mau-2", name: "Hợp đồng lao động (mẫu minh hoạ)", kind: "Lao động", sample: true,
+  parties: "Công ty minh hoạ | Nguyễn Văn A (minh hoạ)", startDate: iso(-345), endDate: iso(20), renewNote: "Thỏa thuận gia hạn trước khi hết hạn",
+  notes: "Cần trao đổi với bộ phận nhân sự về việc ký tiếp.",
+  keyClauses: ["Thử việc đã kết thúc", "Chấm dứt phải báo trước", "Tiền lương trả ngày 05 hằng tháng"],
+  clauses: [
+    { id: "l1", title: "Điều 1. Công việc", tags: ["công việc"], text: "Người lao động làm vị trí nhân viên theo mô tả công việc đã thống nhất." },
+    { id: "l2", title: "Điều 2. Tiền lương", tags: ["tiền lương", "thanh toán"], text: "Tiền lương được trả vào ngày 05 hằng tháng qua chuyển khoản." },
+    { id: "l3", title: "Điều 3. Thử việc", tags: ["thử việc"], text: "Thời gian thử việc đã kết thúc, hai bên ký hợp đồng chính thức theo thỏa thuận." },
+    { id: "l4", title: "Điều 4. Chấm dứt hợp đồng", tags: ["chấm dứt", "báo trước"], text: "Mỗi bên được chấm dứt hợp đồng theo quy định pháp luật và phải báo trước cho bên kia." },
+  ],
+  milestones: [
+    { id: "m1", label: "Ngày bắt đầu", date: iso(-345), kind: "start" },
+    { id: "m2", label: "Hạn trả lương kỳ tới", date: iso(1), kind: "payment" },
+    { id: "m3", label: "Ngày hết hạn hợp đồng", date: iso(20), kind: "expire" },
+  ],
+};
+const dichVu: UserContract = {
+  id: "hd-mau-3", name: "Hợp đồng dịch vụ internet (mẫu minh hoạ)", kind: "Dịch vụ", sample: true,
+  parties: "Nhà cung cấp minh hoạ | Trần Thị B (minh hoạ)", startDate: iso(-120), endDate: iso(245), renewNote: "Tự động gia hạn nếu không thông báo trước 30 ngày",
+  notes: "",
+  keyClauses: ["Tự động gia hạn", "Phí hủy sớm", "Cam kết chất lượng"],
+  clauses: [
+    { id: "s1", title: "Điều 1. Phạm vi dịch vụ", tags: ["dịch vụ"], text: "Bên cung cấp cung cấp dịch vụ internet theo gói đã đăng ký." },
+    { id: "s2", title: "Điều 2. Gia hạn tự động", tags: ["gia hạn", "thời hạn"], text: "Hợp đồng tự động gia hạn nếu không bên nào thông báo trước 30 ngày." },
+    { id: "s3", title: "Điều 3. Hủy trước hạn", tags: ["chấm dứt", "phí"], text: "Bên sử dụng hủy trước hạn phải thanh toán khoản phí theo thỏa thuận." },
+  ],
+  milestones: [
+    { id: "m1", label: "Ngày bắt đầu", date: iso(-120), kind: "start" },
+    { id: "m2", label: "Hạn đóng cước kỳ tới", date: iso(6), kind: "payment" },
+    { id: "m3", label: "Hạn báo không gia hạn", date: iso(215), kind: "renew" },
+    { id: "m4", label: "Ngày hết hạn hợp đồng", date: iso(245), kind: "expire" },
+  ],
+};
+const muaBan: UserContract = {
+  id: "hd-mau-4", name: "Hợp đồng mua bán xe máy (mẫu minh hoạ)", kind: "Mua bán", sample: true,
+  parties: "Lê Văn C (minh hoạ) | Phạm Thị D (minh hoạ)", startDate: iso(-400), endDate: iso(-30), renewNote: "Không gia hạn",
+  notes: "Đã thanh lý, giữ để tham khảo.",
+  keyClauses: ["Giao xe và giấy tờ", "Bảo hành"],
+  clauses: [
+    { id: "b1", title: "Điều 1. Tài sản mua bán", tags: ["tài sản"], text: "Bên A bán cho Bên B một xe máy theo mô tả đã thống nhất." },
+    { id: "b2", title: "Điều 2. Bảo hành", tags: ["bảo hành"], text: "Bên A bảo hành các lỗi kỹ thuật trong thời hạn đã thỏa thuận." },
+  ],
+  milestones: [
+    { id: "m1", label: "Ngày ký", date: iso(-400), kind: "start" },
+    { id: "m2", label: "Hết thời hạn bảo hành", date: iso(-30), kind: "expire", done: true },
+  ],
+};
+export const sampleContracts: UserContract[] = [sampleContract, laoDong, dichVu, muaBan];

@@ -36,7 +36,7 @@ export type Citation = { docId: string; label: string; note?: string };
 export type ChatMessage = { id: string; role: "user" | "assistant"; text: string; citations?: Citation[]; followUps?: string[]; suggestLawyer?: boolean };
 
 export type Clause = { id: string; title: string; text: string; tags: string[] };
-export type Milestone = { id: string; label: string; date: string; kind: "payment" | "expire" | "renew" | "start" };
+export type Milestone = { id: string; label: string; date: string; kind: "payment" | "expire" | "renew" | "start"; done?: boolean };
 export type UserContract = {
   id: string;
   name: string;
@@ -49,6 +49,8 @@ export type UserContract = {
   keyClauses: string[];
   clauses: Clause[];
   uncertain?: string[]; // trường trích xuất chưa chắc chắn
+  notes?: string;
+  terminated?: boolean; // đã chấm dứt hoặc thanh lý, không nhắc nữa
   sample?: boolean;
 };
 
@@ -87,6 +89,7 @@ export type Consultation = {
   when?: string; // ISO date-time của lịch hẹn
   status: "Đã gửi" | "Đã xác nhận" | "Đã trả lời";
   saved: boolean;
+  priority?: boolean; // gói Doanh nghiệp được ưu tiên kết nối
   messages: ConsultMessage[];
   createdAt: string;
 };
@@ -98,5 +101,7 @@ export type LawyerProfile = {
   years: string;
   bio: string;
   status: "Chờ duyệt" | "Đã duyệt";
-  promo?: { id: string; reach: number; reached: number };
+  promo?: { id: "priority"; since: string; impressions: number };
 };
+
+export type TeamMember = { email: string; name: string; addedAt: string };

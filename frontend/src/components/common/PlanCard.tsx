@@ -21,7 +21,7 @@ export default function PlanCard({ id, term, current, highlight }: { id: PlanId;
       <h2>{p.name}</h2>
       <p className="muted small">{p.audience}</p>
       <p className="plan-price"><strong>{formatVnd(price)}</strong>{price > 0 && <span> / {term === "year" ? "12 tháng" : "tháng"}</span>}</p>
-      {saving > 0 && <p className="plan-save"><Icon name="savings" size={18} /> Khoảng {formatVnd(Math.round(p.priceYear / 12))} mỗi tháng, rẻ hơn khoảng {saving}%</p>}
+      {saving > 0 && <p className="plan-save"><Icon name="savings" size={18} /> Trả 10 tháng, dùng 12 tháng (khoảng {formatVnd(Math.round(p.priceYear / 12))} mỗi tháng, rẻ hơn khoảng {saving}%)</p>}
       <ul className="plan-list">
         {perks[id].map((t) => <li key={t}><Icon name="check_circle" size={20} filled /> {t.replace("{n}", String(p.dailyQuestions))}</li>)}
       </ul>

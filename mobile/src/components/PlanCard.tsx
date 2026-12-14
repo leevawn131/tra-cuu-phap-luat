@@ -24,7 +24,7 @@ export default function PlanCard({ id, term, current, highlight }: { id: PlanId;
       <H2>{p.name}</H2>
       <Muted>{p.audience}</Muted>
       <Text style={{ fontFamily: font.bold, fontSize: 28, color: color.navy }}>{formatVnd(price)}{price > 0 && <Text style={{ fontFamily: font.regular, fontSize: 14, color: color.muted }}> / {term === "year" ? "12 tháng" : "tháng"}</Text>}</Text>
-      {saving > 0 && <Text style={{ fontFamily: font.semibold, color: color.ok, fontSize: 14 }}>Khoảng {formatVnd(Math.round(p.priceYear / 12))} mỗi tháng, rẻ hơn khoảng {saving}%</Text>}
+      {saving > 0 && <Text style={{ fontFamily: font.semibold, color: color.ok, fontSize: 14 }}>Trả 10 tháng, dùng 12 tháng (khoảng {formatVnd(Math.round(p.priceYear / 12))} mỗi tháng, rẻ hơn khoảng {saving}%)</Text>}
       <View style={{ gap: space[2], marginVertical: space[2] }}>
         {perks[id].map((t) => (
           <View key={t} style={{ flexDirection: "row", gap: space[2] }}><Icon name="check_circle" size={20} tint={color.emerald} /><Text style={{ flex: 1, fontFamily: font.regular, fontSize: 14, color: color.ink }}>{t.replace("{n}", String(p.dailyQuestions))}</Text></View>

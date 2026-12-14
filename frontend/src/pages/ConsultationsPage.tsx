@@ -39,7 +39,7 @@ export default function ConsultationsPage() {
                 return (
                   <li key={c.id}>
                     <button type="button" className="ui-card" style={{ width: "100%", textAlign: "left", cursor: "pointer", borderColor: c.id === current?.id ? "var(--c-emerald)" : undefined }} aria-current={c.id === current?.id} onClick={() => setOpen(c.id)}>
-                      <div className="row"><Badge tone={c.kind === "booking" ? "brand" : "neutral"}>{c.kind === "booking" ? "Lịch hẹn" : "Câu hỏi"}</Badge><Badge tone="ok">{c.status}</Badge></div>
+                      <div className="row"><Badge tone={c.kind === "booking" ? "brand" : "neutral"}>{c.kind === "booking" ? "Lịch hẹn" : "Câu hỏi"}</Badge><Badge tone="ok">{c.status}</Badge>{c.priority && <Badge tone="warn">Ưu tiên</Badge>}</div>
                       <strong>{c.topic}</strong>
                       <div className="muted small">{l?.name ?? "Luật sư"}</div>
                       {c.when && <div className="small"><Icon name="event" size={16} /> {fmtDateTime(c.when)}</div>}

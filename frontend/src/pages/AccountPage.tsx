@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import PageHead from "../components/common/PageHead";
 import ReminderSettings from "../components/common/ReminderSettings";
+import TeamSection from "../components/common/TeamSection";
 import QuotaBar from "../components/ai/QuotaBar";
 import Badge from "../components/ui/Badge";
 import Button from "../components/ui/Button";
@@ -35,6 +36,7 @@ export default function AccountPage() {
             <div className="row"><Link className="ui-btn ui-btn--primary" to="/bang-gia">{app.plan === "free" ? "Nâng cấp gói" : "Xem các gói"}</Link>
               {app.user.role === "lawyer" && <Link className="ui-btn ui-btn--secondary" to="/ho-tro/danh-cho-luat-su">Hồ sơ luật sư</Link>}</div>
           </div>
+          {app.plan === "business" && <TeamSection />}
           <ReminderSettings />
           <div className="ui-card stack-sm">
             <h2><Icon name="lock" /> Quyền riêng tư</h2>

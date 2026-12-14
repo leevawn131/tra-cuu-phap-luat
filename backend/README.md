@@ -16,6 +16,14 @@ Copy-Item .env.example .env               # chỉnh nếu cần
 
 Mở http://localhost:8000/docs để xem và thử API. Khi khởi động, ứng dụng cũng tự tạo bảng và nạp dữ liệu mẫu nếu CSDL còn trống.
 
+## Tài khoản demo và xuất CSDL
+
+`python -m app.seed` tạo hai tài khoản (mật khẩu chung `12345678`): `premium` (gói Premium) và `doanhnghiep` (gói Doanh nghiệp), mỗi tài khoản có 4 hợp đồng mẫu và thông báo luật mới. Đăng nhập bằng tên đăng nhập hoặc email.
+
+```powershell
+.\.venv\Scripts\python.exe -m app.export_db   # ghi toàn bộ CSDL ra DATABASE.txt ở thư mục gốc repo
+```
+
 ## Kiểm tra mã
 
 ```powershell
@@ -32,9 +40,9 @@ Mở http://localhost:8000/docs để xem và thử API. Khi khởi động, ứ
 | Tài khoản | `POST /auth/register`, `POST /auth/login`, `GET /me`, `POST /me/trial`, `POST /payments/mock` | Token dạng Bearer. Thanh toán là mô phỏng |
 | Tra cứu | `GET /news`, `GET /documents`, `GET /templates`, `GET /dictionary`, `GET /lawyers` (và `/{id}`) | Lọc bằng query `q`, `kind`, `field`, `year`... |
 | Chat | `POST /chat`, `GET /chat/quota` | Free 10 câu/ngày, Premium và Doanh nghiệp 200. Khách gửi header `X-Client-Id` |
-| Của tôi (Premium) | `GET/POST /contracts`, `GET /alerts`, `POST /alerts/{id}/read` | Free nhận 403 |
+| Của tôi (Premium) | `GET/POST /contracts`, `PATCH/DELETE /contracts/{id}`, `GET /reminders`, `GET /alerts`, `POST /alerts/{id}/read` | Free nhận 403 |
 | Tư vấn | `GET/POST /consultations`, `POST /consultations/{id}/messages`, `POST /consultations/{id}/save` | Luật sư trả lời tự động (minh hoạ) |
-| Luật sư | `POST /lawyers/profile`, `GET /lawyers/profile/me`, `POST /lawyers/profile/promo` | Hồ sơ tự duyệt sau vài giây (mô phỏng) |
+| Luật sư | `POST /lawyers/profile`, `GET /lawyers/profile/me`, `POST /lawyers/profile/promo` (ưu tiên hiển thị) | Hồ sơ tự duyệt sau vài giây (mô phỏng) |
 
 Khoá JSON dùng camelCase để khớp frontend và mobile.
 

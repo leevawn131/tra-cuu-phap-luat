@@ -6,7 +6,8 @@ import { Badge, Button, Card, Chip, Field, H2, H3, Muted, Row, Small, T } from "
 import { LAWYER_FEES, formatVnd } from "../../src/shared/config/plans";
 import { lawyerAreas, lawyerFields } from "../../src/shared/data/lawyers";
 import { useApp } from "../../src/shared/state/context";
-import { color, radius, space } from "../../src/theme";
+import { fmtDate, todayISO } from "../../src/shared/lib/format";
+import { color, space } from "../../src/theme";
 
 export default function Portal() {
   const app = useApp();
@@ -20,9 +21,9 @@ export default function Portal() {
 
   const info = (
     <Card style={{ gap: space[1] }}>
-      <H3>Phí và gói quảng bá</H3>
-      <Muted>• Đăng ký hồ sơ lần đầu: {formatVnd(LAWYER_FEES.registration)}, một lần, hồ sơ lưu mãi mãi.</Muted>
-      {LAWYER_FEES.promotions.map((g) => <Muted key={g.id}>• {g.name}: {formatVnd(g.price)}, tiếp cận khoảng {g.reach.toLocaleString("vi-VN")} người.</Muted>)}
+      <H3>Phí dành cho luật sư</H3>
+      <Muted>• Đăng ký hồ sơ trong danh sách gợi ý luật sư: {formatVnd(LAWYER_FEES.registrationPerMonth)} mỗi tháng.</Muted>
+      <Muted>• Ưu tiên hiển thị khi người dùng chọn đúng lĩnh vực, khu vực: {formatVnd(LAWYER_FEES.priorityPerMonth)} mỗi tháng, tính thêm.</Muted>
       <Small>Vị trí quảng cáo luôn gắn nhãn “Quảng cáo” và không làm thay đổi nội dung trả lời của chatbot.</Small>
     </Card>
   );
@@ -46,13 +47,13 @@ export default function Portal() {
       setTimeout(() => app.patchLawyerProfile({ status: "Đã duyệt" }), 3000);
     }, 900);
   };
-  const buy = (id: string, reach: number) => app.patchLawyerProfile({ promo: { id, reach, reached: Math.round(reach * 0.1) } });
+  const enablePriority = () => app.patchLawyerProfile({ promo: { id: "priority", since: todayISO(), impressions: 0 } });
   return (
     <Screen title="Dành cho luật sư">
       {!p ? (
         <Card style={{ gap: space[3] }}>
           <H2>Đăng ký hồ sơ luật sư</H2>
-          <Muted>Phí đăng ký {formatVnd(LAWYER_FEES.registration)}, một lần. Thanh toán trong demo là mô phỏng, không thu tiền thật.</Muted>
+          <Muted>Phí đăng ký hồ sơ {formatVnd(LAWYER_FEES.registrationPerMonth)} mỗi tháng. Thanh toán trong demo là mô phỏng, không thu tiền thật.</Muted>
           <Field label="Họ tên" value={form.name} onChangeText={(v) => set("name", v)} error={touched ? errs.name : undefined} />
           <Field label="Số năm kinh nghiệm" keyboardType="numeric" value={form.years} onChangeText={(v) => set("years", v)} error={touched ? errs.years : undefined} />
           <T style={{ fontWeight: "600" }}>Lĩnh vực</T><Row>{lawyerFields.map((f) => <Chip key={f} label={f} active={form.field === f} onPress={() => set("field", f)} />)}</Row>
@@ -60,7 +61,7 @@ export default function Portal() {
           <T style={{ fontWeight: "600" }}>Khu vực</T><Row>{lawyerAreas.map((f) => <Chip key={f} label={f} active={form.area === f} onPress={() => set("area", f)} />)}</Row>
           {touched && !!errs.area && <T style={{ color: color.danger }}>{errs.area}</T>}
           <Field label="Giới thiệu ngắn" value={form.bio} onChangeText={(v) => set("bio", v)} multiline />
-          <Button title={`Thanh toán ${formatVnd(LAWYER_FEES.registration)} (mô phỏng) và gửi hồ sơ`} icon="payments" size="lg" loading={paying} onPress={register} />
+          <Button title={`Thanh toán ${formatVnd(LAWYER_FEES.registrationPerMonth)} (mô phỏng) và gửi hồ sơ`} icon="payments" size="lg" loading={paying} onPress={register} />
         </Card>
       ) : (
         <Card style={{ gap: space[2] }}>
@@ -72,18 +73,14 @@ export default function Portal() {
       {info}
       {p?.status === "Đã duyệt" && (
         <Card style={{ gap: space[3] }}>
-          <H2>Mua gói quảng bá</H2>
-          {LAWYER_FEES.promotions.map((g) => (
-            <View key={g.id} style={{ backgroundColor: color.surface2, borderRadius: radius.md, padding: space[3], gap: space[1] }}>
-              <H3>{g.name}</H3><T style={{ fontWeight: "700" }}>{formatVnd(g.price)}</T><Small>Tiếp cận khoảng {g.reach.toLocaleString("vi-VN")} người</Small>
-              <Button title={p.promo?.id === g.id ? "Đang chạy" : "Mua gói (mô phỏng)"} variant={p.promo?.id === g.id ? "secondary" : "primary"} disabled={!!p.promo} onPress={() => buy(g.id, g.reach)} />
-            </View>
-          ))}
-          {p.promo && (
+          <H2>Ưu tiên hiển thị</H2>
+          <Muted>Hồ sơ được ưu tiên khi người dùng chọn đúng lĩnh vực và khu vực của bạn. Phí {formatVnd(LAWYER_FEES.priorityPerMonth)} mỗi tháng, tính thêm. Luôn gắn nhãn “Quảng cáo”.</Muted>
+          {!p.promo ? <Button title="Bật ưu tiên hiển thị (mô phỏng)" icon="campaign" onPress={enablePriority} /> : (
             <View style={{ gap: space[2] }}>
-              <Small>Số người đã tiếp cận (mô phỏng)</Small>
-              <T style={{ fontWeight: "700", fontSize: 22, color: color.navy }}>{p.promo.reached.toLocaleString("vi-VN")} / {p.promo.reach.toLocaleString("vi-VN")}</T>
-              <Button title="Cập nhật số liệu" icon="refresh" variant="secondary" onPress={() => app.patchLawyerProfile({ promo: { ...p.promo!, reached: Math.min(p.promo!.reach, p.promo!.reached + Math.round(p.promo!.reach * 0.12)) } })} />
+              <Small>Đang bật từ {fmtDate(p.promo.since)}. Số lượt hiển thị (mô phỏng)</Small>
+              <T style={{ fontWeight: "700", fontSize: 22, color: color.navy }}>{p.promo.impressions.toLocaleString("vi-VN")}</T>
+              <Button title="Cập nhật số liệu" icon="refresh" variant="secondary" onPress={() => app.patchLawyerProfile({ promo: { ...p.promo!, impressions: p.promo!.impressions + 37 } })} />
+              <Button title="Tắt ưu tiên" variant="ghost" onPress={() => app.patchLawyerProfile({ promo: undefined })} />
             </View>
           )}
         </Card>

@@ -8,7 +8,7 @@ const to = join(import.meta.dirname, "..", "src", "shared");
 const files = [
   "types.ts", "config/plans.ts", "state/context.ts",
   "data/documents.ts", "data/news.ts", "data/templates.ts", "data/lawyers.ts", "data/contracts.ts", "data/chat.ts", "data/utilities.ts",
-  "lib/format.ts", "lib/summarize.ts", "lib/contract.ts", "lib/lawyers.ts",
+  "lib/format.ts", "lib/summarize.ts", "lib/contract.ts", "lib/lawyers.ts", "lib/reminders.ts", "lib/extract.ts",
 ];
 rmSync(to, { recursive: true, force: true });
 for (const f of files) {

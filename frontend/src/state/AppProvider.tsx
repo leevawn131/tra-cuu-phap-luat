@@ -4,7 +4,7 @@ import { AppContext } from "./context";
 import type { AppCtx, AppData } from "./context";
 import { PLANS, TRIAL_DAYS } from "../config/plans";
 import type { PlanId } from "../config/plans";
-import { sampleContract } from "../data/contracts";
+import { sampleContracts } from "../data/contracts";
 import { addDays, daysUntil, todayISO } from "../lib/format";
 import { api } from "../api";
 import { setToken } from "../api/client";
@@ -17,19 +17,24 @@ const initial = (): AppData => ({
   planExpires: null,
   trialUsed: false,
   usage: { date: todayISO(), count: 0 },
-  contracts: [sampleContract],
+  contracts: sampleContracts,
   readAlerts: [],
   consultations: [],
   lawyerProfile: null,
-  reminders: { d7: true, d1: true, email: false },
+  reminders: { days: [7, 1], email: false },
   legalContext: null,
   chat: [],
+  team: [],
 });
 
 function load(): AppData {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return { ...initial(), ...(JSON.parse(raw) as Partial<AppData>) };
+    if (raw) {
+      const d = { ...initial(), ...(JSON.parse(raw) as Partial<AppData>) };
+      if (!Array.isArray(d.reminders?.days)) d.reminders = { days: [7, 1], email: !!d.reminders?.email }; // dữ liệu cũ
+      return d;
+    }
   } catch {
     /* bỏ qua, dùng dữ liệu mặc định */
   }
@@ -84,6 +89,13 @@ export default function AppProvider({ children }: { children: ReactNode }) {
         setD((s) => ({ ...s, contracts: [c, ...s.contracts] }));
         api.pushContract(c);
       },
+      updateContract: (id, p) => {
+        setD((s) => ({ ...s, contracts: s.contracts.map((c) => (c.id === id ? { ...c, ...p } : c)) }));
+        api.pushUpdateContract(id, p);
+      },
+      setContracts: (contracts) => patch({ contracts }),
+      addMember: (m) => setD((s) => (s.team.some((x) => x.email === m.email) ? s : { ...s, team: [...s.team, m] })),
+      removeMember: (email) => setD((s) => ({ ...s, team: s.team.filter((x) => x.email !== email) })),
       removeContract: (id) => {
         setD((s) => ({ ...s, contracts: s.contracts.filter((c) => c.id !== id) }));
         api.pushRemoveContract(id);
@@ -104,7 +116,7 @@ export default function AppProvider({ children }: { children: ReactNode }) {
         api.pushLawyerProfile(lawyerProfile);
       },
       patchLawyerProfile: (p) => {
-        if (p.promo && !d.lawyerProfile?.promo) api.pushPromo(p.promo.id);
+        if (p.promo && !d.lawyerProfile?.promo) api.pushPromo();
         setD((s) => (s.lawyerProfile ? { ...s, lawyerProfile: { ...s.lawyerProfile, ...p } } : s));
       },
       setReminders: (reminders) => patch({ reminders }),

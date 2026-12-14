@@ -11,6 +11,7 @@ import DocDetailPage from "./pages/DocDetailPage";
 import AiPage from "./pages/AiPage";
 import MyContractsPage from "./pages/MyContractsPage";
 import AddContractPage from "./pages/AddContractPage";
+import ContractEditPage from "./pages/ContractEditPage";
 import ContractDetailPage from "./pages/ContractDetailPage";
 import NotificationsPage from "./pages/NotificationsPage";
 import LawyersPage from "./pages/LawyersPage";
@@ -66,6 +67,7 @@ export default function App() {
           <Route path="/hop-dong-cua-toi" element={<MyContractsPage />} />
           <Route path="/hop-dong-cua-toi/them" element={<AddContractPage />} />
           <Route path="/hop-dong-cua-toi/:id" element={<ContractDetailPage />} />
+          <Route path="/hop-dong-cua-toi/:id/sua" element={<ContractEditPage />} />
           <Route path="/thong-bao" element={<NotificationsPage />} />
           <Route path="/ho-tro" element={<Navigate to="/ho-tro/luat-su" replace />} />
           <Route path="/ho-tro/luat-su" element={<LawyersPage />} />

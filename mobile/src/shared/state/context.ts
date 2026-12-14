@@ -1,11 +1,12 @@
 import { createContext, useContext } from "react";
 import type { PlanId } from "../config/plans";
-import type { ChatMessage, Consultation, LawyerProfile, UserContract } from "../types";
+import type { ChatMessage, Consultation, LawyerProfile, TeamMember, UserContract } from "../types";
 
 export type Role = "user" | "lawyer";
 export type AppUser = { name: string; email: string; role: Role };
 export type Term = "month" | "year";
-export type Reminders = { d7: boolean; d1: boolean; email: boolean };
+/** Nhắc trước bao nhiêu ngày (mặc định 7 và 1, người dùng cài đặt được). */
+export type Reminders = { days: number[]; email: boolean };
 export type LegalContext = { topic: string; summary: string };
 
 export type ServerPlan = { plan: PlanId; planExpires: string | null; trialUsed: boolean };
@@ -23,6 +24,7 @@ export type AppData = {
   reminders: Reminders;
   legalContext: LegalContext | null;
   chat: ChatMessage[];
+  team: TeamMember[];
 };
 
 export type AppCtx = AppData & {
@@ -36,6 +38,10 @@ export type AppCtx = AppData & {
   consumeQuestion: () => boolean;
   syncUsage: (used: number) => void;
   addContract: (c: UserContract) => void;
+  updateContract: (id: string, patch: Partial<UserContract>) => void;
+  setContracts: (list: UserContract[]) => void;
+  addMember: (m: TeamMember) => void;
+  removeMember: (email: string) => void;
   removeContract: (id: string) => void;
   markAlertRead: (id: string) => void;
   addConsultation: (c: Consultation) => void;

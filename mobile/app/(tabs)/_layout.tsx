@@ -5,10 +5,11 @@ import Icon from "../../src/components/Icon";
 import { useApp } from "../../src/shared/state/context";
 import { sampleAlerts } from "../../src/shared/data/contracts";
 import { canUse } from "../../src/shared/config/plans";
+import { computeReminders, urgentCount } from "../../src/shared/lib/reminders";
 
 export default function TabsLayout() {
   const app = useApp();
-  const unread = canUse(app.plan, "contractAlerts") ? sampleAlerts.filter((a) => !app.readAlerts.includes(a.id)).length : 0;
+  const unread = canUse(app.plan, "contractAlerts") ? sampleAlerts.filter((a) => !app.readAlerts.includes(a.id)).length + urgentCount(computeReminders(app.contracts, app.reminders.days)) : 0;
   const tab = (title: string, icon: string) => ({
     title,
     tabBarIcon: ({ color: c }: { color: ColorValue }) => <Icon name={icon} tint={c} />,

@@ -10,6 +10,7 @@ import TextArea from "../components/ui/TextArea";
 import { LAWYER_FEES, formatVnd } from "../config/plans";
 import { lawyerAreas, lawyerFields } from "../data/lawyers";
 import { useApp } from "../state/context";
+import { fmtDate, todayISO } from "../lib/format";
 
 export default function LawyerPortalPage() {
   const app = useApp();
@@ -46,17 +47,17 @@ export default function LawyerPortalPage() {
     }, 900);
   };
 
-  const buy = (id: string, reach: number) => app.patchLawyerProfile({ promo: { id, reach, reached: Math.round(reach * 0.1) } });
-  const refresh = () => p?.promo && app.patchLawyerProfile({ promo: { ...p.promo, reached: Math.min(p.promo.reach, p.promo.reached + Math.round(p.promo.reach * 0.12)) } });
+  const enablePriority = () => app.patchLawyerProfile({ promo: { id: "priority", since: todayISO(), impressions: 0 } });
+  const refresh = () => p?.promo && app.patchLawyerProfile({ promo: { ...p.promo, impressions: p.promo.impressions + 37 } });
 
   return (
     <main>
-      <PageHead title="Dành cho luật sư" desc="Đăng ký hồ sơ một lần, xuất hiện trong danh sách và mua gói quảng bá theo lượt." crumbs={[{ label: "Hỗ trợ pháp lý", to: "/ho-tro/luat-su" }, { label: "Dành cho luật sư" }]} />
+      <PageHead title="Dành cho luật sư" desc="Đăng ký hồ sơ theo tháng để xuất hiện trong danh sách gợi ý luật sư, và bật ưu tiên hiển thị khi cần." crumbs={[{ label: "Hỗ trợ pháp lý", to: "/ho-tro/luat-su" }, { label: "Dành cho luật sư" }]} />
       <div className="container page-body stack">
         {!p ? (
           <form className="ui-card stack" onSubmit={register} noValidate>
             <h2>Đăng ký hồ sơ luật sư</h2>
-            <p className="muted" style={{ margin: 0 }}>Phí đăng ký {formatVnd(LAWYER_FEES.registration)}, một lần. Hồ sơ lưu mãi mãi trong danh sách gợi ý. Thanh toán trong demo là mô phỏng, không thu tiền thật.</p>
+            <p className="muted" style={{ margin: 0 }}>Phí đăng ký hồ sơ {formatVnd(LAWYER_FEES.registrationPerMonth)} mỗi tháng để xuất hiện trong danh sách gợi ý luật sư. Thanh toán trong demo là mô phỏng, không thu tiền thật.</p>
             <div className="form-grid">
               <TextField label="Họ tên" value={form.name} onChange={(e) => set("name", e.target.value)} error={touched ? errs.name : undefined} />
               <TextField label="Số năm kinh nghiệm" type="number" min={0} value={form.years} onChange={(e) => set("years", e.target.value)} error={touched ? errs.years : undefined} />
@@ -66,7 +67,7 @@ export default function LawyerPortalPage() {
             </div>
             {touched && Object.values(errs).some(Boolean) && <p role="alert" className="small" style={{ color: "var(--c-danger)", margin: 0 }}>{Object.values(errs).filter(Boolean).join(". ")}.</p>}
             <p className="muted small" style={{ margin: 0 }}>Ảnh đại diện: chưa hỗ trợ trong bản demo.</p>
-            <Button type="submit" size="lg" icon="payments" loading={paying}>Thanh toán {formatVnd(LAWYER_FEES.registration)} (mô phỏng) và gửi hồ sơ</Button>
+            <Button type="submit" size="lg" icon="payments" loading={paying}>Thanh toán tháng đầu {formatVnd(LAWYER_FEES.registrationPerMonth)} (mô phỏng) và gửi hồ sơ</Button>
           </form>
         ) : (
           <div className="ui-card stack" aria-live="polite">
@@ -80,22 +81,18 @@ export default function LawyerPortalPage() {
         <PromoInfo />
         {p?.status === "Đã duyệt" && (
           <div className="ui-card stack">
-            <h2>Mua gói quảng bá</h2>
-            <div className="cards">
-              {LAWYER_FEES.promotions.map((g) => (
-                <div key={g.id} className="ui-card stack-sm">
-                  <h3 style={{ margin: 0 }}>{g.name}</h3><strong style={{ fontSize: 24 }}>{formatVnd(g.price)}</strong>
-                  <span className="muted small">Tiếp cận khoảng {g.reach.toLocaleString("vi-VN")} người</span>
-                  <Button variant={p.promo?.id === g.id ? "secondary" : "primary"} disabled={!!p.promo} onClick={() => buy(g.id, g.reach)}>{p.promo?.id === g.id ? "Đang chạy" : "Mua gói (mô phỏng)"}</Button>
-                </div>
-              ))}
-            </div>
-            {p.promo && (
+            <h2>Ưu tiên hiển thị</h2>
+            <p className="muted" style={{ margin: 0 }}>Hồ sơ được ưu tiên khi người dùng chọn đúng lĩnh vực và khu vực của bạn. Phí {formatVnd(LAWYER_FEES.priorityPerMonth)} mỗi tháng, tính thêm. Vị trí này luôn gắn nhãn "Quảng cáo".</p>
+            {!p.promo ? (
+              <Button icon="campaign" onClick={enablePriority}>Bật ưu tiên hiển thị (mô phỏng)</Button>
+            ) : (
               <div className="stat" aria-live="polite">
-                <span className="muted small">Số người đã tiếp cận (mô phỏng)</span>
-                <strong>{p.promo.reached.toLocaleString("vi-VN")} / {p.promo.reach.toLocaleString("vi-VN")}</strong>
-                <div className="progress" style={{ maxWidth: "none" }}><i style={{ width: `${(p.promo.reached / p.promo.reach) * 100}%` }} /></div>
-                <div className="row" style={{ marginTop: 8 }}><Button variant="secondary" icon="refresh" onClick={refresh}>Cập nhật số liệu</Button></div>
+                <span className="muted small">Đang bật từ {fmtDate(p.promo.since)}. Số lượt hiển thị (mô phỏng)</span>
+                <strong>{p.promo.impressions.toLocaleString("vi-VN")}</strong>
+                <div className="row" style={{ marginTop: 8 }}>
+                  <Button variant="secondary" icon="refresh" onClick={refresh}>Cập nhật số liệu</Button>
+                  <Button variant="ghost" onClick={() => app.patchLawyerProfile({ promo: undefined })}>Tắt ưu tiên</Button>
+                </div>
               </div>
             )}
           </div>
@@ -108,12 +105,12 @@ export default function LawyerPortalPage() {
 function PromoInfo() {
   return (
     <div className="ui-card stack-sm">
-      <h2>Phí và gói quảng bá</h2>
+      <h2>Phí dành cho luật sư</h2>
       <ul style={{ margin: 0, paddingLeft: 18 }}>
-        <li>Đăng ký hồ sơ lần đầu: {formatVnd(LAWYER_FEES.registration)}, một lần, hồ sơ lưu mãi mãi.</li>
-        {LAWYER_FEES.promotions.map((g) => <li key={g.id}>{g.name}: {formatVnd(g.price)}, tiếp cận khoảng {g.reach.toLocaleString("vi-VN")} người.</li>)}
+        <li>Đăng ký hồ sơ trong danh sách gợi ý luật sư: {formatVnd(LAWYER_FEES.registrationPerMonth)} mỗi tháng.</li>
+        <li>Ưu tiên hiển thị khi người dùng chọn đúng lĩnh vực, khu vực: {formatVnd(LAWYER_FEES.priorityPerMonth)} mỗi tháng, tính thêm.</li>
       </ul>
-      <p className="muted small" style={{ margin: 0 }}>Vị trí quảng cáo luôn gắn nhãn "Quảng cáo" và không làm thay đổi nội dung trả lời của chatbot.</p>
+      <p className="muted small" style={{ margin: 0 }}>Vị trí quảng cáo luôn gắn nhãn "Quảng cáo" và không làm thay đổi nội dung trả lời của chatbot. Nội dung quảng cáo cần được rà soát theo quy định về hành nghề luật sư.</p>
     </div>
   );
 }

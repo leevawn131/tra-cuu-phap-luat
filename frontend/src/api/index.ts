@@ -85,10 +85,12 @@ export const api = {
   pushSubscribe: (plan: string, term: string) => pushBestEffort(() => http("/payments/mock", { method: "POST", body: { plan, term } })),
   pushTrial: (extraDays: number) => pushBestEffort(() => http("/me/trial", { method: "POST", body: { extraDays } })),
   pushContract: (c: UserContract) => pushBestEffort(() => http("/contracts", { method: "POST", body: { id: c.id, name: c.name, data: c } })),
+  pushUpdateContract: (id: string, p: Partial<UserContract>) => pushBestEffort(() => http(`/contracts/${id}`, { method: "PATCH", body: { data: p } })),
+  listContracts: (): Promise<UserContract[] | null> => withFallback(() => (getToken() ? http<UserContract[]>("/contracts") : Promise.resolve(null)), () => null).catch(() => null),
   pushRemoveContract: (id: string) => pushBestEffort(() => http(`/contracts/${id}`, { method: "DELETE" })),
   pushConsultation: (c: Consultation) =>
     pushBestEffort(() => http("/consultations", { method: "POST", body: { id: c.id, lawyerId: c.lawyerId, kind: c.kind, topic: c.topic, summary: c.summary, when: c.when, firstMessage: c.messages[0]?.text ?? "" } })),
   pushMessage: (id: string, m: ConsultMessage) => pushBestEffort(() => http(`/consultations/${id}/messages`, { method: "POST", body: { id: m.id, text: m.text } })),
   pushLawyerProfile: (p: LawyerProfile) => pushBestEffort(() => http("/lawyers/profile", { method: "POST", body: { name: p.name, field: p.field, area: p.area, years: p.years, bio: p.bio } })),
-  pushPromo: (packageId: string) => pushBestEffort(() => http("/lawyers/profile/promo", { method: "POST", body: { packageId } })),
+  pushPromo: () => pushBestEffort(() => http("/lawyers/profile/promo", { method: "POST", body: { packageId: "priority" } })),
 };

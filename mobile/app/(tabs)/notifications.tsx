@@ -3,6 +3,8 @@ import { useRouter } from "expo-router";
 import Screen from "../../src/components/Screen";
 import Upgrade from "../../src/components/Upgrade";
 import Async from "../../src/components/Async";
+import Reminders from "../../src/components/Reminders";
+import { computeReminders } from "../../src/shared/lib/reminders";
 import { Badge, Button, Card, H3, Muted, Row, SampleTag, Small } from "../../src/components/ui";
 import { api } from "../../src/api";
 import { useAsync } from "../../src/hooks/useAsync";
@@ -16,11 +18,16 @@ export default function Notifications() {
   const app = useApp();
   const router = useRouter();
   const { data, loading, error, retry } = useAsync(() => api.listAlerts(), "alerts");
+  const reminders = computeReminders(app.contracts, app.reminders.days);
   const tone = { "Cao": "danger", "Trung bình": "warn", "Thấp": "neutral" } as const;
   return (
-    <Screen back={false} title="Thông báo luật mới" onRefresh={retry}>
+    <Screen back={false} title="Thông báo" onRefresh={retry}>
       {!canUse(app.plan, "contractAlerts") ? <Upgrade title="Cảnh báo luật mới theo hợp đồng là tính năng Premium" desc="Nâng cấp để được báo khi có văn bản mới ảnh hưởng đến từng điều khoản trong hợp đồng của bạn." /> : (
         <View style={{ gap: space[3] }}>
+          <H3>Nhắc hạn hợp đồng</H3>
+          <Muted>Theo cài đặt nhắc của bạn ({app.reminders.days.length ? `trước ${app.reminders.days.join(", ")} ngày` : "chưa chọn mốc nhắc"}).</Muted>
+          {reminders.length === 0 ? <Muted>Không có mốc nào sắp đến hạn trong 30 ngày tới.</Muted> : <Reminders items={reminders} />}
+          <H3>Cảnh báo luật mới</H3>
           <SampleTag />
           <Muted>Thông báo cố định gắn với hợp đồng thuê nhà mẫu.</Muted>
           <Async loading={loading} error={error} data={data} retry={retry} empty={{ title: "Không có thông báo", desc: "Khi có văn bản mới ảnh hưởng đến hợp đồng của bạn, thông báo sẽ hiện ở đây." }}>

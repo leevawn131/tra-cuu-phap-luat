@@ -7,19 +7,28 @@ import Chip from "../components/ui/Chip";
 import Icon from "../components/ui/Icon";
 import EmptyState from "../components/ui/EmptyState";
 import TextField from "../components/ui/TextField";
+import ReminderList from "../components/contracts/ReminderList";
+import SelectField from "../components/ui/SelectField";
 import { contractStatus } from "../lib/contract";
+import { computeReminders, urgentCount } from "../lib/reminders";
 import { matches } from "../lib/format";
 import { canUse } from "../config/plans";
 import { useApp } from "../state/context";
 
-const filters = [["all", "Tất cả"], ["active", "Còn hạn"], ["soon", "Sắp hết hạn"], ["expired", "Đã hết hạn"]] as const;
+const filters = [["all", "Tất cả"], ["active", "Còn hạn"], ["soon", "Sắp hết hạn"], ["expired", "Đã hết hạn"], ["terminated", "Đã chấm dứt"]] as const;
 
 export default function MyContractsPage() {
   const app = useApp();
   const [f, setF] = useState<string>("all");
   const [q, setQ] = useState("");
   const allowed = canUse(app.plan, "myContracts");
-  const list = app.contracts.filter((c) => (f === "all" || contractStatus(c).key === f) && (!q || matches(`${c.name} ${c.parties} ${c.kind}`, q)));
+  const [sort, setSort] = useState("end");
+  const reminders = computeReminders(app.contracts, app.reminders.days);
+  const urgent = reminders.filter((r) => r.level !== "soon");
+  const text = (c: (typeof app.contracts)[number]) => `${c.name} ${c.parties} ${c.kind} ${c.notes ?? ""} ${c.keyClauses.join(" ")} ${c.clauses.map((x) => `${x.title} ${x.text}`).join(" ")}`;
+  const list = app.contracts
+    .filter((c) => (f === "all" || contractStatus(c).key === f) && (!q || matches(text(c), q)))
+    .sort((a, b) => (sort === "name" ? a.name.localeCompare(b.name, "vi") : sort === "start" ? b.startDate.localeCompare(a.startDate) : a.endDate.localeCompare(b.endDate)));
   return (
     <main>
       <PageHead title="Hợp đồng của tôi" desc="Lưu hợp đồng một nơi, không bỏ lỡ hạn đóng tiền, ngày hết hạn và gia hạn." crumbs={[{ label: "Hợp đồng của tôi" }]} />
@@ -31,8 +40,16 @@ export default function MyContractsPage() {
           </div>
         ) : (
           <>
+            {urgent.length > 0 && (
+              <section className="stack-sm" style={{ marginBottom: 24 }} aria-label="Cần xử lý">
+                <h2 style={{ margin: 0 }}>Cần xử lý ({urgentCount(reminders)})</h2>
+                <ReminderList items={urgent.slice(0, 4)} />
+                {urgent.length > 4 && <Link to="/thong-bao">Xem tất cả nhắc hạn</Link>}
+              </section>
+            )}
             <div className="toolbar">
-              <TextField className="search-field" label="Tìm hợp đồng" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Tên hợp đồng hoặc bên liên quan" />
+              <TextField className="search-field" label="Tìm nhanh hợp đồng" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Tên, bên liên quan, điều khoản..." />
+              <SelectField label="Sắp xếp" value={sort} onChange={(e) => setSort(e.target.value)} options={[{ value: "end", label: "Hết hạn gần nhất" }, { value: "start", label: "Mới bắt đầu" }, { value: "name", label: "Theo tên" }]} />
               <div className="chips-row" role="group" aria-label="Trạng thái">
                 {filters.map(([k, l]) => <Chip key={k} active={f === k} onClick={() => setF(k)}>{l}</Chip>)}
               </div>

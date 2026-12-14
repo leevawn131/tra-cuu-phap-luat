@@ -5,15 +5,15 @@ import { AppContext } from "../shared/state/context";
 import type { AppCtx, AppData } from "../shared/state/context";
 import { PLANS, TRIAL_DAYS } from "../shared/config/plans";
 import type { PlanId } from "../shared/config/plans";
-import { sampleContract } from "../shared/data/contracts";
+import { sampleContracts } from "../shared/data/contracts";
 import { addDays, daysUntil, todayISO } from "../shared/lib/format";
 
 const KEY = "vnelaw-demo-v1";
 
 const initial = (): AppData => ({
   user: null, planId: "free", planExpires: null, trialUsed: false, usage: { date: todayISO(), count: 0 },
-  contracts: [sampleContract], readAlerts: [], consultations: [], lawyerProfile: null,
-  reminders: { d7: true, d1: true, email: false }, legalContext: null, chat: [],
+  contracts: sampleContracts, readAlerts: [], consultations: [], lawyerProfile: null,
+  reminders: { days: [7, 1], email: false }, legalContext: null, chat: [], team: [],
 });
 
 /** Trạng thái ứng dụng, lưu bằng AsyncStorage. Chỉ hiển thị giao diện sau khi đã đọc xong bộ nhớ. */
@@ -22,7 +22,11 @@ export default function AppProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     AsyncStorage.getItem(KEY)
-      .then((raw) => setD(raw ? { ...initial(), ...(JSON.parse(raw) as Partial<AppData>) } : initial()))
+      .then((raw) => {
+        const d = raw ? { ...initial(), ...(JSON.parse(raw) as Partial<AppData>) } : initial();
+        if (!Array.isArray(d.reminders?.days)) d.reminders = { days: [7, 1], email: !!d.reminders?.email }; // dữ liệu cũ
+        setD(d);
+      })
       .catch(() => setD(initial()));
   }, []);
   useEffect(() => {
@@ -55,6 +59,10 @@ export default function AppProvider({ children }: { children: ReactNode }) {
       },
       syncUsage: (u) => up((s) => ({ ...s, usage: { date: todayISO(), count: u } })),
       addContract: (c) => up((s) => ({ ...s, contracts: [c, ...s.contracts] })),
+      updateContract: (id, p) => up((s) => ({ ...s, contracts: s.contracts.map((c) => (c.id === id ? { ...c, ...p } : c)) })),
+      setContracts: (contracts) => patch({ contracts }),
+      addMember: (m) => up((s) => (s.team.some((x) => x.email === m.email) ? s : { ...s, team: [...s.team, m] })),
+      removeMember: (email) => up((s) => ({ ...s, team: s.team.filter((x) => x.email !== email) })),
       removeContract: (id) => up((s) => ({ ...s, contracts: s.contracts.filter((c) => c.id !== id) })),
       markAlertRead: (id) => up((s) => (s.readAlerts.includes(id) ? s : { ...s, readAlerts: [...s.readAlerts, id] })),
       addConsultation: (c) => up((s) => ({ ...s, consultations: [c, ...s.consultations] })),

@@ -9,7 +9,7 @@ from app import models  # noqa: F401
 from app.core.config import get_settings
 from app.db.session import Base, SessionLocal, engine
 from app.routers import auth, catalog, chat, mine
-from app.seed import seed_catalog
+from app.seed import seed_catalog, seed_demo_accounts
 
 
 @asynccontextmanager
@@ -17,6 +17,7 @@ async def lifespan(_: FastAPI):
     Base.metadata.create_all(engine)
     with SessionLocal() as db:
         seed_catalog(db)
+        seed_demo_accounts(db)
     yield
 
 

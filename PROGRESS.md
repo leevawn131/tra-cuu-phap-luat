@@ -59,3 +59,17 @@ Nhánh: `vanduc`. Chưa push. Đọc file này đầu phiên mới và làm ti�
 - Font Inter (qua `@expo-google-fonts/inter`) thay cho Google Sans Flex.
 - Mobile mới kiểm tra bằng `tsc`, `eslint` và bản web (Expo web + trình duyệt); chưa thử trên điện thoại thật hay trình giả lập.
 - Đã xoá các file template không cần (`LICENSE`, `.claude/`) sinh ra bởi `create-expo-app`; giữ `AGENTS.md` (hướng dẫn cho AI về Expo).
+
+
+## Đợt bổ sung theo báo cáo DASTKN03 (quản lý hợp đồng, giá, tài khoản demo)
+- [x] Đối chiếu giá với báo cáo: Premium 59.000/590.000, Doanh nghiệp 199.000/1.990.000 (gói năm trả 10 tháng, dùng 12 tháng); luật sư 190.000 đ/tháng (đăng ký hồ sơ) và 490.000 đ/tháng (ưu tiên hiển thị, tính thêm). Thay cho số cũ trong CLAUDE.md (399.000, 99.000/699.000, 100.000 một lần, gói Normal/Max/Ultra).
+- [x] Quản lý hợp đồng (mục 6.1.4): thêm bằng dán/tải tệp có trích xuất, sửa, mốc nhắc hạn, đánh dấu xử lý, gia hạn, chấm dứt, xoá, tải về, tìm nhanh, sắp xếp, nhắc hạn theo cài đặt 7 và 1 ngày (web, mobile, backend).
+- [x] Gói Doanh nghiệp: quản lý thành viên trong đơn vị, nhãn "Ưu tiên" cho tư vấn.
+- [x] Tài khoản demo `premium`, `doanhnghiep` (mật khẩu 12345678) ở backend và chế độ không backend; xuất `DATABASE.txt`.
+
+### Quyết định tự chọn (đợt bổ sung)
+- Khi báo cáo và CLAUDE.md lệch nhau, lấy báo cáo làm chuẩn vì Đức yêu cầu thử đúng theo file Word. Chưa có số tiền "ưu đãi theo số lượng" cho Doanh nghiệp (báo cáo chỉ nêu nguyên tắc), giữ nhãn "dự kiến".
+- Báo cáo nói "một số ngày" cho ưu đãi giới thiệu và "thời gian ngắn" cho dùng thử: giữ 7 ngày (khớp bài đăng "Premium miễn phí một tuần đầu tiên").
+- Tệp .txt được đọc thật khi thêm hợp đồng; PDF, Word, ảnh chưa đọc được trong bản demo (cần dịch vụ OCR và đọc tệp thật).
+- Hợp đồng của gói Doanh nghiệp chưa chia sẻ giữa các thành viên (mới có danh sách thành viên).
+- Web tải hợp đồng từ backend khi đăng nhập bằng API; mobile chưa nối backend cho phần này.

@@ -1,14 +1,15 @@
 """Dữ liệu của riêng người dùng: hợp đồng, cảnh báo luật mới, lịch tư vấn."""
 
-from app.core.clock import now_utc
+from datetime import date
 
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
+from app.core.clock import now_utc
 from app.db.session import get_db
 from app.deps import current_user, premium_user
 from app.models import AlertRow, ConsultRow, ContractRow, User
-from app.schemas import ConsultIn, ContractIn, MessageIn
+from app.schemas import ConsultIn, ContractIn, ContractPatch, MessageIn
 
 router = APIRouter(tags=["Của tôi"])
 
@@ -36,6 +37,41 @@ def get_contract(contract_id: str, user: User = Depends(premium_user), db: Sessi
     if row is None or row.user_id != user.id:
         raise HTTPException(404, "Không tìm thấy hợp đồng")
     return row.data
+
+
+@router.patch("/contracts/{contract_id}")
+def update_contract(
+    contract_id: str, body: ContractPatch, user: User = Depends(premium_user), db: Session = Depends(get_db)
+):
+    """Sửa hợp đồng: gộp các trường gửi lên vào hợp đồng đã lưu (mốc nhắc, ghi chú, ngày hết hạn...)."""
+    row = db.get(ContractRow, contract_id)
+    if row is None or row.user_id != user.id:
+        raise HTTPException(404, "Không tìm thấy hợp đồng")
+    row.data = {**row.data, **{k: v for k, v in body.data.items() if k != "id"}}
+    db.commit()
+    return row.data
+
+
+@router.get("/reminders")
+def reminders(user: User = Depends(premium_user), db: Session = Depends(get_db), days: str = "7,1"):
+    """Các mốc sắp đến hạn của người dùng theo số ngày nhắc (mặc định trước 7 ngày và 1 ngày)."""
+    want = sorted({int(x) for x in days.split(",") if x.strip().isdigit()}, reverse=True)
+    horizon = max(want, default=0)
+    out = []
+    for r in db.query(ContractRow).filter_by(user_id=user.id).all():
+        c = r.data
+        if c.get("terminated"):
+            continue
+        for m in c.get("milestones", []):
+            if m.get("done") or m.get("kind") == "start":
+                continue
+            left = (date.fromisoformat(m["date"]) - date.today()).days
+            if left <= horizon:
+                level = "overdue" if left < 0 else "today" if left == 0 else "due"
+                out.append(
+                    {"contractId": c["id"], "contractName": c["name"], "milestone": m, "daysLeft": left, "level": level}
+                )
+    return sorted(out, key=lambda x: x["daysLeft"])
 
 
 @router.delete("/contracts/{contract_id}", status_code=204)

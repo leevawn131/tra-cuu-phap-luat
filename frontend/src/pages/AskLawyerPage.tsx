@@ -49,7 +49,7 @@ export default function AskLawyerPage() {
       const c: Consultation = {
         id: uid("tv"), lawyerId, kind: mode, topic: topic || "Câu hỏi pháp lý", summary,
         when: mode === "booking" ? `${date}T${slot}` : undefined,
-        status: mode === "booking" ? "Đã xác nhận" : "Đã gửi", saved: false, createdAt: now,
+        status: mode === "booking" ? "Đã xác nhận" : "Đã gửi", saved: false, priority: app.plan === "business", createdAt: now,
         messages: [{ id: uid("m"), from: "user", text: question.trim(), at: now }],
       };
       app.addConsultation(c);

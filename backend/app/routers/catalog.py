@@ -2,13 +2,14 @@
 
 import json
 import unicodedata
-from app.core.clock import now_utc
+from datetime import date
 from pathlib import Path
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
 from app.core import plans
+from app.core.clock import now_utc
 from app.core.config import get_settings
 from app.db.session import get_db
 from app.deps import current_user
@@ -164,7 +165,7 @@ def create_profile(
         raise HTTPException(409, "Bạn đã có hồ sơ")
     row = LawyerProfileRow(
         user_id=user.id,
-        data={**body.model_dump(), "fee": plans.LAWYER_REGISTRATION_FEE},
+        data={**body.model_dump(), "fee": plans.LAWYER_REGISTRATION_PER_MONTH},
         created_at=now_utc(),
     )
     db.add(row)
@@ -174,18 +175,19 @@ def create_profile(
 
 @router.post("/lawyers/profile/promo")
 def buy_promo(body: PromoIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    """Bật ưu tiên hiển thị (490.000 đ mỗi tháng, tính thêm). Thanh toán mô phỏng."""
     row = db.get(LawyerProfileRow, user.id)
-    pack = plans.PROMOTIONS.get(body.package_id)
-    if row is None or pack is None:
-        raise HTTPException(404, "Không tìm thấy hồ sơ hoặc gói quảng bá")
+    if row is None or body.package_id != "priority":
+        raise HTTPException(404, "Không tìm thấy hồ sơ hoặc gói ưu tiên")
     if not _approved(row):
-        raise HTTPException(409, "Hồ sơ cần được duyệt trước khi mua quảng bá")
+        raise HTTPException(409, "Hồ sơ cần được duyệt trước khi bật ưu tiên hiển thị")
     row.data = {
         **row.data,
         "promo": {
-            "id": body.package_id,
-            "reach": pack["reach"],
-            "reached": pack["reach"] // 10,
+            "id": "priority",
+            "since": date.today().isoformat(),
+            "impressions": 0,
+            "fee": plans.LAWYER_PRIORITY_PER_MONTH,
         },
     }
     db.commit()

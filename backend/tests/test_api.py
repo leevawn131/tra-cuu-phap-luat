@@ -53,9 +53,9 @@ def test_premium_features_and_200_limit(client):
         client.post("/payments/mock", json={"plan": "premium", "term": "year"}, headers=h).json()["plan"] == "premium"
     )
     contracts = client.get("/contracts", headers=h).json()
-    assert len(contracts) == 1 and contracts[0]["name"].startswith("Hợp đồng thuê nhà")
+    assert len(contracts) == 4 and any(c["name"].startswith("Hợp đồng thuê nhà") for c in contracts)
     alerts = client.get("/alerts", headers=h).json()
-    assert alerts and alerts[0]["contractId"] == contracts[0]["id"]
+    assert alerts and alerts[0]["contractId"] in {c["id"] for c in contracts}
     assert client.get("/chat/quota", headers=h).json()["limit"] == 200
 
 
@@ -73,8 +73,8 @@ def test_lawyer_profile_and_consultation(client):
     assert client.post("/lawyers/profile", json=body, headers=h).status_code == 201
     assert client.post("/lawyers/profile", json=body, headers=h).status_code == 409
     assert client.get("/lawyers/profile/me", headers=h).json()["status"] == "Đã duyệt"
-    promo = client.post("/lawyers/profile/promo", json={"packageId": "max"}, headers=h).json()
-    assert promo["promo"]["reach"] == 3000
+    promo = client.post("/lawyers/profile/promo", json={"packageId": "priority"}, headers=h).json()
+    assert promo["promo"]["id"] == "priority" and promo["promo"]["fee"] == 490000 and promo["fee"] == 190000
     names = [lw["name"] for lw in client.get("/lawyers").json()]
     assert "Luật sư Thử Nghiệm (minh hoạ)" in names
     user_h = auth(register(client, "d@vnelaw.test")["token"])
@@ -92,3 +92,24 @@ def test_plans_match_frontend():
         assert m, pid
         assert (int(m[1]), int(m[2])) == (PLAN_PRICES[pid]["month"], PLAN_PRICES[pid]["year"])
         assert int(m[3]) == PLAN_LIMITS[pid]
+
+
+def test_demo_accounts_login_by_username(client):
+    for name, plan in (("premium", "premium"), ("doanhnghiep", "business")):
+        r = client.post("/auth/login", json={"email": name, "password": "12345678"})
+        assert r.status_code == 200, r.text
+        assert r.json()["user"]["plan"] == plan and r.json()["user"]["username"] == name
+    assert client.post("/auth/login", json={"email": "premium", "password": "sai"}).status_code == 401
+
+
+def test_contract_update_and_reminders(client):
+    token = client.post("/auth/login", json={"email": "premium", "password": "12345678"}).json()["token"]
+    h = auth(token)
+    contracts = client.get("/contracts", headers=h).json()
+    assert len(contracts) == 4
+    target = next(c for c in contracts if "lao động" in c["name"])
+    r = client.patch(f"/contracts/{target['id']}", json={"data": {"notes": "đã sửa"}}, headers=h)
+    assert r.status_code == 200 and r.json()["notes"] == "đã sửa" and r.json()["id"] == target["id"]
+    rem = client.get("/reminders", params={"days": "7,1"}, headers=h).json()
+    assert any(x["contractId"] == target["id"] and x["daysLeft"] == 1 for x in rem)
+    assert client.get("/reminders", headers=auth(register(client, "e@vnelaw.test")["token"])).status_code == 403

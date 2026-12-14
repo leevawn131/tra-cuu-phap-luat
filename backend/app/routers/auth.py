@@ -18,6 +18,7 @@ def to_out(u: User) -> UserOut:
     return UserOut(
         id=u.id,
         name=u.name,
+        username=u.username,
         email=u.email,
         role=u.role,
         plan=effective_plan(u),
@@ -45,9 +46,10 @@ def register(body: RegisterIn, db: Session = Depends(get_db)):
 
 @router.post("/auth/login", response_model=AuthOut)
 def login(body: LoginIn, db: Session = Depends(get_db)):
-    user = db.query(User).filter_by(email=body.email.lower()).first()
+    ident = body.email.strip().lower()
+    user = db.query(User).filter((User.email == ident) | (User.username == ident)).first()
     if user is None or not verify_password(body.password, user.password_hash):
-        raise HTTPException(status_code=401, detail="Email hoặc mật khẩu chưa đúng")
+        raise HTTPException(status_code=401, detail="Email, tên đăng nhập hoặc mật khẩu chưa đúng")
     return AuthOut(token=create_token(user.id), user=to_out(user))
 
 

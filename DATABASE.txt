@@ -1,0 +1,1944 @@
+VNeLaw - XUẤT CƠ SỞ DỮ LIỆU (bản demo)
+Thời điểm xuất: 14/12/2026 14:58:20
+CSDL: sqlite:///./vnelaw.db
+
+TÀI KHOẢN DEMO (mật khẩu chung 12345678)
+  - premium      : gói Premium
+  - doanhnghiep  : gói Doanh nghiệp
+Đăng nhập bằng tên đăng nhập hoặc email. Mã băm mật khẩu không được in ra file này.
+
+==============================================================================
+BẢNG alerts  (4 dòng)
+Cột: id VARCHAR(80), user_id INTEGER, read BOOLEAN, data JSON
+------------------------------------------------------------------------------
+[1]
+  id: al-1-u1
+  user_id: 1
+  read: 0
+  data: {
+        "id": "al-1-u1",
+        "title": "Có văn bản mới có thể ảnh hưởng đến Điều 5 trong hợp đồng thuê nhà của bạn",
+        "docId": "mh-tt-1",
+        "contractId": "hd-mau-1-u1",
+        "clauseId": "d5",
+        "clauseLabel": "Điều 5. Điều chỉnh giá thuê",
+        "level": "Trung bình",
+        "date": "2026-12-12",
+        "detail": "Thông báo minh hoạ: văn bản mới liên quan đến nhà ở được ban hành. Bạn nên xem lại điều khoản về điều chỉnh giá thuê khi gia hạn."
+      }
+
+[2]
+  id: al-2-u1
+  user_id: 1
+  read: 0
+  data: {
+        "id": "al-2-u1",
+        "title": "Văn bản mới liên quan đến đặt cọc có thể ảnh hưởng Điều 3",
+        "docId": "mh-nd-1",
+        "contractId": "hd-mau-1-u1",
+        "clauseId": "d3",
+        "clauseLabel": "Điều 3. Tiền đặt cọc",
+        "level": "Thấp",
+        "date": "2026-12-06",
+        "detail": "Thông báo minh hoạ: nên đối chiếu quy định mới với cách hoàn cọc đã thỏa thuận."
+      }
+
+[3]
+  id: al-1-u2
+  user_id: 2
+  read: 0
+  data: {
+        "id": "al-1-u2",
+        "title": "Có văn bản mới có thể ảnh hưởng đến Điều 5 trong hợp đồng thuê nhà của bạn",
+        "docId": "mh-tt-1",
+        "contractId": "hd-mau-1-u2",
+        "clauseId": "d5",
+        "clauseLabel": "Điều 5. Điều chỉnh giá thuê",
+        "level": "Trung bình",
+        "date": "2026-12-12",
+        "detail": "Thông báo minh hoạ: văn bản mới liên quan đến nhà ở được ban hành. Bạn nên xem lại điều khoản về điều chỉnh giá thuê khi gia hạn."
+      }
+
+[4]
+  id: al-2-u2
+  user_id: 2
+  read: 0
+  data: {
+        "id": "al-2-u2",
+        "title": "Văn bản mới liên quan đến đặt cọc có thể ảnh hưởng Điều 3",
+        "docId": "mh-nd-1",
+        "contractId": "hd-mau-1-u2",
+        "clauseId": "d3",
+        "clauseLabel": "Điều 3. Tiền đặt cọc",
+        "level": "Thấp",
+        "date": "2026-12-06",
+        "detail": "Thông báo minh hoạ: nên đối chiếu quy định mới với cách hoàn cọc đã thỏa thuận."
+      }
+
+
+==============================================================================
+BẢNG consultations  (0 dòng)
+Cột: id VARCHAR(60), user_id INTEGER, data JSON
+------------------------------------------------------------------------------
+
+==============================================================================
+BẢNG contracts  (8 dòng)
+Cột: id VARCHAR(60), user_id INTEGER, data JSON
+------------------------------------------------------------------------------
+[1]
+  id: hd-mau-1-u1
+  user_id: 1
+  data: {
+        "id": "hd-mau-1-u1",
+        "name": "Hợp đồng thuê nhà (mẫu minh hoạ)",
+        "kind": "Thuê nhà",
+        "parties": "Bên A: Nguyễn Văn A (minh hoạ) | Bên B: Trần Thị B (minh hoạ)",
+        "startDate": "2026-02-17",
+        "endDate": "2027-02-17",
+        "renewNote": "Gia hạn bằng phụ lục, thông báo trước 30 ngày",
+        "keyClauses": [
+          "Đặt cọc và hoàn cọc",
+          "Điều chỉnh giá thuê khi gia hạn",
+          "Thông báo trước 30 ngày khi chấm dứt"
+        ],
+        "clauses": [
+          {
+            "id": "d1",
+            "title": "Điều 1. Đối tượng hợp đồng",
+            "tags": [
+              "nhà",
+              "tài sản"
+            ],
+            "text": "Bên A cho Bên B thuê căn nhà tại địa chỉ minh hoạ để sử dụng làm nơi ở. Bên B không được sử dụng nhà vào mục đích khác khi chưa có sự đồng ý bằng văn bản của Bên A."
+          },
+          {
+            "id": "d2",
+            "title": "Điều 2. Thời hạn thuê",
+            "tags": [
+              "thời hạn",
+              "gia hạn"
+            ],
+            "text": "Thời hạn thuê là 12 tháng. Khi hết hạn, nếu hai bên đồng ý thì có thể gia hạn bằng phụ lục hợp đồng. Bên muốn không gia hạn phải thông báo cho bên kia trước 30 ngày."
+          },
+          {
+            "id": "d3",
+            "title": "Điều 3. Tiền đặt cọc",
+            "tags": [
+              "đặt cọc",
+              "hoàn cọc"
+            ],
+            "text": "Bên B đặt cọc một khoản tiền theo thỏa thuận. Khoản cọc được hoàn lại khi kết thúc hợp đồng sau khi trừ các khoản chi phí hư hỏng và nợ phát sinh (nếu có). Bên B từ chối thuê sau khi cọc thì mất khoản cọc."
+          },
+          {
+            "id": "d4",
+            "title": "Điều 4. Giá thuê và thanh toán",
+            "tags": [
+              "giá thuê",
+              "thanh toán"
+            ],
+            "text": "Giá thuê được trả vào ngày 05 hằng tháng. Chậm thanh toán quá 10 ngày, Bên A có quyền áp dụng khoản phạt theo thỏa thuận."
+          },
+          {
+            "id": "d5",
+            "title": "Điều 5. Điều chỉnh giá thuê",
+            "tags": [
+              "giá thuê",
+              "điều chỉnh"
+            ],
+            "text": "Bên A được điều chỉnh giá thuê khi gia hạn hợp đồng với điều kiện thông báo trước cho Bên B. Mức điều chỉnh do hai bên thỏa thuận."
+          },
+          {
+            "id": "d6",
+            "title": "Điều 6. Sửa chữa và bảo trì",
+            "tags": [
+              "sửa chữa",
+              "chi phí"
+            ],
+            "text": "Bên B chịu chi phí sửa chữa nhỏ do sử dụng thông thường. Bên A chịu chi phí sửa chữa lớn liên quan đến kết cấu nhà."
+          },
+          {
+            "id": "d7",
+            "title": "Điều 7. Chấm dứt hợp đồng",
+            "tags": [
+              "chấm dứt",
+              "đặt cọc",
+              "thời hạn"
+            ],
+            "text": "Mỗi bên được chấm dứt hợp đồng trước hạn nếu thông báo trước 30 ngày. Bên chấm dứt sai quy định phải bồi thường cho bên kia theo thỏa thuận."
+          },
+          {
+            "id": "d8",
+            "title": "Điều 8. Giải quyết tranh chấp",
+            "tags": [
+              "tranh chấp"
+            ],
+            "text": "Tranh chấp được giải quyết bằng thương lượng. Nếu không đạt được thỏa thuận, các bên có quyền yêu cầu cơ quan có thẩm quyền giải quyết."
+          }
+        ],
+        "sample": true,
+        "milestones": [
+          {
+            "id": "m1",
+            "label": "Ngày bắt đầu thuê",
+            "date": "2026-02-17",
+            "kind": "start"
+          },
+          {
+            "id": "m2",
+            "label": "Hạn đóng tiền thuê tháng tới",
+            "date": "2026-12-17",
+            "kind": "payment"
+          },
+          {
+            "id": "m3",
+            "label": "Hạn thông báo gia hạn hoặc không gia hạn",
+            "date": "2027-01-18",
+            "kind": "renew"
+          },
+          {
+            "id": "m4",
+            "label": "Ngày hết hạn hợp đồng",
+            "date": "2027-02-17",
+            "kind": "expire"
+          }
+        ]
+      }
+
+[2]
+  id: hd-mau-2-u1
+  user_id: 1
+  data: {
+        "id": "hd-mau-2-u1",
+        "name": "Hợp đồng lao động (mẫu minh hoạ)",
+        "kind": "Lao động",
+        "sample": true,
+        "parties": "Công ty minh hoạ | Nguyễn Văn A (minh hoạ)",
+        "startDate": "2026-01-03",
+        "endDate": "2027-01-03",
+        "renewNote": "Thỏa thuận gia hạn trước khi hết hạn",
+        "notes": "Cần trao đổi với bộ phận nhân sự về việc ký tiếp.",
+        "keyClauses": [
+          "Thử việc đã kết thúc",
+          "Chấm dứt phải báo trước",
+          "Tiền lương trả ngày 05 hằng tháng"
+        ],
+        "clauses": [
+          {
+            "id": "l1",
+            "title": "Điều 1. Công việc",
+            "tags": [
+              "công việc"
+            ],
+            "text": "Người lao động làm vị trí nhân viên theo mô tả công việc đã thống nhất."
+          },
+          {
+            "id": "l2",
+            "title": "Điều 2. Tiền lương",
+            "tags": [
+              "tiền lương",
+              "thanh toán"
+            ],
+            "text": "Tiền lương được trả vào ngày 05 hằng tháng qua chuyển khoản."
+          },
+          {
+            "id": "l3",
+            "title": "Điều 3. Thử việc",
+            "tags": [
+              "thử việc"
+            ],
+            "text": "Thời gian thử việc đã kết thúc, hai bên ký hợp đồng chính thức theo thỏa thuận."
+          },
+          {
+            "id": "l4",
+            "title": "Điều 4. Chấm dứt hợp đồng",
+            "tags": [
+              "chấm dứt",
+              "báo trước"
+            ],
+            "text": "Mỗi bên được chấm dứt hợp đồng theo quy định pháp luật và phải báo trước cho bên kia."
+          }
+        ],
+        "milestones": [
+          {
+            "id": "m1",
+            "label": "Ngày bắt đầu",
+            "date": "2026-01-03",
+            "kind": "start"
+          },
+          {
+            "id": "m2",
+            "label": "Hạn trả lương kỳ tới",
+            "date": "2026-12-15",
+            "kind": "payment"
+          },
+          {
+            "id": "m3",
+            "label": "Ngày hết hạn hợp đồng",
+            "date": "2027-01-03",
+            "kind": "expire"
+          }
+        ]
+      }
+
+[3]
+  id: hd-mau-3-u1
+  user_id: 1
+  data: {
+        "id": "hd-mau-3-u1",
+        "name": "Hợp đồng dịch vụ internet (mẫu minh hoạ)",
+        "kind": "Dịch vụ",
+        "sample": true,
+        "parties": "Nhà cung cấp minh hoạ | Trần Thị B (minh hoạ)",
+        "startDate": "2026-08-16",
+        "endDate": "2027-08-16",
+        "renewNote": "Tự động gia hạn nếu không thông báo trước 30 ngày",
+        "notes": "",
+        "keyClauses": [
+          "Tự động gia hạn",
+          "Phí hủy sớm",
+          "Cam kết chất lượng"
+        ],
+        "clauses": [
+          {
+            "id": "s1",
+            "title": "Điều 1. Phạm vi dịch vụ",
+            "tags": [
+              "dịch vụ"
+            ],
+            "text": "Bên cung cấp cung cấp dịch vụ internet theo gói đã đăng ký."
+          },
+          {
+            "id": "s2",
+            "title": "Điều 2. Gia hạn tự động",
+            "tags": [
+              "gia hạn",
+              "thời hạn"
+            ],
+            "text": "Hợp đồng tự động gia hạn nếu không bên nào thông báo trước 30 ngày."
+          },
+          {
+            "id": "s3",
+            "title": "Điều 3. Hủy trước hạn",
+            "tags": [
+              "chấm dứt",
+              "phí"
+            ],
+            "text": "Bên sử dụng hủy trước hạn phải thanh toán khoản phí theo thỏa thuận."
+          }
+        ],
+        "milestones": [
+          {
+            "id": "m1",
+            "label": "Ngày bắt đầu",
+            "date": "2026-08-16",
+            "kind": "start"
+          },
+          {
+            "id": "m2",
+            "label": "Hạn đóng cước kỳ tới",
+            "date": "2026-12-20",
+            "kind": "payment"
+          },
+          {
+            "id": "m3",
+            "label": "Hạn báo không gia hạn",
+            "date": "2027-07-17",
+            "kind": "renew"
+          },
+          {
+            "id": "m4",
+            "label": "Ngày hết hạn hợp đồng",
+            "date": "2027-08-16",
+            "kind": "expire"
+          }
+        ]
+      }
+
+[4]
+  id: hd-mau-4-u1
+  user_id: 1
+  data: {
+        "id": "hd-mau-4-u1",
+        "name": "Hợp đồng mua bán xe máy (mẫu minh hoạ)",
+        "kind": "Mua bán",
+        "sample": true,
+        "parties": "Lê Văn C (minh hoạ) | Phạm Thị D (minh hoạ)",
+        "startDate": "2025-11-09",
+        "endDate": "2026-11-14",
+        "renewNote": "Không gia hạn",
+        "notes": "Đã thanh lý, giữ để tham khảo.",
+        "keyClauses": [
+          "Giao xe và giấy tờ",
+          "Bảo hành"
+        ],
+        "clauses": [
+          {
+            "id": "b1",
+            "title": "Điều 1. Tài sản mua bán",
+            "tags": [
+              "tài sản"
+            ],
+            "text": "Bên A bán cho Bên B một xe máy theo mô tả đã thống nhất."
+          },
+          {
+            "id": "b2",
+            "title": "Điều 2. Bảo hành",
+            "tags": [
+              "bảo hành"
+            ],
+            "text": "Bên A bảo hành các lỗi kỹ thuật trong thời hạn đã thỏa thuận."
+          }
+        ],
+        "milestones": [
+          {
+            "id": "m1",
+            "label": "Ngày ký",
+            "date": "2025-11-09",
+            "kind": "start"
+          },
+          {
+            "id": "m2",
+            "label": "Hết thời hạn bảo hành",
+            "date": "2026-11-14",
+            "kind": "expire",
+            "done": true
+          }
+        ]
+      }
+
+[5]
+  id: hd-mau-1-u2
+  user_id: 2
+  data: {
+        "id": "hd-mau-1-u2",
+        "name": "Hợp đồng thuê nhà (mẫu minh hoạ)",
+        "kind": "Thuê nhà",
+        "parties": "Bên A: Nguyễn Văn A (minh hoạ) | Bên B: Trần Thị B (minh hoạ)",
+        "startDate": "2026-02-17",
+        "endDate": "2027-02-17",
+        "renewNote": "Gia hạn bằng phụ lục, thông báo trước 30 ngày",
+        "keyClauses": [
+          "Đặt cọc và hoàn cọc",
+          "Điều chỉnh giá thuê khi gia hạn",
+          "Thông báo trước 30 ngày khi chấm dứt"
+        ],
+        "clauses": [
+          {
+            "id": "d1",
+            "title": "Điều 1. Đối tượng hợp đồng",
+            "tags": [
+              "nhà",
+              "tài sản"
+            ],
+            "text": "Bên A cho Bên B thuê căn nhà tại địa chỉ minh hoạ để sử dụng làm nơi ở. Bên B không được sử dụng nhà vào mục đích khác khi chưa có sự đồng ý bằng văn bản của Bên A."
+          },
+          {
+            "id": "d2",
+            "title": "Điều 2. Thời hạn thuê",
+            "tags": [
+              "thời hạn",
+              "gia hạn"
+            ],
+            "text": "Thời hạn thuê là 12 tháng. Khi hết hạn, nếu hai bên đồng ý thì có thể gia hạn bằng phụ lục hợp đồng. Bên muốn không gia hạn phải thông báo cho bên kia trước 30 ngày."
+          },
+          {
+            "id": "d3",
+            "title": "Điều 3. Tiền đặt cọc",
+            "tags": [
+              "đặt cọc",
+              "hoàn cọc"
+            ],
+            "text": "Bên B đặt cọc một khoản tiền theo thỏa thuận. Khoản cọc được hoàn lại khi kết thúc hợp đồng sau khi trừ các khoản chi phí hư hỏng và nợ phát sinh (nếu có). Bên B từ chối thuê sau khi cọc thì mất khoản cọc."
+          },
+          {
+            "id": "d4",
+            "title": "Điều 4. Giá thuê và thanh toán",
+            "tags": [
+              "giá thuê",
+              "thanh toán"
+            ],
+            "text": "Giá thuê được trả vào ngày 05 hằng tháng. Chậm thanh toán quá 10 ngày, Bên A có quyền áp dụng khoản phạt theo thỏa thuận."
+          },
+          {
+            "id": "d5",
+            "title": "Điều 5. Điều chỉnh giá thuê",
+            "tags": [
+              "giá thuê",
+              "điều chỉnh"
+            ],
+            "text": "Bên A được điều chỉnh giá thuê khi gia hạn hợp đồng với điều kiện thông báo trước cho Bên B. Mức điều chỉnh do hai bên thỏa thuận."
+          },
+          {
+            "id": "d6",
+            "title": "Điều 6. Sửa chữa và bảo trì",
+            "tags": [
+              "sửa chữa",
+              "chi phí"
+            ],
+            "text": "Bên B chịu chi phí sửa chữa nhỏ do sử dụng thông thường. Bên A chịu chi phí sửa chữa lớn liên quan đến kết cấu nhà."
+          },
+          {
+            "id": "d7",
+            "title": "Điều 7. Chấm dứt hợp đồng",
+            "tags": [
+              "chấm dứt",
+              "đặt cọc",
+              "thời hạn"
+            ],
+            "text": "Mỗi bên được chấm dứt hợp đồng trước hạn nếu thông báo trước 30 ngày. Bên chấm dứt sai quy định phải bồi thường cho bên kia theo thỏa thuận."
+          },
+          {
+            "id": "d8",
+            "title": "Điều 8. Giải quyết tranh chấp",
+            "tags": [
+              "tranh chấp"
+            ],
+            "text": "Tranh chấp được giải quyết bằng thương lượng. Nếu không đạt được thỏa thuận, các bên có quyền yêu cầu cơ quan có thẩm quyền giải quyết."
+          }
+        ],
+        "sample": true,
+        "milestones": [
+          {
+            "id": "m1",
+            "label": "Ngày bắt đầu thuê",
+            "date": "2026-02-17",
+            "kind": "start"
+          },
+          {
+            "id": "m2",
+            "label": "Hạn đóng tiền thuê tháng tới",
+            "date": "2026-12-17",
+            "kind": "payment"
+          },
+          {
+            "id": "m3",
+            "label": "Hạn thông báo gia hạn hoặc không gia hạn",
+            "date": "2027-01-18",
+            "kind": "renew"
+          },
+          {
+            "id": "m4",
+            "label": "Ngày hết hạn hợp đồng",
+            "date": "2027-02-17",
+            "kind": "expire"
+          }
+        ]
+      }
+
+[6]
+  id: hd-mau-2-u2
+  user_id: 2
+  data: {
+        "id": "hd-mau-2-u2",
+        "name": "Hợp đồng lao động (mẫu minh hoạ)",
+        "kind": "Lao động",
+        "sample": true,
+        "parties": "Công ty minh hoạ | Nguyễn Văn A (minh hoạ)",
+        "startDate": "2026-01-03",
+        "endDate": "2027-01-03",
+        "renewNote": "Thỏa thuận gia hạn trước khi hết hạn",
+        "notes": "Cần trao đổi với bộ phận nhân sự về việc ký tiếp.",
+        "keyClauses": [
+          "Thử việc đã kết thúc",
+          "Chấm dứt phải báo trước",
+          "Tiền lương trả ngày 05 hằng tháng"
+        ],
+        "clauses": [
+          {
+            "id": "l1",
+            "title": "Điều 1. Công việc",
+            "tags": [
+              "công việc"
+            ],
+            "text": "Người lao động làm vị trí nhân viên theo mô tả công việc đã thống nhất."
+          },
+          {
+            "id": "l2",
+            "title": "Điều 2. Tiền lương",
+            "tags": [
+              "tiền lương",
+              "thanh toán"
+            ],
+            "text": "Tiền lương được trả vào ngày 05 hằng tháng qua chuyển khoản."
+          },
+          {
+            "id": "l3",
+            "title": "Điều 3. Thử việc",
+            "tags": [
+              "thử việc"
+            ],
+            "text": "Thời gian thử việc đã kết thúc, hai bên ký hợp đồng chính thức theo thỏa thuận."
+          },
+          {
+            "id": "l4",
+            "title": "Điều 4. Chấm dứt hợp đồng",
+            "tags": [
+              "chấm dứt",
+              "báo trước"
+            ],
+            "text": "Mỗi bên được chấm dứt hợp đồng theo quy định pháp luật và phải báo trước cho bên kia."
+          }
+        ],
+        "milestones": [
+          {
+            "id": "m1",
+            "label": "Ngày bắt đầu",
+            "date": "2026-01-03",
+            "kind": "start"
+          },
+          {
+            "id": "m2",
+            "label": "Hạn trả lương kỳ tới",
+            "date": "2026-12-15",
+            "kind": "payment"
+          },
+          {
+            "id": "m3",
+            "label": "Ngày hết hạn hợp đồng",
+            "date": "2027-01-03",
+            "kind": "expire"
+          }
+        ]
+      }
+
+[7]
+  id: hd-mau-3-u2
+  user_id: 2
+  data: {
+        "id": "hd-mau-3-u2",
+        "name": "Hợp đồng dịch vụ internet (mẫu minh hoạ)",
+        "kind": "Dịch vụ",
+        "sample": true,
+        "parties": "Nhà cung cấp minh hoạ | Trần Thị B (minh hoạ)",
+        "startDate": "2026-08-16",
+        "endDate": "2027-08-16",
+        "renewNote": "Tự động gia hạn nếu không thông báo trước 30 ngày",
+        "notes": "",
+        "keyClauses": [
+          "Tự động gia hạn",
+          "Phí hủy sớm",
+          "Cam kết chất lượng"
+        ],
+        "clauses": [
+          {
+            "id": "s1",
+            "title": "Điều 1. Phạm vi dịch vụ",
+            "tags": [
+              "dịch vụ"
+            ],
+            "text": "Bên cung cấp cung cấp dịch vụ internet theo gói đã đăng ký."
+          },
+          {
+            "id": "s2",
+            "title": "Điều 2. Gia hạn tự động",
+            "tags": [
+              "gia hạn",
+              "thời hạn"
+            ],
+            "text": "Hợp đồng tự động gia hạn nếu không bên nào thông báo trước 30 ngày."
+          },
+          {
+            "id": "s3",
+            "title": "Điều 3. Hủy trước hạn",
+            "tags": [
+              "chấm dứt",
+              "phí"
+            ],
+            "text": "Bên sử dụng hủy trước hạn phải thanh toán khoản phí theo thỏa thuận."
+          }
+        ],
+        "milestones": [
+          {
+            "id": "m1",
+            "label": "Ngày bắt đầu",
+            "date": "2026-08-16",
+            "kind": "start"
+          },
+          {
+            "id": "m2",
+            "label": "Hạn đóng cước kỳ tới",
+            "date": "2026-12-20",
+            "kind": "payment"
+          },
+          {
+            "id": "m3",
+            "label": "Hạn báo không gia hạn",
+            "date": "2027-07-17",
+            "kind": "renew"
+          },
+          {
+            "id": "m4",
+            "label": "Ngày hết hạn hợp đồng",
+            "date": "2027-08-16",
+            "kind": "expire"
+          }
+        ]
+      }
+
+[8]
+  id: hd-mau-4-u2
+  user_id: 2
+  data: {
+        "id": "hd-mau-4-u2",
+        "name": "Hợp đồng mua bán xe máy (mẫu minh hoạ)",
+        "kind": "Mua bán",
+        "sample": true,
+        "parties": "Lê Văn C (minh hoạ) | Phạm Thị D (minh hoạ)",
+        "startDate": "2025-11-09",
+        "endDate": "2026-11-14",
+        "renewNote": "Không gia hạn",
+        "notes": "Đã thanh lý, giữ để tham khảo.",
+        "keyClauses": [
+          "Giao xe và giấy tờ",
+          "Bảo hành"
+        ],
+        "clauses": [
+          {
+            "id": "b1",
+            "title": "Điều 1. Tài sản mua bán",
+            "tags": [
+              "tài sản"
+            ],
+            "text": "Bên A bán cho Bên B một xe máy theo mô tả đã thống nhất."
+          },
+          {
+            "id": "b2",
+            "title": "Điều 2. Bảo hành",
+            "tags": [
+              "bảo hành"
+            ],
+            "text": "Bên A bảo hành các lỗi kỹ thuật trong thời hạn đã thỏa thuận."
+          }
+        ],
+        "milestones": [
+          {
+            "id": "m1",
+            "label": "Ngày ký",
+            "date": "2025-11-09",
+            "kind": "start"
+          },
+          {
+            "id": "m2",
+            "label": "Hết thời hạn bảo hành",
+            "date": "2026-11-14",
+            "kind": "expire",
+            "done": true
+          }
+        ]
+      }
+
+
+==============================================================================
+BẢNG documents  (16 dòng)
+Cột: id VARCHAR(60), kind VARCHAR(20), field VARCHAR(60), year INTEGER, status VARCHAR(30), is_new BOOLEAN, effective VARCHAR(10), data JSON
+------------------------------------------------------------------------------
+[1]
+  id: blds-2015
+  kind: Bộ luật
+  field: Dân sự
+  year: 2015
+  status: Còn hiệu lực
+  is_new: 0
+  effective: 2017-01-01
+  data: {
+        "id": "blds-2015",
+        "title": "Bộ luật Dân sự 2015",
+        "kind": "Bộ luật",
+        "number": "91/2015/QH13",
+        "year": 2015,
+        "effectiveDate": "2017-01-01",
+        "field": "Dân sự",
+        "issuer": "Quốc hội",
+        "status": "Còn hiệu lực",
+        "outline": [
+          "Phạm vi, đối tượng áp dụng",
+          "Quyền và nghĩa vụ",
+          "Trình tự, thủ tục",
+          "Xử lý vi phạm",
+          "Điều khoản thi hành"
+        ],
+        "sample": false,
+        "summary": "Bộ luật nền tảng về quan hệ dân sự, gồm giao dịch, hợp đồng, tài sản, thừa kế và bồi thường thiệt hại."
+      }
+
+[2]
+  id: bllad-2019
+  kind: Bộ luật
+  field: Lao động
+  year: 2019
+  status: Còn hiệu lực
+  is_new: 0
+  effective: 2021-01-01
+  data: {
+        "id": "bllad-2019",
+        "title": "Bộ luật Lao động 2019",
+        "kind": "Bộ luật",
+        "number": "45/2019/QH14",
+        "year": 2019,
+        "effectiveDate": "2021-01-01",
+        "field": "Lao động",
+        "issuer": "Quốc hội",
+        "status": "Còn hiệu lực",
+        "outline": [
+          "Phạm vi, đối tượng áp dụng",
+          "Quyền và nghĩa vụ",
+          "Trình tự, thủ tục",
+          "Xử lý vi phạm",
+          "Điều khoản thi hành"
+        ],
+        "sample": false,
+        "summary": "Quy định về hợp đồng lao động, thử việc, tiền lương, thời giờ làm việc và chấm dứt hợp đồng lao động."
+      }
+
+[3]
+  id: lda-2024
+  kind: Luật
+  field: Đất đai
+  year: 2024
+  status: Còn hiệu lực
+  is_new: 0
+  effective: 2024-08-01
+  data: {
+        "id": "lda-2024",
+        "title": "Luật Đất đai 2024",
+        "kind": "Luật",
+        "number": "31/2024/QH15",
+        "year": 2024,
+        "effectiveDate": "2024-08-01",
+        "field": "Đất đai",
+        "issuer": "Quốc hội",
+        "status": "Còn hiệu lực",
+        "outline": [
+          "Phạm vi, đối tượng áp dụng",
+          "Quyền và nghĩa vụ",
+          "Trình tự, thủ tục",
+          "Xử lý vi phạm",
+          "Điều khoản thi hành"
+        ],
+        "sample": false,
+        "summary": "Quy định về quyền sử dụng đất, thu hồi đất, giá đất và thủ tục đăng ký, cấp giấy chứng nhận."
+      }
+
+[4]
+  id: lnha-2023
+  kind: Luật
+  field: Nhà ở
+  year: 2023
+  status: Còn hiệu lực
+  is_new: 0
+  effective: 2024-08-01
+  data: {
+        "id": "lnha-2023",
+        "title": "Luật Nhà ở 2023",
+        "kind": "Luật",
+        "number": "27/2023/QH15",
+        "year": 2023,
+        "effectiveDate": "2024-08-01",
+        "field": "Nhà ở",
+        "issuer": "Quốc hội",
+        "status": "Còn hiệu lực",
+        "outline": [
+          "Phạm vi, đối tượng áp dụng",
+          "Quyền và nghĩa vụ",
+          "Trình tự, thủ tục",
+          "Xử lý vi phạm",
+          "Điều khoản thi hành"
+        ],
+        "sample": false,
+        "summary": "Quy định về phát triển, quản lý, sử dụng nhà ở và giao dịch về nhà ở."
+      }
+
+[5]
+  id: ldn-2020
+  kind: Luật
+  field: Doanh nghiệp
+  year: 2020
+  status: Còn hiệu lực
+  is_new: 0
+  effective: 2021-01-01
+  data: {
+        "id": "ldn-2020",
+        "title": "Luật Doanh nghiệp 2020",
+        "kind": "Luật",
+        "number": "59/2020/QH14",
+        "year": 2020,
+        "effectiveDate": "2021-01-01",
+        "field": "Doanh nghiệp",
+        "issuer": "Quốc hội",
+        "status": "Còn hiệu lực",
+        "outline": [
+          "Phạm vi, đối tượng áp dụng",
+          "Quyền và nghĩa vụ",
+          "Trình tự, thủ tục",
+          "Xử lý vi phạm",
+          "Điều khoản thi hành"
+        ],
+        "sample": false,
+        "summary": "Quy định về việc thành lập, tổ chức quản lý, hoạt động và giải thể doanh nghiệp."
+      }
+
+[6]
+  id: lgdt-2023
+  kind: Luật
+  field: Dân sự
+  year: 2023
+  status: Còn hiệu lực
+  is_new: 0
+  effective: 2024-07-01
+  data: {
+        "id": "lgdt-2023",
+        "title": "Luật Giao dịch điện tử 2023",
+        "kind": "Luật",
+        "number": "20/2023/QH15",
+        "year": 2023,
+        "effectiveDate": "2024-07-01",
+        "field": "Dân sự",
+        "issuer": "Quốc hội",
+        "status": "Còn hiệu lực",
+        "outline": [
+          "Phạm vi, đối tượng áp dụng",
+          "Quyền và nghĩa vụ",
+          "Trình tự, thủ tục",
+          "Xử lý vi phạm",
+          "Điều khoản thi hành"
+        ],
+        "sample": false,
+        "summary": "Quy định về giao dịch bằng phương tiện điện tử, hợp đồng điện tử và chữ ký điện tử."
+      }
+
+[7]
+  id: lntd-2023
+  kind: Luật
+  field: Tiêu dùng
+  year: 2023
+  status: Còn hiệu lực
+  is_new: 0
+  effective: 2024-07-01
+  data: {
+        "id": "lntd-2023",
+        "title": "Luật Bảo vệ quyền lợi người tiêu dùng 2023",
+        "kind": "Luật",
+        "number": "19/2023/QH15",
+        "year": 2023,
+        "effectiveDate": "2024-07-01",
+        "field": "Tiêu dùng",
+        "issuer": "Quốc hội",
+        "status": "Còn hiệu lực",
+        "outline": [
+          "Phạm vi, đối tượng áp dụng",
+          "Quyền và nghĩa vụ",
+          "Trình tự, thủ tục",
+          "Xử lý vi phạm",
+          "Điều khoản thi hành"
+        ],
+        "sample": false,
+        "summary": "Quy định về quyền của người tiêu dùng, trách nhiệm của bên bán và giải quyết tranh chấp tiêu dùng."
+      }
+
+[8]
+  id: lhn-2014
+  kind: Luật
+  field: Hôn nhân – Gia đình
+  year: 2014
+  status: Còn hiệu lực
+  is_new: 0
+  effective: 2015-01-01
+  data: {
+        "id": "lhn-2014",
+        "title": "Luật Hôn nhân và gia đình 2014",
+        "kind": "Luật",
+        "number": "52/2014/QH13",
+        "year": 2014,
+        "effectiveDate": "2015-01-01",
+        "field": "Hôn nhân – Gia đình",
+        "issuer": "Quốc hội",
+        "status": "Còn hiệu lực",
+        "outline": [
+          "Phạm vi, đối tượng áp dụng",
+          "Quyền và nghĩa vụ",
+          "Trình tự, thủ tục",
+          "Xử lý vi phạm",
+          "Điều khoản thi hành"
+        ],
+        "sample": false,
+        "summary": "Quy định về kết hôn, quan hệ vợ chồng, cha mẹ và con, cấp dưỡng và giải quyết ly hôn."
+      }
+
+[9]
+  id: ltatgt-2024
+  kind: Luật
+  field: Giao thông
+  year: 2024
+  status: Còn hiệu lực
+  is_new: 0
+  effective: 2025-01-01
+  data: {
+        "id": "ltatgt-2024",
+        "title": "Luật Trật tự, an toàn giao thông đường bộ 2024",
+        "kind": "Luật",
+        "number": "36/2024/QH15",
+        "year": 2024,
+        "effectiveDate": "2025-01-01",
+        "field": "Giao thông",
+        "issuer": "Quốc hội",
+        "status": "Còn hiệu lực",
+        "outline": [
+          "Phạm vi, đối tượng áp dụng",
+          "Quyền và nghĩa vụ",
+          "Trình tự, thủ tục",
+          "Xử lý vi phạm",
+          "Điều khoản thi hành"
+        ],
+        "sample": false,
+        "summary": "Quy định về quy tắc giao thông, phương tiện, người lái xe và quản lý trật tự, an toàn giao thông đường bộ."
+      }
+
+[10]
+  id: mh-nd-1
+  kind: Nghị định
+  field: Đất đai
+  year: 2026
+  status: Còn hiệu lực
+  is_new: 1
+  effective: 2026-12-14
+  data: {
+        "id": "mh-nd-1",
+        "title": "Nghị định quy định chi tiết thi hành luật trong lĩnh vực đất đai",
+        "kind": "Nghị định",
+        "number": "00/0000/NĐ-CP",
+        "issuer": "Chính phủ",
+        "year": 2026,
+        "effectiveDate": "2026-12-14",
+        "status": "Còn hiệu lực",
+        "field": "Đất đai",
+        "isNew": true,
+        "sample": true,
+        "outline": [
+          "Phạm vi, đối tượng áp dụng",
+          "Quyền và nghĩa vụ",
+          "Trình tự, thủ tục",
+          "Xử lý vi phạm",
+          "Điều khoản thi hành"
+        ],
+        "summary": "Nội dung mô tả minh hoạ về nghị định hướng dẫn thi hành, thay bằng dữ liệu thật từ nguồn chính thống."
+      }
+
+[11]
+  id: mh-nd-2
+  kind: Nghị định
+  field: Lao động
+  year: 2026
+  status: Còn hiệu lực
+  is_new: 1
+  effective: 2026-11-20
+  data: {
+        "id": "mh-nd-2",
+        "title": "Nghị định hướng dẫn về hợp đồng lao động và thử việc",
+        "kind": "Nghị định",
+        "number": "00/0001/NĐ-CP",
+        "issuer": "Chính phủ",
+        "year": 2026,
+        "effectiveDate": "2026-11-20",
+        "status": "Còn hiệu lực",
+        "field": "Lao động",
+        "isNew": true,
+        "sample": true,
+        "outline": [
+          "Phạm vi, đối tượng áp dụng",
+          "Quyền và nghĩa vụ",
+          "Trình tự, thủ tục",
+          "Xử lý vi phạm",
+          "Điều khoản thi hành"
+        ],
+        "summary": "Nội dung mô tả minh hoạ, dùng để thử bộ lọc và trang chi tiết."
+      }
+
+[12]
+  id: mh-nd-3
+  kind: Nghị định
+  field: Doanh nghiệp
+  year: 2025
+  status: Còn hiệu lực
+  is_new: 0
+  effective: 2025-07-01
+  data: {
+        "id": "mh-nd-3",
+        "title": "Nghị định về quản lý hoạt động kinh doanh dịch vụ",
+        "kind": "Nghị định",
+        "number": "00/0002/NĐ-CP",
+        "issuer": "Chính phủ",
+        "year": 2025,
+        "effectiveDate": "2025-07-01",
+        "status": "Còn hiệu lực",
+        "field": "Doanh nghiệp",
+        "sample": true,
+        "outline": [
+          "Phạm vi, đối tượng áp dụng",
+          "Quyền và nghĩa vụ",
+          "Trình tự, thủ tục",
+          "Xử lý vi phạm",
+          "Điều khoản thi hành"
+        ],
+        "summary": "Nội dung mô tả minh hoạ, dùng để thử bộ lọc và trang chi tiết."
+      }
+
+[13]
+  id: mh-tt-1
+  kind: Thông tư
+  field: Nhà ở
+  year: 2026
+  status: Còn hiệu lực
+  is_new: 1
+  effective: 2026-11-01
+  data: {
+        "id": "mh-tt-1",
+        "title": "Thông tư hướng dẫn biểu mẫu hồ sơ trong lĩnh vực nhà ở",
+        "kind": "Thông tư",
+        "number": "00/0000/TT-BXD",
+        "issuer": "Bộ Xây dựng",
+        "year": 2026,
+        "effectiveDate": "2026-11-01",
+        "status": "Còn hiệu lực",
+        "field": "Nhà ở",
+        "isNew": true,
+        "sample": true,
+        "outline": [
+          "Phạm vi, đối tượng áp dụng",
+          "Quyền và nghĩa vụ",
+          "Trình tự, thủ tục",
+          "Xử lý vi phạm",
+          "Điều khoản thi hành"
+        ],
+        "summary": "Nội dung mô tả minh hoạ về thông tư hướng dẫn biểu mẫu, thay bằng dữ liệu thật."
+      }
+
+[14]
+  id: mh-tt-2
+  kind: Thông tư
+  field: Dân sự
+  year: 2025
+  status: Còn hiệu lực
+  is_new: 0
+  effective: 2025-09-15
+  data: {
+        "id": "mh-tt-2",
+        "title": "Thông tư hướng dẫn thủ tục hành chính trong lĩnh vực tư pháp",
+        "kind": "Thông tư",
+        "number": "00/0000/TT-BTP",
+        "issuer": "Bộ Tư pháp",
+        "year": 2025,
+        "effectiveDate": "2025-09-15",
+        "status": "Còn hiệu lực",
+        "field": "Dân sự",
+        "sample": true,
+        "outline": [
+          "Phạm vi, đối tượng áp dụng",
+          "Quyền và nghĩa vụ",
+          "Trình tự, thủ tục",
+          "Xử lý vi phạm",
+          "Điều khoản thi hành"
+        ],
+        "summary": "Nội dung mô tả minh hoạ, dùng để thử bộ lọc và trang chi tiết."
+      }
+
+[15]
+  id: mh-tt-3
+  kind: Thông tư
+  field: Lao động
+  year: 2019
+  status: Hết hiệu lực
+  is_new: 0
+  effective: 2019-06-01
+  data: {
+        "id": "mh-tt-3",
+        "title": "Thông tư quy định về chế độ báo cáo định kỳ (đã hết hiệu lực)",
+        "kind": "Thông tư",
+        "number": "00/0000/TT-BLĐTBXH",
+        "issuer": "Bộ Lao động – Thương binh và Xã hội",
+        "year": 2019,
+        "effectiveDate": "2019-06-01",
+        "status": "Hết hiệu lực",
+        "field": "Lao động",
+        "sample": true,
+        "outline": [
+          "Phạm vi, đối tượng áp dụng",
+          "Quyền và nghĩa vụ",
+          "Trình tự, thủ tục",
+          "Xử lý vi phạm",
+          "Điều khoản thi hành"
+        ],
+        "summary": "Ví dụ văn bản hết hiệu lực để thử trạng thái và bộ lọc."
+      }
+
+[16]
+  id: mh-nq-1
+  kind: Nghị quyết
+  field: Doanh nghiệp
+  year: 2026
+  status: Còn hiệu lực
+  is_new: 1
+  effective: 2026-12-01
+  data: {
+        "id": "mh-nq-1",
+        "title": "Nghị quyết về nhiệm vụ, giải pháp trọng tâm",
+        "kind": "Nghị quyết",
+        "number": "00/NQ-CP",
+        "issuer": "Chính phủ",
+        "year": 2026,
+        "effectiveDate": "2026-12-01",
+        "status": "Còn hiệu lực",
+        "field": "Doanh nghiệp",
+        "isNew": true,
+        "sample": true,
+        "outline": [
+          "Phạm vi, đối tượng áp dụng",
+          "Quyền và nghĩa vụ",
+          "Trình tự, thủ tục",
+          "Xử lý vi phạm",
+          "Điều khoản thi hành"
+        ],
+        "summary": "Nội dung mô tả minh hoạ về nghị quyết, thay bằng dữ liệu thật."
+      }
+
+
+==============================================================================
+BẢNG lawyer_profiles  (0 dòng)
+Cột: user_id INTEGER, data JSON, created_at DATETIME
+------------------------------------------------------------------------------
+
+==============================================================================
+BẢNG lawyers  (6 dòng)
+Cột: id VARCHAR(60), data JSON
+------------------------------------------------------------------------------
+[1]
+  id: ls-a
+  data: {
+        "id": "ls-a",
+        "name": "Luật sư Nguyễn Văn A (minh hoạ)",
+        "fields": [
+          "Dân sự",
+          "Đất đai"
+        ],
+        "area": "Hà Nội",
+        "years": 12,
+        "rating": 4.8,
+        "reviews": 126,
+        "ad": true,
+        "sample": true,
+        "bio": "Hồ sơ minh hoạ. Tư vấn hợp đồng dân sự, giao dịch nhà đất và giải quyết tranh chấp."
+      }
+
+[2]
+  id: ls-b
+  data: {
+        "id": "ls-b",
+        "name": "Luật sư Trần Thị B (minh hoạ)",
+        "fields": [
+          "Lao động"
+        ],
+        "area": "TP. Hồ Chí Minh",
+        "years": 9,
+        "rating": 4.7,
+        "reviews": 84,
+        "sample": true,
+        "bio": "Hồ sơ minh hoạ. Tư vấn hợp đồng lao động, kỷ luật và chấm dứt hợp đồng lao động."
+      }
+
+[3]
+  id: ls-c
+  data: {
+        "id": "ls-c",
+        "name": "Luật sư Lê Văn C (minh hoạ)",
+        "fields": [
+          "Doanh nghiệp",
+          "Dân sự"
+        ],
+        "area": "Đà Nẵng",
+        "years": 15,
+        "rating": 4.9,
+        "reviews": 203,
+        "sample": true,
+        "bio": "Hồ sơ minh hoạ. Tư vấn thành lập doanh nghiệp, hợp đồng thương mại và hợp tác kinh doanh."
+      }
+
+[4]
+  id: ls-d
+  data: {
+        "id": "ls-d",
+        "name": "Luật sư Phạm Thị D (minh hoạ)",
+        "fields": [
+          "Hôn nhân – Gia đình"
+        ],
+        "area": "Hà Nội",
+        "years": 7,
+        "rating": 4.6,
+        "reviews": 58,
+        "sample": true,
+        "bio": "Hồ sơ minh hoạ. Tư vấn các vấn đề hôn nhân, cấp dưỡng và thừa kế."
+      }
+
+[5]
+  id: ls-e
+  data: {
+        "id": "ls-e",
+        "name": "Luật sư Hoàng Văn E (minh hoạ)",
+        "fields": [
+          "Đất đai",
+          "Dân sự"
+        ],
+        "area": "Nghệ An",
+        "years": 10,
+        "rating": 4.5,
+        "reviews": 47,
+        "sample": true,
+        "bio": "Hồ sơ minh hoạ. Tư vấn thủ tục đất đai, chuyển nhượng và thừa kế tài sản."
+      }
+
+[6]
+  id: ls-f
+  data: {
+        "id": "ls-f",
+        "name": "Luật sư Võ Thị F (minh hoạ)",
+        "fields": [
+          "Giao thông",
+          "Dân sự"
+        ],
+        "area": "Cần Thơ",
+        "years": 6,
+        "rating": 4.4,
+        "reviews": 31,
+        "sample": true,
+        "bio": "Hồ sơ minh hoạ. Tư vấn xử lý vi phạm giao thông và bồi thường thiệt hại."
+      }
+
+
+==============================================================================
+BẢNG news  (8 dòng)
+Cột: id INTEGER, category VARCHAR(60), date VARCHAR(10), data JSON
+------------------------------------------------------------------------------
+[1]
+  id: 1
+  category: Dân sự
+  date: 2026-10-03
+  data: {
+        "id": 1,
+        "category": "Dân sự",
+        "date": "2026-10-03",
+        "title": "Những điểm người dân cần lưu ý khi ký hợp đồng thuê nhà",
+        "summary": "Tổng hợp các điều khoản về đặt cọc, thời hạn thuê và trách nhiệm sửa chữa.",
+        "body": [
+          "Trước khi ký, hãy đọc kỹ phần thông tin của hai bên, mô tả căn nhà và thời hạn thuê. Mọi nội dung thỏa thuận miệng nên được ghi vào hợp đồng.",
+          "Các điều khoản về đặt cọc, thanh toán, điều chỉnh giá thuê và trách nhiệm sửa chữa thường là nơi phát sinh tranh chấp. Hãy hỏi rõ trường hợp nào cọc được hoàn lại.",
+          "Nếu có điều khoản chưa hiểu, bạn có thể bôi đen đoạn đó trên VNeLaw để được giải thích kèm căn cứ pháp lý."
+        ]
+      }
+
+[2]
+  id: 2
+  category: Giao thông
+  date: 2026-10-02
+  data: {
+        "id": 2,
+        "category": "Giao thông",
+        "date": "2026-10-02",
+        "title": "Cách tra cứu mức xử phạt vi phạm giao thông theo từng loại phương tiện",
+        "summary": "Hướng dẫn tìm nhanh mức phạt và hình thức xử phạt bổ sung.",
+        "body": [
+          "Mức xử phạt phụ thuộc vào loại phương tiện, hành vi vi phạm và văn bản xử phạt đang có hiệu lực tại thời điểm vi phạm.",
+          "Khi tra cứu, hãy chọn đúng loại phương tiện và đối chiếu với văn bản gốc do cơ quan có thẩm quyền ban hành.",
+          "Công cụ trong mục Tiện ích chỉ là dữ liệu minh hoạ, hãy kiểm tra lại nguồn chính thức."
+        ]
+      }
+
+[3]
+  id: 3
+  category: Lao động
+  date: 2026-10-01
+  data: {
+        "id": 3,
+        "category": "Lao động",
+        "date": "2026-10-01",
+        "title": "Quyền lợi của người lao động khi chấm dứt hợp đồng đúng quy định",
+        "summary": "Trợ cấp thôi việc, thời hạn báo trước và chốt sổ bảo hiểm.",
+        "body": [
+          "Khi chấm dứt hợp đồng lao động, người lao động cần chú ý thời hạn báo trước, việc bàn giao công việc và thanh toán các khoản đến hạn.",
+          "Hãy giữ lại bản sao quyết định chấm dứt, bảng lương và xác nhận bàn giao.",
+          "Nếu có tranh chấp, nên tham khảo ý kiến luật sư trước khi ký các văn bản thỏa thuận."
+        ]
+      }
+
+[4]
+  id: 4
+  category: Đất đai
+  date: 2026-09-30
+  data: {
+        "id": 4,
+        "category": "Đất đai",
+        "date": "2026-09-30",
+        "title": "Hồ sơ cần chuẩn bị khi làm thủ tục chuyển nhượng quyền sử dụng đất",
+        "summary": "Danh sách giấy tờ và các bước thực hiện tại cơ quan có thẩm quyền.",
+        "body": [
+          "Hồ sơ thường gồm giấy tờ về đất, giấy tờ nhân thân của các bên và hợp đồng chuyển nhượng theo đúng hình thức quy định.",
+          "Nên kiểm tra tình trạng pháp lý của thửa đất trước khi đặt cọc hoặc chuyển tiền.",
+          "Danh mục giấy tờ cụ thể có thể thay đổi theo từng địa phương, hãy hỏi cơ quan tiếp nhận."
+        ]
+      }
+
+[5]
+  id: 5
+  category: Hôn nhân – Gia đình
+  date: 2026-09-29
+  data: {
+        "id": 5,
+        "category": "Hôn nhân – Gia đình",
+        "date": "2026-09-29",
+        "title": "Thủ tục đăng ký khai sinh cho trẻ: những câu hỏi thường gặp",
+        "summary": "Nơi đăng ký, giấy tờ cần có và thời hạn thực hiện.",
+        "body": [
+          "Cha mẹ nên đăng ký khai sinh cho trẻ sớm để thuận lợi cho các thủ tục sau này như bảo hiểm y tế và nhập học.",
+          "Giấy tờ thường cần là giấy chứng sinh và giấy tờ tùy thân của cha mẹ.",
+          "Thời hạn và nơi đăng ký cụ thể hãy xác nhận với cơ quan hộ tịch nơi cư trú."
+        ]
+      }
+
+[6]
+  id: 6
+  category: Tiêu dùng
+  date: 2026-09-28
+  data: {
+        "id": 6,
+        "category": "Tiêu dùng",
+        "date": "2026-09-28",
+        "title": "Khi mua hàng trực tuyến bị lỗi, người tiêu dùng có thể làm gì?",
+        "summary": "Quyền đổi trả, khiếu nại và nơi tiếp nhận phản ánh.",
+        "body": [
+          "Hãy lưu lại ảnh chụp sản phẩm, đơn hàng và trao đổi với người bán làm bằng chứng.",
+          "Trước hết liên hệ người bán hoặc sàn thương mại điện tử để yêu cầu đổi, trả hoặc hoàn tiền theo chính sách đã công bố.",
+          "Nếu không được giải quyết, bạn có thể gửi phản ánh tới cơ quan bảo vệ người tiêu dùng."
+        ]
+      }
+
+[7]
+  id: 7
+  category: Dân sự
+  date: 2026-09-25
+  data: {
+        "id": 7,
+        "category": "Dân sự",
+        "date": "2026-09-25",
+        "title": "Vì sao nên đọc kỹ điều khoản sử dụng trước khi bấm Đồng ý?",
+        "summary": "Những điều khoản về dữ liệu cá nhân, tự động gia hạn và giới hạn trách nhiệm.",
+        "body": [
+          "Điều khoản sử dụng của ứng dụng thường dài và khó đọc, nhưng có thể chứa các nội dung về dữ liệu cá nhân và tự động gia hạn.",
+          "Hãy chú ý phần thu thập dữ liệu, thời hạn hủy dịch vụ và việc thay đổi điều khoản.",
+          "VNeLaw có thể tóm tắt điều khoản bạn dán vào để bạn nắm các điểm chính."
+        ]
+      }
+
+[8]
+  id: 8
+  category: Lao động
+  date: 2026-09-22
+  data: {
+        "id": 8,
+        "category": "Lao động",
+        "date": "2026-09-22",
+        "title": "Thử việc cần lưu ý điều gì để tránh thiệt thòi?",
+        "summary": "Thỏa thuận thử việc, tiền lương và việc ký hợp đồng chính thức.",
+        "body": [
+          "Thỏa thuận thử việc nên nêu rõ vị trí, thời gian, mức lương và tiêu chí đánh giá.",
+          "Hãy yêu cầu bản sao thỏa thuận và lưu lại các trao đổi về kết quả thử việc.",
+          "Sau thử việc, hãy kiểm tra hợp đồng chính thức có khớp với những gì đã thỏa thuận hay chưa."
+        ]
+      }
+
+
+==============================================================================
+BẢNG templates  (6 dòng)
+Cột: id VARCHAR(60), kind VARCHAR(40), data JSON
+------------------------------------------------------------------------------
+[1]
+  id: thue-nha
+  kind: Dân sự
+  data: {
+        "id": "thue-nha",
+        "name": "Hợp đồng thuê nhà",
+        "kind": "Dân sự",
+        "icon": "home",
+        "popular": true,
+        "desc": "Cho thuê và thuê nhà ở, căn hộ, phòng trọ.",
+        "fields": [
+          {
+            "key": "partyA",
+            "label": "Bên A (họ tên hoặc tên đơn vị)",
+            "placeholder": "Ví dụ: Nguyễn Văn A (minh hoạ)"
+          },
+          {
+            "key": "partyB",
+            "label": "Bên B (họ tên hoặc tên đơn vị)",
+            "placeholder": "Ví dụ: Trần Thị B (minh hoạ)"
+          },
+          {
+            "key": "address",
+            "label": "Địa chỉ nhà cho thuê",
+            "placeholder": "Số nhà, đường, phường, tỉnh"
+          },
+          {
+            "key": "rent",
+            "label": "Giá thuê mỗi tháng (đồng)",
+            "placeholder": "0",
+            "type": "number"
+          },
+          {
+            "key": "deposit",
+            "label": "Tiền đặt cọc (đồng)",
+            "placeholder": "0",
+            "type": "number"
+          },
+          {
+            "key": "term",
+            "label": "Thời hạn thuê (tháng)",
+            "placeholder": "12",
+            "type": "number"
+          },
+          {
+            "key": "signDate",
+            "label": "Ngày ký",
+            "placeholder": "",
+            "type": "date"
+          }
+        ],
+        "clauses": [
+          {
+            "id": "c1",
+            "title": "Điều 1. Đối tượng hợp đồng",
+            "text": "Bên A đồng ý cho Bên B thuê nhà tại địa chỉ {address} để sử dụng vào mục đích ở.",
+            "explain": "Nêu rõ tài sản cho thuê và mục đích sử dụng để tránh dùng sai mục đích."
+          },
+          {
+            "id": "c2",
+            "title": "Điều 2. Giá thuê và thanh toán",
+            "text": "Giá thuê là {rent} đồng mỗi tháng, thanh toán định kỳ theo thỏa thuận của hai bên.",
+            "explain": "Ghi rõ số tiền, hạn thanh toán và hình thức thanh toán."
+          },
+          {
+            "id": "c3",
+            "title": "Điều 3. Đặt cọc",
+            "text": "Bên B đặt cọc {deposit} đồng để bảo đảm thực hiện hợp đồng. Khoản cọc được xử lý theo thỏa thuận khi kết thúc hợp đồng.",
+            "explain": "Nên nêu rõ trường hợp được hoàn cọc và trường hợp mất cọc."
+          },
+          {
+            "id": "c4",
+            "title": "Điều 4. Thời hạn thuê",
+            "text": "Thời hạn thuê là {term} tháng, tính từ ngày ký hợp đồng.",
+            "explain": "Thời hạn là cơ sở để tính các mốc gia hạn và chấm dứt."
+          },
+          {
+            "id": "c5",
+            "title": "Điều 5. Sửa chữa và bảo trì",
+            "text": "Hai bên thỏa thuận trách nhiệm sửa chữa hư hỏng thông thường và hư hỏng lớn.",
+            "explain": "Phân chia trách nhiệm sửa chữa giúp tránh tranh chấp về chi phí."
+          },
+          {
+            "id": "c6",
+            "title": "Điều 6. Chấm dứt hợp đồng",
+            "text": "Mỗi bên được chấm dứt hợp đồng theo các điều kiện và thời hạn báo trước đã thỏa thuận.",
+            "explain": "Cần thống nhất thời hạn báo trước và hậu quả khi chấm dứt sớm."
+          }
+        ]
+      }
+
+[2]
+  id: lao-dong
+  kind: Lao động
+  data: {
+        "id": "lao-dong",
+        "name": "Hợp đồng lao động",
+        "kind": "Lao động",
+        "icon": "badge",
+        "popular": true,
+        "desc": "Thỏa thuận giữa người sử dụng lao động và người lao động.",
+        "fields": [
+          {
+            "key": "partyA",
+            "label": "Người sử dụng lao động",
+            "placeholder": "Công ty minh hoạ"
+          },
+          {
+            "key": "partyB",
+            "label": "Người lao động",
+            "placeholder": "Nguyễn Văn A (minh hoạ)"
+          },
+          {
+            "key": "position",
+            "label": "Vị trí công việc",
+            "placeholder": "Nhân viên"
+          },
+          {
+            "key": "salary",
+            "label": "Mức lương mỗi tháng (đồng)",
+            "placeholder": "0",
+            "type": "number"
+          },
+          {
+            "key": "term",
+            "label": "Thời hạn hợp đồng (tháng)",
+            "placeholder": "12",
+            "type": "number"
+          },
+          {
+            "key": "signDate",
+            "label": "Ngày ký",
+            "placeholder": "",
+            "type": "date"
+          }
+        ],
+        "clauses": [
+          {
+            "id": "c1",
+            "title": "Điều 1. Công việc và địa điểm làm việc",
+            "text": "Người lao động đảm nhận vị trí {position} tại địa điểm do hai bên thống nhất.",
+            "explain": "Nêu rõ công việc để tránh bị điều chuyển ngoài thỏa thuận."
+          },
+          {
+            "id": "c2",
+            "title": "Điều 2. Thời hạn hợp đồng",
+            "text": "Hợp đồng có thời hạn {term} tháng kể từ ngày ký.",
+            "explain": "Cần xác định loại hợp đồng và thời hạn rõ ràng."
+          },
+          {
+            "id": "c3",
+            "title": "Điều 3. Tiền lương",
+            "text": "Mức lương là {salary} đồng mỗi tháng, trả theo kỳ hạn thỏa thuận.",
+            "explain": "Ghi rõ lương, phụ cấp, hạn trả và hình thức trả."
+          },
+          {
+            "id": "c4",
+            "title": "Điều 4. Thời giờ làm việc, nghỉ ngơi",
+            "text": "Thời giờ làm việc và nghỉ ngơi thực hiện theo thỏa thuận và quy định pháp luật.",
+            "explain": "Nên nêu giờ làm, ngày nghỉ và chế độ làm thêm giờ."
+          },
+          {
+            "id": "c5",
+            "title": "Điều 5. Bảo hiểm",
+            "text": "Hai bên thực hiện đóng bảo hiểm theo quy định của pháp luật.",
+            "explain": "Quyền lợi bảo hiểm cần được ghi nhận trong hợp đồng."
+          },
+          {
+            "id": "c6",
+            "title": "Điều 6. Chấm dứt hợp đồng",
+            "text": "Việc chấm dứt hợp đồng thực hiện theo quy định pháp luật và thời hạn báo trước.",
+            "explain": "Hiểu rõ quyền đơn phương chấm dứt của mỗi bên."
+          }
+        ]
+      }
+
+[3]
+  id: mua-ban
+  kind: Dân sự
+  data: {
+        "id": "mua-ban",
+        "name": "Hợp đồng mua bán tài sản",
+        "kind": "Dân sự",
+        "icon": "sell",
+        "desc": "Mua bán hàng hóa, tài sản giữa hai bên.",
+        "fields": [
+          {
+            "key": "partyA",
+            "label": "Bên A (họ tên hoặc tên đơn vị)",
+            "placeholder": "Ví dụ: Nguyễn Văn A (minh hoạ)"
+          },
+          {
+            "key": "partyB",
+            "label": "Bên B (họ tên hoặc tên đơn vị)",
+            "placeholder": "Ví dụ: Trần Thị B (minh hoạ)"
+          },
+          {
+            "key": "asset",
+            "label": "Tài sản mua bán",
+            "placeholder": "Mô tả tài sản"
+          },
+          {
+            "key": "price",
+            "label": "Giá bán (đồng)",
+            "placeholder": "0",
+            "type": "number"
+          },
+          {
+            "key": "signDate",
+            "label": "Ngày ký",
+            "placeholder": "",
+            "type": "date"
+          }
+        ],
+        "clauses": [
+          {
+            "id": "c1",
+            "title": "Điều 1. Tài sản mua bán",
+            "text": "Bên A bán và Bên B mua tài sản: {asset}.",
+            "explain": "Mô tả tài sản đủ chi tiết để xác định được."
+          },
+          {
+            "id": "c2",
+            "title": "Điều 2. Giá và thanh toán",
+            "text": "Giá bán là {price} đồng, thanh toán theo thỏa thuận của hai bên.",
+            "explain": "Nêu rõ giá, đợt thanh toán và hình thức thanh toán."
+          },
+          {
+            "id": "c3",
+            "title": "Điều 3. Giao nhận tài sản",
+            "text": "Việc giao nhận thực hiện tại thời điểm và địa điểm hai bên thống nhất.",
+            "explain": "Thời điểm chuyển giao rủi ro thường là thời điểm giao nhận."
+          },
+          {
+            "id": "c4",
+            "title": "Điều 4. Bảo hành và trách nhiệm",
+            "text": "Bên bán chịu trách nhiệm về chất lượng và nguồn gốc tài sản theo thỏa thuận.",
+            "explain": "Nên ghi rõ thời hạn và phạm vi bảo hành."
+          },
+          {
+            "id": "c5",
+            "title": "Điều 5. Giải quyết tranh chấp",
+            "text": "Tranh chấp được giải quyết bằng thương lượng, nếu không được thì đưa ra cơ quan có thẩm quyền.",
+            "explain": "Chọn cách giải quyết tranh chấp ngay từ đầu giúp tiết kiệm thời gian."
+          }
+        ]
+      }
+
+[4]
+  id: dich-vu
+  kind: Dịch vụ
+  data: {
+        "id": "dich-vu",
+        "name": "Hợp đồng dịch vụ",
+        "kind": "Dịch vụ",
+        "icon": "handyman",
+        "popular": true,
+        "desc": "Cung cấp và sử dụng dịch vụ có thù lao.",
+        "fields": [
+          {
+            "key": "partyA",
+            "label": "Bên sử dụng dịch vụ",
+            "placeholder": "Nguyễn Văn A (minh hoạ)"
+          },
+          {
+            "key": "partyB",
+            "label": "Bên cung cấp dịch vụ",
+            "placeholder": "Công ty minh hoạ"
+          },
+          {
+            "key": "service",
+            "label": "Nội dung dịch vụ",
+            "placeholder": "Mô tả dịch vụ"
+          },
+          {
+            "key": "fee",
+            "label": "Phí dịch vụ (đồng)",
+            "placeholder": "0",
+            "type": "number"
+          },
+          {
+            "key": "signDate",
+            "label": "Ngày ký",
+            "placeholder": "",
+            "type": "date"
+          }
+        ],
+        "clauses": [
+          {
+            "id": "c1",
+            "title": "Điều 1. Nội dung dịch vụ",
+            "text": "Bên cung cấp thực hiện dịch vụ: {service}.",
+            "explain": "Nêu rõ phạm vi, kết quả cần bàn giao và tiêu chí nghiệm thu."
+          },
+          {
+            "id": "c2",
+            "title": "Điều 2. Phí dịch vụ",
+            "text": "Phí dịch vụ là {fee} đồng, thanh toán theo tiến độ hai bên thỏa thuận.",
+            "explain": "Nên chia đợt thanh toán gắn với tiến độ hoàn thành."
+          },
+          {
+            "id": "c3",
+            "title": "Điều 3. Thời hạn thực hiện",
+            "text": "Dịch vụ được thực hiện trong thời hạn hai bên thống nhất.",
+            "explain": "Cần có mốc thời gian để xác định chậm tiến độ."
+          },
+          {
+            "id": "c4",
+            "title": "Điều 4. Bảo mật thông tin",
+            "text": "Hai bên giữ bí mật thông tin liên quan đến hợp đồng.",
+            "explain": "Quan trọng khi dịch vụ liên quan đến dữ liệu hoặc ý tưởng."
+          },
+          {
+            "id": "c5",
+            "title": "Điều 5. Chấm dứt và bồi thường",
+            "text": "Hợp đồng chấm dứt theo thỏa thuận; bên vi phạm chịu trách nhiệm theo quy định.",
+            "explain": "Nên nêu rõ mức phạt hoặc cách tính thiệt hại nếu có."
+          }
+        ]
+      }
+
+[5]
+  id: vay-tien
+  kind: Dân sự
+  data: {
+        "id": "vay-tien",
+        "name": "Hợp đồng vay tài sản",
+        "kind": "Dân sự",
+        "icon": "payments",
+        "desc": "Vay và cho vay giữa cá nhân hoặc tổ chức.",
+        "fields": [
+          {
+            "key": "partyA",
+            "label": "Bên cho vay",
+            "placeholder": "Nguyễn Văn A (minh hoạ)"
+          },
+          {
+            "key": "partyB",
+            "label": "Bên vay",
+            "placeholder": "Trần Thị B (minh hoạ)"
+          },
+          {
+            "key": "amount",
+            "label": "Số tiền vay (đồng)",
+            "placeholder": "0",
+            "type": "number"
+          },
+          {
+            "key": "term",
+            "label": "Thời hạn vay (tháng)",
+            "placeholder": "6",
+            "type": "number"
+          },
+          {
+            "key": "signDate",
+            "label": "Ngày ký",
+            "placeholder": "",
+            "type": "date"
+          }
+        ],
+        "clauses": [
+          {
+            "id": "c1",
+            "title": "Điều 1. Số tiền và mục đích vay",
+            "text": "Bên A cho Bên B vay {amount} đồng.",
+            "explain": "Ghi rõ số tiền, đơn vị và mục đích vay."
+          },
+          {
+            "id": "c2",
+            "title": "Điều 2. Thời hạn và hoàn trả",
+            "text": "Thời hạn vay là {term} tháng, Bên B hoàn trả theo thỏa thuận.",
+            "explain": "Nêu ngày đến hạn và cách trả (một lần hoặc nhiều lần)."
+          },
+          {
+            "id": "c3",
+            "title": "Điều 3. Lãi suất",
+            "text": "Lãi suất do hai bên thỏa thuận trong phạm vi pháp luật cho phép.",
+            "explain": "Lãi suất vượt mức pháp luật cho phép có thể không được công nhận."
+          },
+          {
+            "id": "c4",
+            "title": "Điều 4. Vi phạm và xử lý",
+            "text": "Trường hợp chậm trả, bên vay chịu trách nhiệm theo thỏa thuận.",
+            "explain": "Nên nêu rõ hậu quả khi chậm trả."
+          }
+        ]
+      }
+
+[6]
+  id: hop-tac
+  kind: Doanh nghiệp
+  data: {
+        "id": "hop-tac",
+        "name": "Hợp đồng hợp tác kinh doanh",
+        "kind": "Doanh nghiệp",
+        "icon": "handshake",
+        "desc": "Hợp tác giữa các bên để cùng thực hiện hoạt động kinh doanh.",
+        "fields": [
+          {
+            "key": "partyA",
+            "label": "Bên A (họ tên hoặc tên đơn vị)",
+            "placeholder": "Ví dụ: Nguyễn Văn A (minh hoạ)"
+          },
+          {
+            "key": "partyB",
+            "label": "Bên B (họ tên hoặc tên đơn vị)",
+            "placeholder": "Ví dụ: Trần Thị B (minh hoạ)"
+          },
+          {
+            "key": "project",
+            "label": "Nội dung hợp tác",
+            "placeholder": "Mô tả dự án"
+          },
+          {
+            "key": "ratio",
+            "label": "Tỷ lệ góp vốn và chia lợi nhuận",
+            "placeholder": "Ví dụ: theo thỏa thuận"
+          },
+          {
+            "key": "signDate",
+            "label": "Ngày ký",
+            "placeholder": "",
+            "type": "date"
+          }
+        ],
+        "clauses": [
+          {
+            "id": "c1",
+            "title": "Điều 1. Nội dung hợp tác",
+            "text": "Hai bên hợp tác thực hiện: {project}.",
+            "explain": "Phạm vi hợp tác rõ ràng giúp tránh tranh chấp về trách nhiệm."
+          },
+          {
+            "id": "c2",
+            "title": "Điều 2. Góp vốn và chia lợi nhuận",
+            "text": "Tỷ lệ góp vốn và phân chia lợi nhuận: {ratio}.",
+            "explain": "Nêu rõ cách chia lãi, chia lỗ và cách xử lý khi cần thêm vốn."
+          },
+          {
+            "id": "c3",
+            "title": "Điều 3. Quản lý và điều hành",
+            "text": "Hai bên thống nhất cơ chế quản lý, điều hành và quyết định các vấn đề quan trọng.",
+            "explain": "Cần xác định ai có quyền quyết định và quyết định thế nào."
+          },
+          {
+            "id": "c4",
+            "title": "Điều 4. Chấm dứt hợp tác",
+            "text": "Hợp tác chấm dứt theo thỏa thuận và quy định pháp luật.",
+            "explain": "Nên nêu cách thanh lý tài sản khi chấm dứt."
+          }
+        ]
+      }
+
+
+==============================================================================
+BẢNG usage  (0 dòng)
+Cột: id INTEGER, subject VARCHAR(200), day VARCHAR(10), count INTEGER
+------------------------------------------------------------------------------
+
+==============================================================================
+BẢNG users  (2 dòng)
+Cột: id INTEGER, name VARCHAR(120), email VARCHAR(200), password_hash VARCHAR(200), role VARCHAR(20), plan VARCHAR(20), plan_expires DATE, trial_used BOOLEAN, created_at DATETIME, username VARCHAR(60)
+------------------------------------------------------------------------------
+[1]
+  id: 1
+  name: Tài khoản Premium (demo)
+  email: premium@demo.vnelaw
+  role: user
+  plan: premium
+  plan_expires: 2027-12-14
+  trial_used: 1
+  created_at: 2026-12-14 07:50:44.777368
+  username: premium
+
+[2]
+  id: 2
+  name: Tài khoản Doanh nghiệp (demo)
+  email: doanhnghiep@demo.vnelaw
+  role: user
+  plan: business
+  plan_expires: 2027-12-14
+  trial_used: 1
+  created_at: 2026-12-14 07:50:44.869393
+  username: doanhnghiep
+

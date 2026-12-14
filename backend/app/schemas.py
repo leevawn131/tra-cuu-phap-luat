@@ -15,6 +15,7 @@ class Camel(BaseModel):
 class UserOut(Camel):
     id: int
     name: str
+    username: str | None = None
     email: str
     role: str
     plan: str
@@ -30,7 +31,9 @@ class RegisterIn(Camel):
 
 
 class LoginIn(Camel):
-    email: str = Field(pattern=EMAIL)
+    """Đăng nhập bằng email hoặc tên đăng nhập (ví dụ premium, doanhnghiep)."""
+
+    email: str = Field(min_length=1, max_length=200)
     password: str
 
 
@@ -71,6 +74,10 @@ class ChatOut(Camel):
     suggest_lawyer: bool = False
     quota: QuotaOut
     source: str = "mock"
+
+
+class ContractPatch(Camel):
+    data: dict[str, Any]
 
 
 class ContractIn(Camel):

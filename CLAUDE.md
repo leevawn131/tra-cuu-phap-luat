@@ -38,13 +38,13 @@ Insight từ khảo sát (173 người): 55,5% tuổi 18–30; 79,2% đã cần 
 | Gói | Dành cho | Giá tháng | Giá 12 tháng | Quyền lợi chính |
 |---|---|---|---|---|
 | Free | Người dùng bình thường | 0 đ | 0 đ | Tra cứu văn bản, tin tức, hợp đồng mẫu; chatbot AI tối đa **10 câu/ngày**; không giới hạn thời gian |
-| Premium | Cá nhân cần quản lý hợp đồng, hỏi đáp nhiều | 59.000 đ | 399.000 đ | Mọi thứ của Free + quản lý hợp đồng, nhắc hạn, cảnh báo luật mới theo hợp đồng, tóm tắt và bôi đen hỏi trên hợp đồng; chatbot **200 câu/ngày** |
-| Doanh nghiệp | Hộ kinh doanh, SME | 99.000 đ | 699.000 đ | Mọi thứ của Premium + nhiều tài khoản trong một đơn vị, ưu tiên kết nối luật sư (tính năng chi tiết nhóm vẫn đang cân nhắc) |
+| Premium | Cá nhân cần quản lý hợp đồng, hỏi đáp nhiều | 59.000 đ | 590.000 đ | Mọi thứ của Free + quản lý hợp đồng, nhắc hạn, cảnh báo luật mới theo hợp đồng, tóm tắt và bôi đen hỏi trên hợp đồng; chatbot **200 câu/ngày** |
+| Doanh nghiệp | Hộ kinh doanh, SME | 199.000 đ | 1.990.000 đ | Mọi thứ của Premium + nhiều tài khoản trong một đơn vị, ưu tiên kết nối luật sư (tính năng chi tiết nhóm vẫn đang cân nhắc) |
 
 Chính sách khuyến mãi (dự kiến, hiển thị ở trang Bảng giá):
 - Free không giới hạn thời gian, không cần nhập thông tin thanh toán.
 - Dùng thử Premium 7 ngày; hết hạn tự về Free, không tự thu phí.
-- Trả 12 tháng rẻ hơn: Premium 399.000 đ (khoảng 33.250 đ/tháng, rẻ hơn khoảng 44%), Doanh nghiệp 699.000 đ (khoảng 58.250 đ/tháng, rẻ hơn khoảng 41%).
+- Gói năm chỉ trả bằng 10 tháng nhưng dùng 12 tháng (báo cáo nhóm DASTKN03, mục 8.3 và bảng 9.1): Premium 590.000 đ (khoảng 49.167 đ/tháng), Doanh nghiệp 1.990.000 đ (khoảng 165.833 đ/tháng). Giá tháng và giá năm lấy từ báo cáo; nếu báo cáo đổi thì sửa ở `plans.ts` và `backend/app/core/plans.py`.
 - Giới thiệu bạn bè: cả hai bên được tặng thêm 7 ngày dùng Premium.
 - Doanh nghiệp đăng ký nhiều tài khoản được giá ưu đãi theo số lượng (ví dụ từ 5 tài khoản giảm một mức). Mức giảm cụ thể chưa chốt, trên giao diện ghi "dự kiến".
 - Mọi số liệu ở mục 3 (giá, hạn mức câu hỏi, số ngày dùng thử và giới thiệu, ngưỡng ưu đãi, gói quảng bá) gom vào MỘT file cấu hình duy nhất ở frontend (và backend đọc cùng giá trị) để Đức sửa; không rải số trong code.
@@ -60,9 +60,9 @@ Ranh giới Free và Premium (BẢN THẢO cho demo, Đức sẽ chỉnh):
 
 Người dùng Free thấy được tính năng Premium nhưng bấm vào thì hiện màn hình mời nâng cấp (nút khoá bằng icon, không dùng cách ẩn hẳn). Khi hết 10 câu/ngày, chatbot báo còn 0 câu và gợi ý nâng cấp.
 
-Doanh thu thứ hai: luật sư, công ty luật trả phí quảng cáo
-- Đăng ký hồ sơ luật sư lần đầu: 100.000 đ, một lần, hồ sơ lưu mãi mãi trong danh sách gợi ý.
-- Gói quảng bá cá nhân (theo lượt, giống quảng cáo Facebook/TikTok): Normal 69.000 đ (tiếp cận khoảng 1.000 người), Max 99.000 đ (khoảng 3.000 người), Ultra 159.000 đ (khoảng 7.000 người).
+Doanh thu thứ hai: luật sư, công ty luật trả phí theo tháng (báo cáo nhóm, mục 9)
+- Đăng ký hồ sơ trong danh sách gợi ý luật sư: 190.000 đ mỗi tháng.
+- Ưu tiên hiển thị khi người dùng chọn đúng lĩnh vực, khu vực: 490.000 đ mỗi tháng, tính thêm.
 - Vị trí quảng cáo phải gắn nhãn "Quảng cáo" rõ ràng và không được làm thay đổi nội dung trả lời của chatbot.
 
 Thanh toán: VNPAY trên web; qua cửa hàng ứng dụng (Google Play, App Store) trên điện thoại. Trong demo, thanh toán là màn hình mô phỏng, không thu tiền thật.
@@ -116,7 +116,8 @@ Mỗi chức năng có mã F1 đến F12. Khi Đức nói "sửa luồng F3" th�
   5. Nhắc khi sắp đến hạn (mặc định trước 7 ngày và 1 ngày, người dùng cài đặt được).
   6. Khi có văn bản pháp luật mới ảnh hưởng, gửi thêm cảnh báo (chuyển sang F5).
   7. Người dùng tìm nhanh hợp đồng và hỏi AI về điều khoản trong hợp đồng.
-- Màn hình: danh sách hợp đồng (thẻ, lọc theo trạng thái: còn hạn, sắp hết hạn, đã hết hạn), chi tiết hợp đồng với dòng thời gian các mốc, màn hình xác nhận thông tin vừa trích xuất, cài đặt nhắc.
+- Đã làm thêm theo báo cáo (mục 6.1.4): thêm hợp đồng bằng dán nội dung hoặc tải tệp (.txt đọc thật, PDF/Word/ảnh dùng nội dung mẫu), tự trích xuất rồi cho kiểm tra và sửa; sửa hợp đồng, các mốc nhắc hạn, điều khoản quan trọng, nội dung, ghi chú; đánh dấu mốc đã xử lý; gia hạn; đánh dấu đã chấm dứt; xoá có xác nhận; tải về; mục "Cần xử lý" và trang Thông báo liệt kê mốc sắp đến hạn theo cài đặt nhắc (chọn trước 30, 14, 7, 3, 1 ngày; mặc định 7 và 1); tìm nhanh trong tên, bên liên quan, điều khoản; sắp xếp.
+- Màn hình: danh sách hợp đồng (thẻ, lọc theo trạng thái: còn hạn, sắp hết hạn, đã hết hạn, đã chấm dứt), chi tiết hợp đồng với dòng thời gian các mốc, màn hình xác nhận thông tin vừa trích xuất, cài đặt nhắc.
 - Trạng thái: chưa có hợp đồng nào (hướng dẫn thêm hợp đồng đầu tiên), trích xuất chưa chắc chắn (đánh dấu trường cần kiểm tra), Free bấm vào thì mời nâng cấp.
 
 ### F5. Cảnh báo văn bản pháp luật mới theo hợp đồng
@@ -165,7 +166,7 @@ Mỗi chức năng có mã F1 đến F12. Khi Đức nói "sửa luồng F3" th�
 - Dùng thử Premium 7 ngày cho người mới; mã giới thiệu bạn bè (mỗi bên được thêm 7 ngày Premium).
 
 ### F12. Luật sư đăng ký hồ sơ và mua gói quảng bá
-- Luồng: luật sư đăng ký hồ sơ (100.000 đ, một lần) → điền thông tin: họ tên, lĩnh vực, khu vực, kinh nghiệm, ảnh → hồ sơ xuất hiện trong danh sách F6 → luật sư mua gói quảng bá Normal, Max hoặc Ultra theo lượt → xem số người đã tiếp cận.
+- Luồng: luật sư đăng ký hồ sơ (190.000 đ mỗi tháng) → điền thông tin: họ tên, lĩnh vực, khu vực, kinh nghiệm, ảnh → hồ sơ xuất hiện trong danh sách F6 → luật sư có thể bật ưu tiên hiển thị (490.000 đ mỗi tháng, tính thêm) → xem số lượt hiển thị (mô phỏng).
 - Hồ sơ và quảng cáo cần gắn nhãn rõ; quảng cáo không ảnh hưởng nội dung trả lời của chatbot.
 
 Vòng khép kín: F7 soạn hợp đồng → F4 lưu và nhắc hạn → F5 cảnh báo luật mới → F6 luật sư khi cần.
@@ -269,6 +270,17 @@ Mục tiêu: đủ để demo, không cần hoàn hảo.
 ## 14. Đối tác dự kiến (để dùng đúng trong giao diện và nội dung)
 
 Luật sư bên ngoài (tư vấn pháp lý khi phát triển app); Nhân Hòa (tên miền, hosting); Google Play và Apple App Store (phát hành); Cổng thông tin pháp luật của Chính phủ (nguồn dữ liệu pháp luật); OpenAI/ChatGPT qua API (AI hỏi đáp); VNPAY (thanh toán).
+
+## 14b. Tài khoản demo để thử
+
+Mật khẩu chung `12345678`. Đăng nhập bằng tên đăng nhập hoặc email.
+
+| Tên đăng nhập | Gói | Ghi chú |
+|---|---|---|
+| `premium` | Premium (hạn 1 năm) | 4 hợp đồng mẫu (sắp hết hạn, còn hạn, đã hết hạn) và thông báo luật mới |
+| `doanhnghiep` | Doanh nghiệp (hạn 1 năm) | Như trên, thêm quản lý thành viên trong đơn vị và ưu tiên kết nối luật sư |
+
+Có sẵn ở backend (`python -m app.seed`) và ở chế độ không có backend (web và mobile tự nhận hai tên này). File `DATABASE.txt` ở thư mục gốc là bản xuất CSDL để theo dõi, tạo bằng `python -m app.export_db` (không in mã băm mật khẩu).
 
 ## 15. Việc cần làm sau (ghi nhận)
 
