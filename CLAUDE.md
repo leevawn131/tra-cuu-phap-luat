@@ -211,11 +211,12 @@ Các trang ngoài menu: Bảng giá (F11), Hợp đồng của tôi (F4), Thông
 
 ```
 tra-cuu-phap-luat/
-  backend/    Python, venv, API mỏng
+  backend/    FastAPI + SQLite (SQLAlchemy, Alembic), venv trong backend/.venv; xem backend/README.md
   frontend/   React + Vite + TypeScript, web responsive
-  mobile/     Expo (React Native) + TypeScript, làm mới hoàn toàn
+  mobile/     Expo + TypeScript (expo-router), xem mobile/README.md
   VNeLaw_logo.png          logo (dùng cho header, favicon, icon app)
   VNeLaw_logo_slogan.png   logo kèm slogan (dùng cho trang chủ, footer, màn hình khởi động, trang giới thiệu)
+  PROGRESS.md              checklist tiến độ và "Quyết định tự chọn"
   CLAUDE.md   file này
 ```
 
@@ -251,8 +252,8 @@ Mục tiêu: đủ để demo, không cần hoàn hảo.
 
 ## 12. Frontend (web) và Mobile
 
-- Frontend: React + Vite + TypeScript, ESLint theo `eslint.config.js` có sẵn. Mỗi mục menu là một route. Gọi API qua một lớp client riêng; nếu API lỗi thì dùng dữ liệu mẫu hoặc thông báo thân thiện. Giao diện ở `origin/quoc` chỉ để tham khảo nội dung, cần thiết kế lại đẹp và nhất quán.
-- Mobile: Expo (React Native) + TypeScript, thư mục `mobile/`, chạy thử bằng Expo Go. Làm mới hoàn toàn, cùng thương hiệu và cùng chức năng F1 đến F12 như web. Điều hướng bằng ngăn kéo (nút 3 gạch) và/hoặc tab dưới cho các mục chính. Tái sử dụng kiểu dữ liệu và lớp gọi API với web khi hợp lý.
+- Frontend: React + Vite + TypeScript, ESLint theo `eslint.config.js` có sẵn. Mỗi mục menu là một route. Token và component nền ở `frontend/src/styles/tokens.css`, `ui.css` và `components/ui`; số liệu gói ở `frontend/src/config/plans.ts`; font icon rút gọn bằng `npm run icons`. Gọi API qua một lớp client riêng; nếu API lỗi thì dùng dữ liệu mẫu hoặc thông báo thân thiện. Giao diện ở `origin/quoc` chỉ để tham khảo nội dung, cần thiết kế lại đẹp và nhất quán.
+- Mobile: Expo (React Native) + TypeScript (expo-router), thư mục `mobile/`, chạy thử bằng Expo Go. `mobile/src/shared` là bản sao từ web (`npm run sync-shared`). Làm mới hoàn toàn, cùng thương hiệu và cùng chức năng F1 đến F12 như web. Điều hướng bằng ngăn kéo (nút 3 gạch) và/hoặc tab dưới cho các mục chính. Tái sử dụng kiểu dữ liệu và lớp gọi API với web khi hợp lý.
 
 ## 13. Cách làm việc với Đức
 
@@ -271,6 +272,32 @@ Luật sư bên ngoài (tư vấn pháp lý khi phát triển app); Nhân Hòa (
 
 ## 15. Việc cần làm sau (ghi nhận)
 
-- Cuối bước (b): rút gọn font Material Symbols Rounded (hiện khoảng 5,4 MB) chỉ còn các icon đang dùng.
-- Đã gỡ biến màu tương thích cũ trong tokens.css.
-- Giao diện của Quốc ở `origin/quoc` (các thư mục màn hình thiết kế) chỉ để tham khảo bố cục và nội dung; không copy màu, font, tên thương hiệu cũ hay code HTML.
+- Font icon web đã rút gọn (12 KB). Khi thêm icon mới hãy chạy `npm run icons` trong `frontend` (cần mạng).
+- Giao diện của Quốc ở `origin/quoc` chỉ để tham khảo bố cục và nội dung; không copy màu, font, tên thương hiệu cũ hay code HTML.
+- Chưa làm: gọi LLM thật (đã có lớp riêng ở `backend/app/ai/llm.py`, chưa thử vì chưa có khoá), đọc nội dung tệp hợp đồng thật (đang tạo kết quả mẫu), đồng bộ hai chiều dữ liệu người dùng giữa web, mobile và backend, thử mobile trên điện thoại thật.
+- Số hiệu, mức phạt, tên luật sư, tin tức trong giao diện là dữ liệu minh hoạ có nhãn; nghị định, thông tư dùng số hiệu dạng 00/0000. Cần thay bằng nguồn thật (cổng thông tin pháp luật) khi có điều kiện.
+
+## 16. Trạng thái triển khai (khớp với code)
+
+Route web (`frontend/src/App.tsx`):
+
+| Mục | Route |
+|---|---|
+| Trang chủ | `/` |
+| Tra cứu hợp đồng (F8) | `/hop-dong` |
+| Hợp đồng mẫu (F7) | `/hop-dong-mau`, `/hop-dong-mau/:id` (trình soạn 3 bước) |
+| Văn bản pháp luật (F8) | `/van-ban`, `/van-ban/luat`, `/van-ban/nghi-dinh`, `/van-ban/thong-tu`, `/van-ban/moi`, chi tiết `/van-ban/xem/:id` |
+| AI pháp luật (F1, F2, F3) | `/ai` (tab Hỏi đáp, Tóm tắt, Đọc hợp đồng; tham số `q`, `tab`, `contract`, `clause`) |
+| Hợp đồng của tôi (F4) | `/hop-dong-cua-toi`, `/hop-dong-cua-toi/them`, `/hop-dong-cua-toi/:id` |
+| Thông báo (F5) | `/thong-bao` |
+| Hỗ trợ pháp lý (F6, F12) | `/ho-tro` (chuyển sang `/ho-tro/luat-su`), `/ho-tro/luat-su`, `/ho-tro/luat-su/:id`, `/ho-tro/hoi-luat-su`, `/ho-tro/lich-tu-van`, `/ho-tro/danh-cho-luat-su` |
+| Tin tức (F9) | `/tin-tuc`, `/tin-tuc/:id` |
+| Tiện ích (F10) | `/tien-ich`, `/tien-ich/phat-nguoi`, `/tien-ich/muc-phat`, `/tien-ich/thoi-hieu`, `/tien-ich/tu-dien` |
+| Tài khoản (F11) | `/bang-gia`, `/dang-nhap`, `/dang-ky`, `/tai-khoan`, `/thanh-toan?plan=&term=` |
+| Giới thiệu | `/gioi-thieu` (neo `#bao-mat`, `#tuyen-bo`) |
+
+Mobile: tab dưới (Trang chủ, AI pháp luật, Hợp đồng, Thông báo, Tài khoản) và ngăn kéo theo menu mục 6; các màn hình khác tương ứng web (xem `mobile/README.md`).
+
+Backend: xem `backend/README.md` (danh sách endpoint, lệnh chạy). Web và mobile tự dùng dữ liệu mẫu khi backend tắt.
+
+Quyền theo gói đã làm đúng bảng ở mục 3 (hàm `canUse` trong `plans.ts`). Mọi chỗ mơ hồ đã tự chọn phương án và ghi ở `PROGRESS.md`, mục "Quyết định tự chọn"; Đức hãy duyệt hoặc chỉnh từng điểm.
