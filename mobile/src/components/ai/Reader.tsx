@@ -30,16 +30,18 @@ export default function Reader({ contractId, focusClause }: { contractId?: strin
   if (!canUse(app.plan, "highlightAsk")) return <Upgrade title="Bôi đen để hỏi ngay trên hợp đồng là tính năng Premium" desc="Chọn một đoạn trong hợp đồng để được giải thích, xem căn cứ pháp lý và các điều khoản liên quan." />;
   const contract = app.contracts.find((c) => c.id === cid) ?? app.contracts[0];
   if (!contract) return <Upgrade title="Bạn chưa có hợp đồng nào" desc="Hãy thêm hợp đồng ở mục Hợp đồng của tôi hoặc soạn từ Hợp đồng mẫu." />;
+  // Hợp đồng lưu trước đây có thể dồn nội dung vào tiêu đề ("Điều 1. Thời hạn từ ngày..."): tách ra để vẫn chọn được chữ
+  const clauses = contract.clauses.map((c) => (c.text ? c : { ...c, title: c.title.match(/^Điều\s+\d+[a-z]?/i)?.[0] ?? c.title, text: c.title.replace(/^Điều\s+\d+[a-z]?\s*[.:]?\s*/i, "") }));
 
   const words = (t: string) => t.split(/(\s+)/);
-  const quote = sel ? words(contract.clauses.find((c) => c.id === sel.clauseId)?.text ?? "").slice(sel.start, sel.end + 1).join("").trim() : "";
+  const quote = sel ? words(clauses.find((c) => c.id === sel.clauseId)?.text ?? "").slice(sel.start, sel.end + 1).join("").trim() : "";
 
   const relatedIds = (): Set<string> => {
     if (!sel) return new Set();
-    const own = contract.clauses.find((c) => c.id === sel.clauseId);
+    const own = clauses.find((c) => c.id === sel.clauseId);
     const text = norm(quote);
-    const tags = new Set([...(own?.tags ?? []), ...contract.clauses.flatMap((c) => c.tags).filter((t) => text.includes(norm(t)))]);
-    return new Set(contract.clauses.filter((c) => c.id !== sel.clauseId && c.tags.some((t) => tags.has(t))).map((c) => c.id));
+    const tags = new Set([...(own?.tags ?? []), ...clauses.flatMap((c) => c.tags).filter((t) => text.includes(norm(t)))]);
+    return new Set(clauses.filter((c) => c.id !== sel.clauseId && c.tags.some((t) => tags.has(t))).map((c) => c.id));
   };
   const related = mode ? relatedIds() : new Set<string>();
 
@@ -56,14 +58,14 @@ export default function Reader({ contractId, focusClause }: { contractId?: strin
     if (m === "related") return;
     if (!app.consumeQuestion()) { setErr("Bạn đã hết lượt hỏi hôm nay."); return; }
     setBusy(true);
-    const own = contract.clauses.find((c) => c.id === sel?.clauseId);
+    const own = clauses.find((c) => c.id === sel?.clauseId);
     const context = `${contract.name} (${contract.kind}). ${own ? `${own.title}: ${own.text}` : ""}`;
     try { setCanned(await explain(quote, m, context)); }
     catch (e) { setErr(e instanceof AuthError ? e.message : "Không lấy được câu trả lời. Hãy thử lại."); }
     finally { setBusy(false); }
   };
 
-  const relatedClauses = contract.clauses.filter((c) => related.has(c.id));
+  const relatedClauses = clauses.filter((c) => related.has(c.id));
   return (
     <View style={{ gap: space[4] }}>
       <Quota />
@@ -71,7 +73,7 @@ export default function Reader({ contractId, focusClause }: { contractId?: strin
       <Muted><Icon name="text_select_start" size={16} /> Chạm một từ rồi chạm từ cuối để chọn đoạn cần hỏi.</Muted>
       <Card style={{ gap: space[2] }}>
         <H2>{contract.name}</H2>
-        {contract.clauses.map((c) => {
+        {clauses.map((c) => {
           const isRel = related.has(c.id);
           const focus = (!sel && focusClause === c.id) || sel?.clauseId === c.id;
           return (

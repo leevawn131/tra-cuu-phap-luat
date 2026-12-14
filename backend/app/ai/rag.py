@@ -76,15 +76,56 @@ def _cite(h: Hit) -> Cite:
     )
 
 
+_ODD_CHARS = str.maketrans({"‐": "-", "‑": "-", "‒": "-", "­": "", " ": " ", " ": " ", "​": ""})
+
+
+def clean_out(text: str) -> str:
+    """Chuẩn hoá ký tự mô hình hay sinh ra mà font giao diện không hiển thị (gạch nối không ngắt, khoảng trắng hẹp...)."""
+    return str(text or "").translate(_ODD_CHARS)
+
+
 def sanitize(text: str, limit: int = MAX_QUESTION) -> str:
     text = re.sub(r"\s+", " ", text or "").strip()[:limit]
     return text.replace("<", "‹").replace(">", "›")
 
 
+PASSAGE_BUDGET = 9000  # ký tự; giữ mỗi lần hỏi dưới giới hạn token/phút của gói Groq miễn phí
+
+
 def _passages(hits: list[Hit]) -> tuple[str, dict[str, Hit]]:
-    tag = {f"U{i + 1}": h for i, h in enumerate(hits)}
-    blocks = [f"[{t}] {h.label} ({h.unit.article_title})\n{h.unit.text[:1500]}" for t, h in tag.items()]
+    """Ghép đoạn theo thứ tự xếp hạng cho đến khi hết ngân sách độ dài. Chỉ đoạn được gửi mới được phép trích dẫn."""
+    tag: dict[str, Hit] = {}
+    blocks, used = [], 0
+    for h in hits:
+        body = h.unit.text[:1500]
+        if used + len(body) > PASSAGE_BUDGET and tag:
+            continue
+        t = f"U{len(tag) + 1}"
+        tag[t] = h
+        blocks.append(f"[{t}] {h.label} ({h.unit.article_title})\n{body}")
+        used += len(body)
     return "\n\n".join(blocks), tag
+
+
+def _with_siblings(db: Session, hits: list[Hit], top_articles: int = 3, max_extra: int = 6) -> list[Hit]:
+    """Bổ sung các khoản còn lại của những điều đứng đầu, để AI đọc trọn điều luật (ví dụ số ngày nghỉ nằm ở khoản 1
+    trong khi truy xuất chỉ trúng khoản 2). Các khoản bổ sung vẫn là đoạn đã truy xuất nên được phép trích dẫn."""
+    have = {h.unit.id for h in hits}
+    arts: list[tuple[str, str]] = []
+    for h in hits:
+        key = (h.unit.doc_id, h.unit.article_no)
+        if key not in arts:
+            arts.append(key)
+        if len(arts) >= top_articles:
+            break
+    extra: list[Hit] = []
+    for doc_id, art in arts:
+        sample = next(h for h in hits if (h.unit.doc_id, h.unit.article_no) == (doc_id, art))
+        for u in db.query(LegalUnit).filter(LegalUnit.doc_id == doc_id, LegalUnit.article_no == art).order_by(LegalUnit.ordinal):
+            if u.id not in have and len(extra) < max_extra:
+                have.add(u.id)
+                extra.append(Hit(u, sample.doc, sample.score - 0.01, 0.0, None))
+    return hits + extra
 
 
 def _has_basis(hits: list[Hit]) -> bool:
@@ -127,6 +168,7 @@ def ask(db: Session, question: str, context: str | None = None, mode: str = "cha
     if not _has_basis(hits):
         log(logger, "rag_no_basis", mode=mode, hits=len(hits))
         return Answer(NO_BASIS, [], suggest_lawyer=True, grounded=False, source="refused")
+    hits = _with_siblings(db, hits)
     passages, tag = _passages(hits)
     task = {
         "chat": "Trả lời câu hỏi của người dùng.",
@@ -168,9 +210,18 @@ def ask(db: Session, question: str, context: str | None = None, mode: str = "cha
         h = tag.get(m.group(1))
         return f"[{order[h.unit.id]}]" if h and h.unit.id in order else ""
 
-    text = re.sub(r"\[(U\d+)\]", repl, str(d.get("answer", ""))).strip()
-    fu = [sanitize(x, 200) for x in (d.get("follow_ups") or [])][:3]
+    text = clean_out(re.sub(r"\[(U\d+)\]", repl, str(d.get("answer", ""))).strip())
+    fu = [clean_out(sanitize(x, 200)) for x in (d.get("follow_ups") or [])][:3]
     return Answer(text, cites, fu, bool(d.get("need_lawyer")), True, "rag")
+
+
+SECTION_LABELS = {
+    "doi_tuong": "Đối tượng",
+    "quyen_nghia_vu": "Quyền và nghĩa vụ",
+    "thoi_han": "Thời hạn",
+    "chi_phi": "Chi phí",
+    "cham_dut": "Điều kiện chấm dứt",
+}
 
 
 def summarize_text(db: Session, text: str) -> dict:
@@ -178,9 +229,12 @@ def summarize_text(db: Session, text: str) -> dict:
     body = (text or "").strip()
     chunks = [body[i : i + 6000] for i in range(0, min(len(body), 24000), 6000)] or [""]
     llm = get_llm()
+    # Mỗi mục là một khoá riêng (trước đây dùng một danh sách có nhãn mẫu "A|B|C", mô hình chép nguyên nhãn đó).
     schema = (
-        '{"kind": "loại văn bản", "sections": [{"label": "Đối tượng|Quyền và nghĩa vụ|Thời hạn|Chi phí|Điều kiện chấm dứt", "value": "tóm tắt"}], '
-        '"flags": [{"clause": "trích ngắn điều khoản trong văn bản", "level": "Cao|Trung bình|Thấp", "note": "vì sao cần chú ý"}]}'
+        '{"kind": "loại văn bản", "sections": {"doi_tuong": "các bên, đối tượng của văn bản", "quyen_nghia_vu": "quyền và nghĩa vụ chính", '
+        '"thoi_han": "thời hạn, mốc ngày", "chi_phi": "giá, phí, tiền phạt", "cham_dut": "điều kiện chấm dứt, gia hạn"}, '
+        '"flags": [{"clause": "trích ngắn điều khoản trong văn bản", "level": "Cao hoặc Trung bình hoặc Thấp", "note": "vì sao cần chú ý"}]}. '
+        'Mục nào văn bản không nói đến thì ghi "Không đề cập".'
     )
     partial = []
     for ch in chunks:
@@ -190,16 +244,23 @@ def summarize_text(db: Session, text: str) -> dict:
             max_tokens=1400,
         )
         partial.append(res.data)
-    kind = next((p.get("kind") for p in partial if p.get("kind")), "Văn bản chưa xác định loại")
+    kind = clean_out(next((p.get("kind") for p in partial if p.get("kind")), "Văn bản chưa xác định loại"))
     sections: dict[str, str] = {}
     for p in partial:
-        for s in p.get("sections", []) or []:
-            if isinstance(s, dict) and s.get("label"):
-                sections[s["label"]] = (sections.get(s["label"], "") + " " + str(s.get("value", ""))).strip()
+        raw = p.get("sections") or {}
+        items = raw.items() if isinstance(raw, dict) else ((s.get("label"), s.get("value")) for s in raw if isinstance(s, dict))
+        for key, val in items:
+            label = SECTION_LABELS.get(str(key), str(key or "").strip())
+            val = clean_out(val).strip()
+            if not label or not val or (val == "Không đề cập" and label in sections):
+                continue
+            prev = sections.get(label, "")
+            sections[label] = val if not prev or prev == "Không đề cập" else f"{prev} {val}"
     flags = [f for p in partial for f in (p.get("flags") or []) if isinstance(f, dict)][:8]
     for f in flags:
         hits = search(db, str(f.get("clause", "")) + " " + str(f.get("note", "")), k=3)
         f["citations"] = [_cite(h).__dict__ for h in hits[:2]] if _has_basis(hits) else []
+        f["clause"], f["note"] = clean_out(f.get("clause")), clean_out(f.get("note"))
         if f.get("level") not in ("Cao", "Trung bình", "Thấp"):
             f["level"] = "Trung bình"
     return {"kind": kind, "sections": [{"label": k, "value": v} for k, v in sections.items()], "flags": flags}

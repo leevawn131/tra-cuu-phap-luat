@@ -10,8 +10,21 @@ export type ServerUser = { id: number; name: string; email: string; role: "user"
 
 export class AuthError extends Error {}
 
+/** fetch có giới hạn thời gian chờ: máy chủ không tới được (sai IP, khác Wi-Fi) thì báo lỗi thay vì quay vòng mãi. */
+export async function fetchT(url: string, init: RequestInit = {}, ms = 30000): Promise<Response> {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), ms);
+  try {
+    return await fetch(url, { ...init, signal: ctrl.signal });
+  } catch {
+    throw new Error("Không kết nối được máy chủ. Hãy kiểm tra mạng hoặc địa chỉ máy chủ.");
+  } finally {
+    clearTimeout(t);
+  }
+}
+
 async function post<T>(path: string, body: unknown, token?: string | null): Promise<T> {
-  const res = await fetch(`${API_URL}${path}`, {
+  const res = await fetchT(`${API_URL}${path}`, {
     method: "POST",
     headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
     body: JSON.stringify(body),
@@ -47,11 +60,11 @@ export const forgotPassword = (email: string) => post<void>("/auth/forgot-passwo
 export async function authed<T>(path: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
   const call = async () => {
     const token = await SecureStore.getItemAsync(ACCESS);
-    return fetch(`${API_URL}${path}`, {
+    return fetchT(`${API_URL}${path}`, {
       method: init.method ?? (init.body ? "POST" : "GET"),
       headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
       body: init.body ? JSON.stringify(init.body) : undefined,
-    });
+    }, 120000); // AI có thể mất vài chục giây
   };
   let res = await call();
   if (res.status === 401) {

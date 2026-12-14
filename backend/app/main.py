@@ -20,6 +20,13 @@ from app.seed import seed_catalog, seed_demo_accounts
 async def lifespan(_: FastAPI):
     setup_logging()
     s = get_settings()
+    if len(s.SECRET_KEY) < 32 and not s.DEMO_MODE:
+        import logging
+
+        logging.getLogger("vnelaw.security").warning(
+            "SECRET_KEY quá ngắn (dưới 32 ký tự): token đăng nhập có thể bị giả mạo. "
+            'Tạo khoá mới bằng: python -c "import secrets; print(secrets.token_hex(32))"'
+        )
     if not s.is_postgres:  # chế độ demo SQLite: tự tạo bảng. PostgreSQL dùng Alembic.
         Base.metadata.create_all(engine)
     with SessionLocal() as db:
@@ -48,6 +55,7 @@ app.add_middleware(RequestLogMiddleware)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=get_settings().cors_origins,
+    allow_origin_regex=get_settings().CORS_ORIGIN_REGEX or None,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

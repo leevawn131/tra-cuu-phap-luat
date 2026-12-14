@@ -101,7 +101,9 @@ def list_documents(
         if not hit(" ".join([d["title"], d["number"], d["field"], d["summary"]]), q):
             continue
         out.append(d)
-    return sorted(out, key=lambda d: (d["sample"], -int((d["effectiveDate"] or "0").replace("-", ""))))
+    # Văn bản thật trước dữ liệu minh hoạ; có từ khoá thì văn bản khớp ở tiêu đề lên trước; sau đó mới đến ngày hiệu lực.
+    in_title = (lambda d: 0 if norm(q.strip()) in norm(d["title"]) else 1) if q else (lambda d: 0)
+    return sorted(out, key=lambda d: (d["sample"], in_title(d), -int((d["effectiveDate"] or "0").replace("-", ""))))
 
 
 @router.get("/documents/{doc_id}")

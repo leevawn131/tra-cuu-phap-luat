@@ -3,14 +3,16 @@
 Không có LLM thì dùng quy tắc (chế độ dự phòng), đánh dấu mọi trường để người dùng kiểm tra.
 """
 
+import logging
 import re
 from datetime import date, timedelta
 
 from pydantic import BaseModel, Field, ValidationError
 
 from app.ai.llm import LLMUnavailable, get_llm
-from app.ai.rag import SYSTEM, sanitize
+from app.ai.rag import SYSTEM, clean_out, sanitize
 
+logger = logging.getLogger("vnelaw.extract")
 CHUNK = 7000
 LOW = 0.7  # dưới ngưỡng này thì đánh dấu "Cần kiểm tra"
 
@@ -57,6 +59,37 @@ def _valid_date(s: str | None) -> str | None:
         return None
 
 
+def _num(x, default: float = 0.5) -> float:
+    try:
+        return min(1.0, max(0.0, float(x)))
+    except (TypeError, ValueError):
+        return default
+
+
+def _coerce(data: dict) -> dict:
+    """Nắn các biến thể mô hình hay trả (giá trị là số, confidence dạng chuỗi, mốc thiếu ngày) để một trường lệch không làm hỏng cả kết quả."""
+    out: dict = {}
+    for k in ("name", "kind", "parties", "start_date", "end_date", "renew_note"):
+        v = data.get(k)
+        if isinstance(v, dict):
+            val = v.get("value")
+            out[k] = {"value": None if val in (None, "", "null") else str(val), "confidence": _num(v.get("confidence"), 0.5)}
+        elif v not in (None, "", "null"):
+            out[k] = {"value": str(v), "confidence": 0.5}
+    out["milestones"] = [
+        {
+            "label": str(m.get("label") or "Mốc"),
+            "date": m["date"],
+            "kind": str(m.get("kind") or "payment"),
+            "confidence": _num(m.get("confidence")),
+        }
+        for m in data.get("milestones") or []
+        if isinstance(m, dict) and isinstance(m.get("date"), str)
+    ]
+    out["key_clauses"] = [str(x) for x in data.get("key_clauses") or [] if x]
+    return out
+
+
 def _merge(parts: list[ExtractOut]) -> ExtractOut:
     out = ExtractOut()
     for f in ("name", "kind", "parties", "start_date", "end_date", "renew_note"):
@@ -77,8 +110,13 @@ def split_clauses(text: str) -> list[dict]:
     """Tách nội dung hợp đồng thành các điều (dòng bắt đầu bằng 'Điều N') để dùng cho bôi đen hỏi."""
     clauses, cur = [], None
     for line in [ln.strip() for ln in text.splitlines() if ln.strip()]:
-        if re.match(r"^Điều\s+\d+", line, re.I):
-            cur = {"id": f"d{len(clauses) + 1}", "title": line[:120], "text": "", "tags": []}
+        m = re.match(r"^(Điều\s+\d+[a-z]?)\s*[.:\-–]?\s*(.*)$", line, re.I)
+        if m:
+            rest = m.group(2).strip()
+            # "Điều 1. Đối tượng của hợp đồng" là tiêu đề; "Điều 1. Thời hạn thuê từ ngày 01/01/2027..." là nội dung
+            is_heading = rest and len(rest) <= 60 and not re.search(r"\d", rest) and not rest.endswith((".", ";"))
+            title, body = (line[:120], "") if not rest or is_heading else (m.group(1), rest)
+            cur = {"id": f"d{len(clauses) + 1}", "title": title, "text": body, "tags": []}
             clauses.append(cur)
         elif cur:
             cur["text"] = f"{cur['text']} {line}".strip()
@@ -102,15 +140,22 @@ def extract_contract(text: str, file_name: str = "Hợp đồng") -> dict:
                 max_tokens=1200,
             )
             try:
-                parts.append(ExtractOut.model_validate(res.data))
-            except ValidationError:
+                parts.append(ExtractOut.model_validate(_coerce(res.data if isinstance(res.data, dict) else {})))
+            except ValidationError as exc:
+                logger.warning("extract_invalid", extra={"errors": len(exc.errors())})
                 continue
         if not parts:
             raise LLMUnavailable("Không trích xuất được")
         ex, source = _merge(parts), "llm"
-    except LLMUnavailable:
+    except LLMUnavailable as exc:
+        logger.warning("extract_fallback_rules", extra={"reason": str(exc)[:120]})
         ex, source = rule_extract(body), "rules"
 
+    for f in (ex.name, ex.kind, ex.parties, ex.renew_note):
+        f.value = clean_out(f.value) if f.value else f.value
+    ex.key_clauses = [clean_out(k) for k in ex.key_clauses]
+    for m in ex.milestones:
+        m.label = clean_out(m.label)
     today = date.today().isoformat()
     start = _valid_date(ex.start_date.value) or today
     end = _valid_date(ex.end_date.value) or (date.fromisoformat(start) + timedelta(days=365)).isoformat()

@@ -97,3 +97,43 @@ def test_llm_retries_then_falls_back_on_disconnect(monkeypatch):
         raise AssertionError("phải báo LLMUnavailable")
     except llm.LLMUnavailable as exc:
         assert exc.overloaded and len(calls) == 3
+
+
+def test_query_expansion_maps_everyday_words_to_legal_terms():
+    from app.legal.search import expand
+
+    assert "nghi hang nam" in expand("Tôi được nghỉ phép năm mấy ngày?")
+    assert "don phuong cham dut" in expand("Muốn nghỉ việc phải báo trước bao lâu?")
+    assert expand("Giá thuê tài sản do ai quyết định?") == "Giá thuê tài sản do ai quyết định?"
+
+
+def test_clean_out_replaces_characters_fonts_cannot_show():
+    assert rag.clean_out("từ 12‑36 tháng nay") == "từ 12-36 tháng nay"
+
+
+def test_summary_sections_use_fixed_labels(monkeypatch):
+    class SumLLM:
+        name = "fake"
+
+        def complete_json(self, system, user, max_tokens=1200, temperature=0.1):
+            data = {
+                "kind": "Hợp đồng dịch vụ",
+                "sections": {"doi_tuong": "Bên A và Bên B", "chi_phi": "20 triệu", "thoi_han": "Không đề cập"},
+                "flags": [],
+            }
+            return LLMResult(data, "fake", 1, 1)
+
+    monkeypatch.setattr(rag, "get_llm", lambda: SumLLM())
+    out = rag.summarize_text(SessionLocal(), "Hợp đồng dịch vụ thiết kế")
+    labels = [s["label"] for s in out["sections"]]
+    assert labels == ["Đối tượng", "Chi phí", "Thời hạn"]
+
+
+def test_split_clauses_keeps_body_when_on_same_line_as_article_number():
+    from app.contracts.extractor import split_clauses
+
+    out = split_clauses(
+        "HỢP ĐỒNG\nĐiều 1. Thời hạn thuê từ ngày 01/01/2027 đến ngày 31/12/2027.\nĐiều 2. Đặt cọc\nBên B đặt cọc 10.000.000 đồng."
+    )
+    assert out[0]["title"] == "Điều 1" and out[0]["text"].startswith("Thời hạn thuê")
+    assert out[1]["title"] == "Điều 2. Đặt cọc" and "10.000.000" in out[1]["text"]

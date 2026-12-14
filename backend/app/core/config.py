@@ -24,6 +24,9 @@ class Settings(BaseSettings):
     CONTRACT_ENCRYPTION_KEYS: str = ""
 
     CORS_ORIGINS: str = "http://localhost:5173,http://localhost:5199,http://localhost:8081,http://localhost:19006"
+    # Khi chạy trên máy: cho phép mọi cổng của localhost, 127.0.0.1 và IP mạng LAN (Vite đổi cổng, điện thoại cùng Wi-Fi).
+    # Khi triển khai thật: đặt CORS_ORIGIN_REGEX= (rỗng) và chỉ ghi tên miền vào CORS_ORIGINS.
+    CORS_ORIGIN_REGEX: str = r"^https?://(localhost|127\.0\.0\.1|192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3})(:\d+)?$"
     APP_BASE_URL: str = "http://localhost:5173"  # đường dẫn web dùng trong email
 
     # LLM (Groq, API tương thích OpenAI). Tên mô hình đặt trong .env, chọn từ GET /models.

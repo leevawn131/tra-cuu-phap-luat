@@ -1,6 +1,6 @@
 // AI thật cho mobile (hỏi đáp RAG, tóm tắt, đọc tệp). Chế độ demo hoặc lỗi mạng thì dùng dữ liệu mẫu, có đánh dấu "sample".
 import { API_URL } from "./index";
-import { AuthError, DEMO, accessToken, authed } from "./auth";
+import { AuthError, DEMO, accessToken, authed, fetchT } from "./auth";
 import { cannedAnswer } from "../shared/data/chat";
 import type { Canned } from "../shared/data/chat";
 import { summarize as localSummarize } from "../shared/lib/summarize";
@@ -73,7 +73,7 @@ export async function uploadFile(uri: string, name: string, mimeType: string): P
   const form = new FormData();
   form.append("file", { uri, name, type: mimeType } as unknown as Blob);
   const token = await accessToken();
-  const res = await fetch(`${API_URL}/contracts/upload`, { method: "POST", headers: token ? { Authorization: `Bearer ${token}` } : {}, body: form });
+  const res = await fetchT(`${API_URL}/contracts/upload`, { method: "POST", headers: token ? { Authorization: `Bearer ${token}` } : {}, body: form }, 180000);
   if (!res.ok) throw new AuthError(((await res.json().catch(() => ({}))) as { detail?: string }).detail ?? "Không đọc được tệp.");
   return (await res.json()) as { text: string; ocrUsed: boolean };
 }

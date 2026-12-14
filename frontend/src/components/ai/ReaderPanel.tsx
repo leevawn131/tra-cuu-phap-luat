@@ -96,8 +96,9 @@ export default function ReaderPanel({ initialContractId, focusClause }: { initia
           <h2 style={{ marginTop: 0 }}>{contract.name}</h2>
           {contract.clauses.map((c) => (
             <section key={c.id} data-clause={c.id} className={`clause ${related.has(c.id) ? "is-related" : ""} ${answer?.clauseId === c.id || (!answer && focusClause === c.id) ? "is-focus" : ""}`}>
-              <h3>{c.title}</h3>
-              <p>{c.text}</p>
+              {/* Hợp đồng lưu trước đây có thể dồn cả nội dung vào tiêu đề ("Điều 1. Thời hạn từ ngày..."): tách ra để vẫn bôi đen được */}
+              <h3>{c.text ? c.title : (c.title.match(/^Điều\s+\d+[a-z]?/i)?.[0] ?? c.title)}</h3>
+              <p>{c.text || c.title.replace(/^Điều\s+\d+[a-z]?\s*[.:]?\s*/i, "")}</p>
             </section>
           ))}
         </div>

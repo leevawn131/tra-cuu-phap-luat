@@ -179,6 +179,9 @@ def update_search_index(db: Session, doc_id: str) -> None:
         ),
         {"d": doc_id},
     )
+    from app.legal.search import reset_stats
+
+    reset_stats()
 
 
 def quality_report(reports: list[DocReport]) -> str:

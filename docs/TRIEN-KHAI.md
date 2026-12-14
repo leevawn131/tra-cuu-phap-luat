@@ -5,7 +5,7 @@
 - Cài Docker và Docker Compose. Trỏ tên miền (ví dụ vnelaw.com.vn) về IP máy chủ, mở cổng 80 và 443.
 
 ## 2. Biến môi trường
-- `backend/.env`: sao chép từ `backend/.env.example`, điền `SECRET_KEY` (chuỗi ngẫu nhiên dài), `CONTRACT_ENCRYPTION_KEYS`, `GROQ_API_KEY`, `GROQ_MODEL`, SMTP thật, `APP_BASE_URL=https://<tên miền>`, `CORS_ORIGINS=https://<tên miền>`.
+- `backend/.env`: sao chép từ `backend/.env.example`, điền `SECRET_KEY` (chuỗi ngẫu nhiên dài), `CONTRACT_ENCRYPTION_KEYS`, `GROQ_API_KEY`, `GROQ_MODEL`, SMTP thật, `APP_BASE_URL=https://<tên miền>`, `CORS_ORIGINS=https://<tên miền>`, `CORS_ORIGIN_REGEX=` (để rỗng, tắt chế độ cho phép mọi cổng localhost/LAN dùng khi phát triển).
 - `.env` ở thư mục gốc: `DOMAIN=<tên miền>`, `POSTGRES_PASSWORD=<mật khẩu mạnh>`.
 - Không commit các file `.env`.
 
