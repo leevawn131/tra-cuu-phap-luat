@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import Icon from "../home/Icon";
+import Icon from "../ui/Icon";
 import { upcoming, infographics } from "../../data/newsroomData";
 
 function AiWidget() {

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import Icon from "../home/Icon";
+import Icon from "../ui/Icon";
 
 // Dữ liệu minh họa, không phải kết quả AI thật
 export default function AuditPreview() {

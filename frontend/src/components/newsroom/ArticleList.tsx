@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import Icon from "../home/Icon";
+import Icon from "../ui/Icon";
 import type { Article } from "../../data/newsroomData";
 
 export default function ArticleList({ items }: { items: Article[] }) {

@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import Icon from "../home/Icon";
+import Icon from "../ui/Icon";
 
 export default function NewsletterBox() {
   const [email, setEmail] = useState("");

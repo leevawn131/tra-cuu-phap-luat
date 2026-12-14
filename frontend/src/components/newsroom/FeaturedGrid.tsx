@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import Icon from "../home/Icon";
+import Icon from "../ui/Icon";
 import { lead, highlights } from "../../data/newsroomData";
 
 export default function FeaturedGrid() {

@@ -1,4 +1,4 @@
-.material-symbols-outlined { font-size: 20px; vertical-align: middle; line-height: 1; }
+.material-symbols-rounded { font-size: 20px; vertical-align: middle; line-height: 1; }
 .home-block { padding-top: 32px; }
 
 /* Hero */
@@ -41,7 +41,7 @@
 .service-card:hover { box-shadow: 0 8px 22px #0b4f4926; transform: translateY(-2px); }
 .service-top { display: flex; justify-content: space-between; align-items: flex-start; }
 .service-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px; background: var(--aqua-soft); color: var(--teal); }
-.service-icon .material-symbols-outlined { font-size: 28px; }
+.service-icon .material-symbols-rounded { font-size: 28px; }
 .service-arrow { color: var(--muted); }
 .service-card:hover .service-arrow { color: var(--teal); }
 .service-card h4 { margin: 14px 0 4px; font-size: 16px; }

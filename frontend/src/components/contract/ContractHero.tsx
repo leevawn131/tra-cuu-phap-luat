@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import Icon from "../home/Icon";
+import Icon from "../ui/Icon";
 
 const features = [
   { icon: "manage_search", text: "Rà soát điều khoản trọng yếu" },

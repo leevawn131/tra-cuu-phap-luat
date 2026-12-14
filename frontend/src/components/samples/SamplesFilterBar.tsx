@@ -1,4 +1,4 @@
-import Icon from "../home/Icon";
+import Icon from "../ui/Icon";
 import { sampleCategories } from "../../data/samplesData";
 
 export type Format = "all" | "docx" | "pdf";

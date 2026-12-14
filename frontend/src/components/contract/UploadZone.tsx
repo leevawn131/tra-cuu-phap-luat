@@ -1,5 +1,5 @@
 import { useState, type DragEvent, type ChangeEvent } from "react";
-import Icon from "../home/Icon";
+import Icon from "../ui/Icon";
 
 const MAX_MB = 25;
 const ALLOWED = [".pdf", ".doc", ".docx", ".png", ".jpg", ".jpeg"];

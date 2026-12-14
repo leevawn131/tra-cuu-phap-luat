@@ -1,5 +1,5 @@
 import { useState } from "react";
-import Icon from "../home/Icon";
+import Icon from "../ui/Icon";
 import { media } from "../../data/newsroomData";
 
 export default function MultimediaSection() {

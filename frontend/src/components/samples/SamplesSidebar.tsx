@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import Icon from "../home/Icon";
+import Icon from "../ui/Icon";
 import { sampleCategories, samples } from "../../data/samplesData";
 
 type Props = { category: string; onCategory: (v: string) => void };

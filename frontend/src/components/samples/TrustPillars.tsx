@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import Icon from "../home/Icon";
+import Icon from "../ui/Icon";
 import { trust } from "../../data/samplesData";
 
 export default function TrustPillars() {

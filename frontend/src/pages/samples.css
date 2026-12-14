@@ -8,7 +8,7 @@
 .s-fields { display: flex; flex-wrap: wrap; gap: 10px; }
 .s-field { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 10px; background: #f0f3ff; }
 .s-field.grow { flex: 1; min-width: 260px; }
-.s-field .material-symbols-outlined { color: var(--teal); }
+.s-field .material-symbols-rounded { color: var(--teal); }
 .s-field input, .s-field select { border: 0; background: transparent; font: 14px inherit; font-family: inherit; color: var(--ink); width: 100%; }
 .s-field input:focus-visible, .s-field select:focus-visible { outline: none; }
 .s-field:focus-within { outline: 3px solid var(--teal); }
@@ -32,7 +32,7 @@
 .s-side li button.active { background: var(--aqua-soft); color: var(--teal); font-weight: 600; }
 .s-side li em { font-style: normal; padding: 0 8px; border-radius: 999px; font-size: 12px; background: #e7eeff; }
 .s-note { display: flex; gap: 6px; margin: 0; padding: 10px; border-radius: 10px; background: #f0f3ff; font-size: 12px; color: var(--muted); }
-.s-note .material-symbols-outlined { color: var(--teal); font-size: 16px; }
+.s-note .material-symbols-rounded { color: var(--teal); font-size: 16px; }
 .s-promo { padding: 18px; border-radius: 14px; color: #fff; background: linear-gradient(135deg, #006b5f, #006876); }
 .s-promo strong { display: flex; align-items: center; gap: 6px; }
 .s-promo p { margin: 8px 0 12px; font-size: 13px; opacity: .92; }
@@ -50,7 +50,7 @@
 .s-card p { margin: 0; font-size: 14px; color: var(--muted); }
 .s-highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; padding: 12px; border-radius: 10px; background: #f0f3ff; font-size: 13px; }
 .s-highlights li { display: flex; align-items: center; gap: 6px; }
-.s-highlights .material-symbols-outlined { color: var(--teal); font-size: 18px; }
+.s-highlights .material-symbols-rounded { color: var(--teal); font-size: 18px; }
 .s-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
 .s-actions a, .s-actions button { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border: 0; border-radius: 8px; font: 600 14px inherit; font-family: inherit; cursor: pointer; }
 .s-soft { background: #f0f3ff; color: var(--teal); }

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import Icon from "./Icon";
+import Icon from "../ui/Icon";
 import { latestNews } from "../../data/news";
 
 export default function HomeNews() {

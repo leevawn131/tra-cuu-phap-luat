@@ -1,3 +1,4 @@
+import Icon from "./ui/Icon";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { navItems, type NavItem } from "../data/navItems";
@@ -8,7 +9,7 @@ export default function NavBar() {
   const [open, setOpen] = useState(false); // menu 3 gạch (mobile)
   const [expanded, setExpanded] = useState<string | null>(null);
   const [drop, setDrop] = useState<DropPos>(null); // dropdown trên desktop
-  const timer = useRef<number>();
+  const timer = useRef<number | undefined>(undefined);
   const { pathname } = useLocation();
 
   const isActive = (href: string) =>
@@ -53,7 +54,7 @@ export default function NavBar() {
                 aria-expanded={drop?.label === item.label}
                 onFocus={(e) => show(item, e.currentTarget.parentElement as HTMLElement)}>
                 {item.label}
-                {item.children && <span className="caret" aria-hidden="true">▾</span>}
+                {item.children && <Icon name="expand_more" size={18} className="caret" />}
               </Link>
             </li>
           ))}
@@ -61,7 +62,7 @@ export default function NavBar() {
 
         {/* App/mobile: nút 3 gạch */}
         <button className="burger" aria-expanded={open} aria-label="Mở menu" onClick={() => setOpen(!open)}>
-          <span /><span /><span />
+          <Icon name={open ? "close" : "menu"} />
           <b>Menu</b>
         </button>
       </div>
@@ -84,7 +85,7 @@ export default function NavBar() {
                 <>
                   <button className="m-parent" aria-expanded={expanded === item.label}
                     onClick={() => setExpanded(expanded === item.label ? null : item.label)}>
-                    {item.label}<span aria-hidden="true">{expanded === item.label ? "▴" : "▾"}</span>
+                    {item.label}<Icon name={expanded === item.label ? "expand_less" : "expand_more"} />
                   </button>
                   {expanded === item.label && (
                     <ul className="m-children">

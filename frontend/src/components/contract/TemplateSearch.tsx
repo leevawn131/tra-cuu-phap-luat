@@ -1,4 +1,4 @@
-import Icon from "../home/Icon";
+import Icon from "../ui/Icon";
 import { categories } from "../../data/contractData";
 
 type Props = { query: string; onQuery: (q: string) => void; category: string; onCategory: (c: string) => void };

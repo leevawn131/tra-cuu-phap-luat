@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import Icon from "./Icon";
+import Icon from "../ui/Icon";
 import type { Service } from "../../data/homeData";
 
 export default function ServiceCard({ s }: { s: Service }) {

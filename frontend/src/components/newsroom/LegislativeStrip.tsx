@@ -1,4 +1,4 @@
-import Icon from "../home/Icon";
+import Icon from "../ui/Icon";
 import { timeline } from "../../data/newsroomData";
 
 export default function LegislativeStrip() {

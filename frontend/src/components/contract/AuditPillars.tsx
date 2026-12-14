@@ -1,4 +1,4 @@
-import Icon from "../home/Icon";
+import Icon from "../ui/Icon";
 import { pillars } from "../../data/contractData";
 
 export default function AuditPillars() {

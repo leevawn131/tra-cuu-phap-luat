@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import Icon from "../home/Icon";
+import Icon from "../ui/Icon";
 import type { Sample } from "../../data/samplesData";
 
 export default function SampleCard({ s }: { s: Sample }) {
