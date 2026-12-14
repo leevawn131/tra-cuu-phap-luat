@@ -60,9 +60,9 @@ export default function AppProvider({ children }: { children: ReactNode }) {
       login: (user) => patch({ user }),
       logout: () => patch({ user: null }),
       subscribe: (planId, term) => patch({ planId, planExpires: addDays(todayISO(), term === "year" ? 365 : 30) }),
-      startTrial: () => {
+      startTrial: (extraDays = 0) => {
         if (d.trialUsed) return false;
-        patch({ planId: "premium", planExpires: addDays(todayISO(), TRIAL_DAYS), trialUsed: true });
+        patch({ planId: "premium", planExpires: addDays(todayISO(), TRIAL_DAYS + extraDays), trialUsed: true });
         return true;
       },
       consumeQuestion: () => {

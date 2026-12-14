@@ -3,9 +3,11 @@ import { Link, useLocation } from "react-router-dom";
 import Icon from "./ui/Icon";
 import Logo from "./Logo";
 import { navItems } from "../data/navItems";
+import { useApp } from "../state/context";
 
 export default function NavBar() {
   const { pathname } = useLocation();
+  const { user } = useApp();
   const [drawer, setDrawer] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null); // dropdown desktop
   const [expanded, setExpanded] = useState<string | null>(null); // mục mở trong ngăn kéo
@@ -121,7 +123,7 @@ export default function NavBar() {
               ))}
             </ul>
             <div className="drawer-foot">
-              <Link className="ui-btn ui-btn--primary" to="/dang-nhap"><Icon name="account_circle" size={20} /> Đăng nhập</Link>
+              <Link className="ui-btn ui-btn--primary" to={user ? "/tai-khoan" : "/dang-nhap"}><Icon name="account_circle" size={20} /> {user ? "Tài khoản" : "Đăng nhập"}</Link>
               <Link className="ui-btn ui-btn--secondary" to="/bang-gia">Bảng giá</Link>
             </div>
           </div>

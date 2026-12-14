@@ -8,8 +8,8 @@ Nhánh: `vanduc`. Chưa push. Đọc file này đầu phiên mới và làm ti�
 - [x] A4. Hợp đồng của tôi (F4) và Thông báo (F5)
 - [x] A5. Hỗ trợ pháp lý (F6, F12)
 - [x] A6. Tiện ích (F10)
-- [ ] A7. Bảng giá, đăng nhập, đăng ký, tài khoản, thanh toán mô phỏng, giới thiệu
-- [ ] A8. Rà soát toàn bộ, rút gọn font icon, thử 5 kích thước
+- [x] A7. Bảng giá, đăng nhập, đăng ký, tài khoản, thanh toán mô phỏng, giới thiệu
+- [x] A8. Rà soát toàn bộ, rút gọn font icon, thử 5 kích thước
 
 ## Giai đoạn B. Backend (backend/)
 - [ ] B1. FastAPI + SQLite + Alembic, model, seed
@@ -29,4 +29,16 @@ Nhánh: `vanduc`. Chưa push. Đọc file này đầu phiên mới và làm ti�
 - [ ] Báo cáo cuối
 
 ## Quyết định tự chọn
-(ghi ở đây khi gặp chỗ mơ hồ)
+- Tra cứu hợp đồng (`/hop-dong`) là tra cứu loại hợp đồng và điều khoản thường gặp (kho mẫu), kèm lối tắt sang tóm tắt và bôi đen hỏi. Soạn hợp đồng nằm ở `/hop-dong-mau` (F7).
+- Chi tiết văn bản ở `/van-ban/xem/:id` (tránh trùng với `/van-ban/luat`...). `/ho-tro` chuyển sang `/ho-tro/luat-su`.
+- Luật và bộ luật thật chỉ nêu tên, số hiệu, ngày hiệu lực (chắc chắn); nghị định, thông tư, nghị quyết là dữ liệu minh hoạ có nhãn và số hiệu dạng 00/0000. Căn cứ trong câu trả lời mẫu chỉ nêu Điều khoản đã biết chắc (BLDS 2015 Điều 117, 328, 385, 472; BLLĐ 2019 Điều 24, 25, 34, 35), không trích nguyên văn.
+- Mức phạt giao thông và phạt nguội không bịa số: kết quả ghi "[chưa có dữ liệu thật]". Tính thời hiệu chỉ cộng khoảng thời gian người dùng nhập.
+- Người dùng chưa đăng nhập vẫn dùng gói Free; trang cần tài khoản (thanh toán, tài khoản) mời đăng nhập. Đăng nhập là mô phỏng: email chưa đăng ký sẽ được tạo tạm với vai trò Người dùng.
+- Dùng thử Premium 7 ngày chọn sẵn khi đăng ký (có thể bỏ chọn); mã giới thiệu từ 4 ký tự trở lên cộng thêm 7 ngày (mô phỏng, không kiểm tra mã).
+- Lượt hỏi: mỗi lần hỏi chat, tóm tắt, hoặc bôi đen hỏi đều trừ 1 lượt; xem "Điều khoản liên quan" không trừ. Lượt tính theo ngày, lưu trên trình duyệt.
+- F3 bôi đen: điều khoản liên quan xác định theo thẻ từ khoá của điều khoản. Lưu hợp đồng soạn từ mẫu và thêm hợp đồng mới đều là Premium.
+- Thêm hợp đồng (F4) không đọc tệp thật: tạo thông tin trích xuất mẫu, đánh dấu một số trường "Cần kiểm tra".
+- Hồ sơ luật sư tự duyệt sau 3 giây (mô phỏng), có nút "Làm mới trạng thái"; trang Dành cho luật sư chỉ mở cho tài khoản vai trò Luật sư.
+- Thẻ quảng cáo luật sư có nhãn "Quảng cáo" và xếp lên đầu danh sách; chatbot không đọc dữ liệu quảng cáo.
+- Font icon rút gọn bằng `npm run icons` (cần mạng); font Material Symbols còn 12 KB (trước 5,4 MB). Khi thêm icon mới hãy chạy lại lệnh này.
+- Trang Giới thiệu gom 3 mục (Về VNeLaw, Chính sách bảo mật, Tuyên bố) trong một trang có neo `#bao-mat`, `#tuyen-bo`.

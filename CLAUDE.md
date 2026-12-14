@@ -272,5 +272,5 @@ Luật sư bên ngoài (tư vấn pháp lý khi phát triển app); Nhân Hòa (
 ## 15. Việc cần làm sau (ghi nhận)
 
 - Cuối bước (b): rút gọn font Material Symbols Rounded (hiện khoảng 5,4 MB) chỉ còn các icon đang dùng.
-- Gỡ dần các biến màu tương thích cũ (`--aqua`, `--teal`...) trong `frontend/src/styles/tokens.css` và các màu cứng ở trang chưa làm lại (Contract, Samples, News: đợt 2).
+- Đã gỡ biến màu tương thích cũ trong tokens.css.
 - Giao diện của Quốc ở `origin/quoc` (các thư mục màn hình thiết kế) chỉ để tham khảo bố cục và nội dung; không copy màu, font, tên thương hiệu cũ hay code HTML.

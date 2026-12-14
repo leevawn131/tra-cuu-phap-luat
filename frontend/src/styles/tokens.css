@@ -17,6 +17,25 @@
   --c-muted: #55637a;
   --c-line: #d9e0ea;
 
+  --c-white: #ffffff;
+  --c-navy-600: #07407a;
+  --c-mint: #a8e8cf;
+  --c-on-dark: #dbe6f5;
+  --c-on-dark-2: #c8d6ea;
+  --c-line-2: #e3e9f1;
+  --c-warn-border: #f2d08a;
+  --c-info-bg: #e4eefb;
+  --c-mark: #fff6dc;
+  --c-overlay: rgba(2, 26, 60, 0.55);
+  --c-navy-a90: rgba(4, 38, 86, 0.9);
+  --c-navy-a82: rgba(4, 38, 86, 0.82);
+  --c-navy-a94: rgba(2, 26, 60, 0.94);
+  --c-glass-0: rgba(255, 255, 255, 0.08);
+  --c-glass-1: rgba(255, 255, 255, 0.14);
+  --c-glass-2: rgba(255, 255, 255, 0.18);
+  --c-glass-3: rgba(255, 255, 255, 0.26);
+  --c-glass-4: rgba(255, 255, 255, 0.35);
+
   /* Trạng thái */
   --c-info: #1d5fb8;
   --c-warn: #8a5300;
@@ -61,16 +80,6 @@
 
   /* Vùng bấm tối thiểu */
   --tap: 44px;
-
-  /* Tương thích code cũ, sẽ bỏ dần khi làm lại từng trang */
-  --aqua: var(--c-emerald);
-  --aqua-soft: var(--c-emerald-50);
-  --teal: var(--c-emerald-700);
-  --teal-dark: var(--c-navy);
-  --ink: var(--c-ink);
-  --muted: var(--c-muted);
-  --line: var(--c-line);
-  --radius: var(--r-md);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -85,8 +94,26 @@
   }
 }
 
-/* Material Symbols Rounded: kích thước và độ dày nhất quán */
+/* Material Symbols Rounded (bản rút gọn, tạo bằng npm run icons) */
+@font-face {
+  font-family: "Material Symbols Rounded";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("../assets/fonts/material-symbols-rounded-subset.woff2") format("woff2");
+}
 .material-symbols-rounded {
+  font-family: "Material Symbols Rounded";
+  font-weight: normal;
+  font-style: normal;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: "liga";
+  font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
   font-size: 24px;
   font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
   line-height: 1;

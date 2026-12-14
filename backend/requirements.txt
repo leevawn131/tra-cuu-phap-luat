@@ -7,3 +7,4 @@ alembic
 httpx
 black
 flake8
+pytest

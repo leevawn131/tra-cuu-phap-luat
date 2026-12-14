@@ -23,15 +23,24 @@ import TrafficFinePage from "./pages/TrafficFinePage";
 import PlateLookupPage from "./pages/PlateLookupPage";
 import DeadlineCalcPage from "./pages/DeadlineCalcPage";
 import DictionaryPage from "./pages/DictionaryPage";
+import PricingPage from "./pages/PricingPage";
+import LoginPage from "./pages/LoginPage";
+import RegisterPage from "./pages/RegisterPage";
+import AccountPage from "./pages/AccountPage";
+import PaymentPage from "./pages/PaymentPage";
+import AboutPage from "./pages/AboutPage";
 import NewsPage from "./pages/NewsPage";
 import NewsDetailPage from "./pages/NewsDetailPage";
-import ComingSoonPage from "./pages/ComingSoonPage";
+import NotFoundPage from "./pages/NotFoundPage";
 import "./styles.css";
 import "./styles/layout.css";
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [pathname, hash]);
   return null;
 }
 
@@ -69,9 +78,15 @@ export default function App() {
           <Route path="/tien-ich/muc-phat" element={<TrafficFinePage />} />
           <Route path="/tien-ich/thoi-hieu" element={<DeadlineCalcPage />} />
           <Route path="/tien-ich/tu-dien" element={<DictionaryPage />} />
+          <Route path="/bang-gia" element={<PricingPage />} />
+          <Route path="/dang-nhap" element={<LoginPage />} />
+          <Route path="/dang-ky" element={<RegisterPage />} />
+          <Route path="/tai-khoan" element={<AccountPage />} />
+          <Route path="/thanh-toan" element={<PaymentPage />} />
+          <Route path="/gioi-thieu" element={<AboutPage />} />
           <Route path="/tin-tuc" element={<NewsPage />} />
           <Route path="/tin-tuc/:id" element={<NewsDetailPage />} />
-          <Route path="*" element={<ComingSoonPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </div>
       <Footer />
