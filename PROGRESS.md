@@ -12,8 +12,8 @@ Nhánh: `vanduc`. Chưa push. Đọc file này đầu phiên mới và làm ti�
 - [x] A8. Rà soát toàn bộ, rút gọn font icon, thử 5 kích thước
 
 ## Giai đoạn B. Backend (backend/)
-- [ ] B1. FastAPI + SQLite + Alembic, model, seed
-- [ ] B2. Endpoint, test, README, chạy thử
+- [x] B1. FastAPI + SQLite + Alembic, model, seed
+- [x] B2. Endpoint, test, README, chạy thử
 - [ ] B3. Lớp client API ở frontend, nối trang, thử bật và tắt backend
 
 ## Giai đoạn C. Mobile (mobile/)

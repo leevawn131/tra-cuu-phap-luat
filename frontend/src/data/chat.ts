@@ -5,7 +5,7 @@ export const DISCLAIMER = "Thông tin chỉ mang tính tham khảo, không thay 
 export type Canned = { text: string; citations: Citation[]; followUps: string[]; suggestLawyer?: boolean };
 
 // Câu trả lời mẫu (minh hoạ). Chỉ dẫn chiếu tên văn bản và điều khoản chắc chắn; không trích nguyên văn.
-const topics: { keys: string[]; answer: Canned }[] = [
+export const chatTopics: { keys: string[]; answer: Canned }[] = [
   { keys: ["thuê nhà", "thuê", "đặt cọc", "cọc", "nhà trọ"], answer: {
     text: "Với hợp đồng thuê nhà, bạn nên đọc kỹ ba nhóm nội dung: thời hạn và điều kiện gia hạn, giá thuê cùng cách điều chỉnh, và việc đặt cọc (khi nào được hoàn, khi nào mất cọc). Các quy định chung về hợp đồng thuê tài sản và đặt cọc nằm trong Bộ luật Dân sự. Hãy ghi rõ mọi thỏa thuận vào hợp đồng để tránh tranh chấp sau này.",
     citations: [
@@ -45,7 +45,7 @@ const topics: { keys: string[]; answer: Canned }[] = [
     followUps: ["Tóm tắt giúp tôi một hợp đồng", "Điều khoản nào cần đặc biệt lưu ý?"] } },
 ];
 
-const fallback: Canned = {
+export const chatFallback: Canned = {
   text: "Mình chưa có đủ căn cứ để trả lời chính xác câu hỏi này trong chế độ mẫu. Bạn có thể nêu rõ hơn lĩnh vực (dân sự, lao động, đất đai...) hoặc tra cứu trực tiếp trong mục Văn bản pháp luật. Với vấn đề phức tạp, bạn nên hỏi luật sư.",
   citations: [{ docId: "blds-2015", label: "Bộ luật Dân sự 2015", note: "Văn bản nền tảng về quan hệ dân sự" }],
   followUps: ["Hợp đồng thuê nhà cần lưu ý gì?", "Quy định về thử việc"], suggestLawyer: true,
@@ -53,8 +53,8 @@ const fallback: Canned = {
 
 export function cannedAnswer(question: string): Canned {
   const q = question.toLowerCase();
-  const hit = topics.find((t) => t.keys.some((k) => q.includes(k)));
-  return hit ? hit.answer : fallback;
+  const hit = chatTopics.find((t) => t.keys.some((k) => q.includes(k)));
+  return hit ? hit.answer : chatFallback;
 }
 
 export const starterQuestions = [
