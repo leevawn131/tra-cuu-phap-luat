@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import HomePage from "./pages/HomePage";
@@ -13,6 +13,16 @@ import MyContractsPage from "./pages/MyContractsPage";
 import AddContractPage from "./pages/AddContractPage";
 import ContractDetailPage from "./pages/ContractDetailPage";
 import NotificationsPage from "./pages/NotificationsPage";
+import LawyersPage from "./pages/LawyersPage";
+import LawyerProfilePage from "./pages/LawyerProfilePage";
+import AskLawyerPage from "./pages/AskLawyerPage";
+import ConsultationsPage from "./pages/ConsultationsPage";
+import LawyerPortalPage from "./pages/LawyerPortalPage";
+import UtilitiesPage from "./pages/UtilitiesPage";
+import TrafficFinePage from "./pages/TrafficFinePage";
+import PlateLookupPage from "./pages/PlateLookupPage";
+import DeadlineCalcPage from "./pages/DeadlineCalcPage";
+import DictionaryPage from "./pages/DictionaryPage";
 import NewsPage from "./pages/NewsPage";
 import NewsDetailPage from "./pages/NewsDetailPage";
 import ComingSoonPage from "./pages/ComingSoonPage";
@@ -48,6 +58,17 @@ export default function App() {
           <Route path="/hop-dong-cua-toi/them" element={<AddContractPage />} />
           <Route path="/hop-dong-cua-toi/:id" element={<ContractDetailPage />} />
           <Route path="/thong-bao" element={<NotificationsPage />} />
+          <Route path="/ho-tro" element={<Navigate to="/ho-tro/luat-su" replace />} />
+          <Route path="/ho-tro/luat-su" element={<LawyersPage />} />
+          <Route path="/ho-tro/luat-su/:id" element={<LawyerProfilePage />} />
+          <Route path="/ho-tro/hoi-luat-su" element={<AskLawyerPage />} />
+          <Route path="/ho-tro/lich-tu-van" element={<ConsultationsPage />} />
+          <Route path="/ho-tro/danh-cho-luat-su" element={<LawyerPortalPage />} />
+          <Route path="/tien-ich" element={<UtilitiesPage />} />
+          <Route path="/tien-ich/phat-nguoi" element={<PlateLookupPage />} />
+          <Route path="/tien-ich/muc-phat" element={<TrafficFinePage />} />
+          <Route path="/tien-ich/thoi-hieu" element={<DeadlineCalcPage />} />
+          <Route path="/tien-ich/tu-dien" element={<DictionaryPage />} />
           <Route path="/tin-tuc" element={<NewsPage />} />
           <Route path="/tin-tuc/:id" element={<NewsDetailPage />} />
           <Route path="*" element={<ComingSoonPage />} />
