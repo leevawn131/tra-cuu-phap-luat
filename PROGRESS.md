@@ -24,9 +24,9 @@ Nhánh: `vanduc`. Chưa push. Đọc file này đầu phiên mới và làm ti�
 - [x] C5. Đăng nhập, tài khoản, thanh toán mô phỏng, lint và tsc
 
 ## Kết thúc
-- [ ] Tắt dev server của mình
-- [ ] Cập nhật CLAUDE.md theo thực tế
-- [ ] Báo cáo cuối
+- [x] Tắt dev server của mình (Vite 5199, Expo 8081, backend 8000)
+- [x] Cập nhật CLAUDE.md theo thực tế
+- [x] Báo cáo cuối
 
 ## Quyết định tự chọn
 - Tra cứu hợp đồng (`/hop-dong`) là tra cứu loại hợp đồng và điều khoản thường gặp (kho mẫu), kèm lối tắt sang tóm tắt và bôi đen hỏi. Soạn hợp đồng nằm ở `/hop-dong-mau` (F7).
