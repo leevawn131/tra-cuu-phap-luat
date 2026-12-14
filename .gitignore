@@ -1,0 +1,7 @@
+# Bỏ qua mọi file ở thư mục gốc (CLAUDE.md, PROGRESS.md, RUN.md, README.md, DATABASE.txt, logo, báo cáo .docx...)
+/*
+# Chỉ giữ lại 3 thư mục mã nguồn và chính file này
+!/.gitignore
+!/backend/
+!/frontend/
+!/mobile/
