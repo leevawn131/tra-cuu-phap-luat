@@ -6,6 +6,7 @@ import Button from "../ui/Button";
 import Icon from "../ui/Icon";
 import QuotaBar from "./QuotaBar";
 import { api } from "../../api";
+import { ApiError } from "../../api/client";
 import { uid } from "../../lib/format";
 import { starterQuestions } from "../../data/chat";
 import { useApp } from "../../state/context";
@@ -36,8 +37,10 @@ export default function ChatPanel({ initialQuestion }: { initialQuestion: string
       const m: ChatMessage = { id: uid("a"), role: "assistant", text: a.text, citations: a.citations, followUps: a.followUps, suggestLawyer: a.suggestLawyer };
       app.setChat((p) => [...p, m]);
       app.setLegalContext({ topic: q, summary: a.text.slice(0, 220) });
-    } catch {
-      setFailed(q);
+      if (a.quota) app.syncUsage(a.quota.limit - a.quota.left);
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 429) app.syncUsage(app.limit);
+      else setFailed(q);
     } finally {
       setBusy(false);
     }

@@ -8,6 +8,8 @@ export type Term = "month" | "year";
 export type Reminders = { d7: boolean; d1: boolean; email: boolean };
 export type LegalContext = { topic: string; summary: string };
 
+export type ServerPlan = { plan: PlanId; planExpires: string | null; trialUsed: boolean };
+
 export type AppData = {
   user: AppUser | null;
   planId: PlanId;
@@ -27,11 +29,12 @@ export type AppCtx = AppData & {
   plan: PlanId; // gói đang hiệu lực
   limit: number;
   questionsLeft: number;
-  login: (u: AppUser) => void;
+  login: (u: AppUser, server?: ServerPlan) => void;
   logout: () => void;
   subscribe: (plan: PlanId, term: Term) => void;
   startTrial: (extraDays?: number) => boolean;
   consumeQuestion: () => boolean;
+  syncUsage: (used: number) => void;
   addContract: (c: UserContract) => void;
   removeContract: (id: string) => void;
   markAlertRead: (id: string) => void;

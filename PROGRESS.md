@@ -14,7 +14,7 @@ Nhánh: `vanduc`. Chưa push. Đọc file này đầu phiên mới và làm ti�
 ## Giai đoạn B. Backend (backend/)
 - [x] B1. FastAPI + SQLite + Alembic, model, seed
 - [x] B2. Endpoint, test, README, chạy thử
-- [ ] B3. Lớp client API ở frontend, nối trang, thử bật và tắt backend
+- [x] B3. Lớp client API ở frontend, nối trang, thử bật và tắt backend
 
 ## Giai đoạn C. Mobile (mobile/)
 - [ ] C1. Khung Expo, theme, điều hướng (ngăn kéo + tab)
@@ -42,3 +42,10 @@ Nhánh: `vanduc`. Chưa push. Đọc file này đầu phiên mới và làm ti�
 - Thẻ quảng cáo luật sư có nhãn "Quảng cáo" và xếp lên đầu danh sách; chatbot không đọc dữ liệu quảng cáo.
 - Font icon rút gọn bằng `npm run icons` (cần mạng); font Material Symbols còn 12 KB (trước 5,4 MB). Khi thêm icon mới hãy chạy lại lệnh này.
 - Trang Giới thiệu gom 3 mục (Về VNeLaw, Chính sách bảo mật, Tuyên bố) trong một trang có neo `#bao-mat`, `#tuyen-bo`.
+
+### Quyết định tự chọn (backend)
+- Seed lấy từ cùng dữ liệu mẫu của web (xuất sang `backend/app/seed_data/*.json`), nên web và backend khớp nhau.
+- Số liệu gói ở backend (`app/core/plans.py`) trùng `frontend/src/config/plans.ts`; có test so khớp hai bên.
+- Khách chưa đăng nhập tính hạn mức theo header `X-Client-Id`; người dùng đã đăng nhập tính theo tài khoản.
+- Web: đọc dữ liệu qua API rồi tự quay về dữ liệu mẫu khi backend tắt. Ghi dữ liệu (hợp đồng, tư vấn, hồ sơ luật sư, gói) vẫn lưu cục bộ làm nguồn chính và đẩy lên API kiểu cố gắng hết sức khi đã đăng nhập bằng API. Chưa có đồng bộ hai chiều khi đăng nhập lại ở máy khác.
+- Phần gọi LLM thật (OpenAI, Claude) đã viết nhưng chưa thử vì không có khoá API.

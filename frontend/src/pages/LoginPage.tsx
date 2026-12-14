@@ -5,6 +5,8 @@ import Button from "../components/ui/Button";
 import TextField from "../components/ui/TextField";
 import Icon from "../components/ui/Icon";
 import { EMAIL_RE, loginAccount } from "../lib/auth";
+import { api } from "../api";
+import { ApiError } from "../api/client";
 import { useQueryParam } from "../hooks/useQueryParam";
 import { useApp } from "../state/context";
 
@@ -25,11 +27,18 @@ export default function LoginPage() {
     e.preventDefault(); setTouched(true); setErr("");
     if (eErr || pErr) return;
     setBusy(true);
-    setTimeout(() => {
-      const r = loginAccount(email, pw);
-      setBusy(false);
-      if (r.error || !r.user) setErr(r.error ?? "Không đăng nhập được."); else done(r.user);
-    }, 600);
+    void (async () => {
+      try {
+        const r = await api.login(email, pw);
+        if (r) { app.login({ name: r.user.name, email: r.user.email, role: r.user.role }, { plan: r.user.plan, planExpires: r.user.planExpires, trialUsed: r.user.trialUsed }); navigate(next || "/tai-khoan"); return; }
+        const l = loginAccount(email, pw); // backend tắt: đăng nhập mô phỏng cục bộ
+        if (l.error || !l.user) setErr(l.error ?? "Không đăng nhập được."); else done(l.user);
+      } catch (e) {
+        setErr(e instanceof ApiError ? e.message : "Không đăng nhập được.");
+      } finally {
+        setBusy(false);
+      }
+    })();
   };
 
   return (

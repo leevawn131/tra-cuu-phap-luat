@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useDataSource } from "../api/status";
 import logoSlogan from "../assets/VNeLaw_logo_slogan.png";
 
 const cols = [
@@ -8,6 +9,7 @@ const cols = [
 ];
 
 export default function Footer() {
+  const source = useDataSource();
   return (
     <footer className="footer">
       <div className="container footer-grid">
@@ -28,6 +30,7 @@ export default function Footer() {
       <div className="footer-bottom">
         <div className="container">
           <p>Thông tin chỉ mang tính tham khảo, không thay thế tư vấn của luật sư.</p>
+          {source !== "unknown" && <p>Nguồn dữ liệu: {source === "api" ? "máy chủ VNeLaw (backend đang bật)" : "dữ liệu mẫu có sẵn trong ứng dụng (backend chưa bật)"}.</p>}
           <p>© 2026 VNeLaw. Đồ án nhóm 03, môn Sáng tạo và khởi nghiệp, Đại học Vinh.</p>
         </div>
       </div>
