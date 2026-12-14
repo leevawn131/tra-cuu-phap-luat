@@ -13,3 +13,4 @@ export const daysUntil = (iso: string, from = todayISO()) =>
   Math.round((new Date(iso.slice(0, 10)).getTime() - new Date(from).getTime()) / 86400000);
 export const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").toLowerCase();
 export const matches = (hay: string, q: string) => norm(hay).includes(norm(q.trim()));
+export const uid = (p = "id") => `${p}-${Math.random().toString(36).slice(2, 8)}${Date.now().toString(36)}`;

@@ -13,7 +13,7 @@ import { api } from "../api";
 import { fillClause } from "../data/templates";
 import { canUse } from "../config/plans";
 import { useApp } from "../state/context";
-import { addDays, todayISO } from "../lib/format";
+import { addDays, todayISO, uid } from "../lib/format";
 import type { UserContract } from "../types";
 
 const steps = ["Điền thông tin", "Xem điều khoản", "Xem trước và lưu"];
@@ -45,7 +45,7 @@ export default function TemplateEditorPage() {
     const sign = values.signDate || todayISO();
     const months = Number(values.term) || 12;
     const c: UserContract = {
-      id: `hd-${Date.now()}`, name: `${t.name} (soạn từ mẫu)`, kind: t.name.replace("Hợp đồng ", ""),
+      id: uid("hd"), name: `${t.name} (soạn từ mẫu)`, kind: t.name.replace("Hợp đồng ", ""),
       parties: `Bên A: ${values.partyA || "chưa điền"} | Bên B: ${values.partyB || "chưa điền"}`,
       startDate: sign, endDate: addDays(sign, months * 30), renewNote: "Chưa thiết lập",
       milestones: [{ id: "m1", label: "Ngày ký", date: sign, kind: "start" }, { id: "m2", label: "Ngày hết hạn dự kiến", date: addDays(sign, months * 30), kind: "expire" }],

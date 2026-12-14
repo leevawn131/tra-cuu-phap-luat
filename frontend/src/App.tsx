@@ -8,6 +8,11 @@ import TemplatesPage from "./pages/TemplatesPage";
 import TemplateEditorPage from "./pages/TemplateEditorPage";
 import DocsPage from "./pages/DocsPage";
 import DocDetailPage from "./pages/DocDetailPage";
+import AiPage from "./pages/AiPage";
+import MyContractsPage from "./pages/MyContractsPage";
+import AddContractPage from "./pages/AddContractPage";
+import ContractDetailPage from "./pages/ContractDetailPage";
+import NotificationsPage from "./pages/NotificationsPage";
 import NewsPage from "./pages/NewsPage";
 import NewsDetailPage from "./pages/NewsDetailPage";
 import ComingSoonPage from "./pages/ComingSoonPage";
@@ -38,6 +43,11 @@ export default function App() {
           <Route path="/van-ban/thong-tu" element={<DocsPage mode="thong-tu" />} />
           <Route path="/van-ban/moi" element={<DocsPage mode="moi" />} />
           <Route path="/van-ban/xem/:id" element={<DocDetailPage />} />
+          <Route path="/ai" element={<AiPage />} />
+          <Route path="/hop-dong-cua-toi" element={<MyContractsPage />} />
+          <Route path="/hop-dong-cua-toi/them" element={<AddContractPage />} />
+          <Route path="/hop-dong-cua-toi/:id" element={<ContractDetailPage />} />
+          <Route path="/thong-bao" element={<NotificationsPage />} />
           <Route path="/tin-tuc" element={<NewsPage />} />
           <Route path="/tin-tuc/:id" element={<NewsDetailPage />} />
           <Route path="*" element={<ComingSoonPage />} />

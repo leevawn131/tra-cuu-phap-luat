@@ -4,8 +4,8 @@ Nhánh: `vanduc`. Chưa push. Đọc file này đầu phiên mới và làm ti�
 
 ## Giai đoạn A. Web (frontend/)
 - [x] A2. Tra cứu: /hop-dong, /van-ban (+ con, chi tiết), /tin-tuc (+ chi tiết), /hop-dong-mau (+ trình soạn), tìm kiếm trang chủ
-- [ ] A3. AI pháp luật: chatbot (F1), tóm tắt (F2), bôi đen hỏi (F3)
-- [ ] A4. Hợp đồng của tôi (F4) và Thông báo (F5)
+- [x] A3. AI pháp luật: chatbot (F1), tóm tắt (F2), bôi đen hỏi (F3)
+- [x] A4. Hợp đồng của tôi (F4) và Thông báo (F5)
 - [ ] A5. Hỗ trợ pháp lý (F6, F12)
 - [ ] A6. Tiện ích (F10)
 - [ ] A7. Bảng giá, đăng nhập, đăng ký, tài khoản, thanh toán mô phỏng, giới thiệu
