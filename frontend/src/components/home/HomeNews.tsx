@@ -16,7 +16,7 @@ export default function HomeNews() {
       <article className="home-feature">
         <div className="h-thumb big" aria-hidden="true"><Icon name="newspaper" size={56} /></div>
         <div className="home-feature-body">
-          <div className="meta"><Badge tone="brand">{main.category}</Badge><span>{main.date}</span></div>
+          <div className="meta"><Badge tone="brand">{main.category}</Badge><span>{main.date.split("-").reverse().join("/")}</span></div>
           <h3><Link to={`/tin-tuc/${main.id}`}>{main.title}</Link></h3>
           <p>{main.summary}</p>
         </div>
@@ -26,7 +26,7 @@ export default function HomeNews() {
         <article key={n.id} className="home-row">
           <div className="h-thumb" aria-hidden="true"><Icon name="article" size={28} /></div>
           <div>
-            <div className="meta"><span className="cat">{n.category}</span><span>{n.date}</span></div>
+            <div className="meta"><span className="cat">{n.category}</span><span>{n.date.split("-").reverse().join("/")}</span></div>
             <h3><Link to={`/tin-tuc/${n.id}`}>{n.title}</Link></h3>
           </div>
         </article>

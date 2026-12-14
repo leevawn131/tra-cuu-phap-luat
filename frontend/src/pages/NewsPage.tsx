@@ -1,37 +1,39 @@
-import { useMemo, useState } from "react";
-import NewsroomHero from "../components/newsroom/NewsroomHero";
-import FeaturedGrid from "../components/newsroom/FeaturedGrid";
-import LegislativeStrip from "../components/newsroom/LegislativeStrip";
-import ArticleList from "../components/newsroom/ArticleList";
-import NewsSidebar from "../components/newsroom/NewsSidebar";
-import MultimediaSection from "../components/newsroom/MultimediaSection";
-import NewsletterBox from "../components/newsroom/NewsletterBox";
-import { articles } from "../data/newsroomData";
-import "./contract.css"; // dùng lại .c-chips, .c-empty, .c-notice
-import "./newsroom.css";
+import { useState } from "react";
+import PageHead from "../components/common/PageHead";
+import AsyncView from "../components/common/AsyncView";
+import NewsCard from "../components/common/NewsCard";
+import SampleTag from "../components/common/SampleTag";
+import Chip from "../components/ui/Chip";
+import TextField from "../components/ui/TextField";
+import { useAsync } from "../hooks/useAsync";
+import { api } from "../api";
+import { newsCategories } from "../data/news";
 
 export default function NewsPage() {
-  const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("all");
-
-  const items = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return articles.filter(
-      (a) => (category === "all" || a.cat === category) && (!q || `${a.title} ${a.desc}`.toLowerCase().includes(q)),
-    );
-  }, [query, category]);
-
+  const [cat, setCat] = useState("");
+  const [q, setQ] = useState("");
+  const { data, loading, error, retry } = useAsync(() => api.listNews(cat, q), `${cat}|${q}`);
   return (
     <main>
-      <NewsroomHero query={query} onQuery={setQuery} category={category} onCategory={setCategory} />
-      <FeaturedGrid />
-      <LegislativeStrip />
-      <section className="container nr-block nr-main">
-        <ArticleList items={items} />
-        <NewsSidebar />
-      </section>
-      <MultimediaSection />
-      <NewsletterBox />
+      <PageHead title="Tin tức pháp luật" desc="Tin mới, hướng dẫn và giải đáp pháp lý dễ hiểu." crumbs={[{ label: "Tin tức" }]} />
+      <div className="container page-body">
+        <div className="toolbar">
+          <TextField className="search-field" label="Tìm trong tin tức" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nhập từ khoá" />
+          <div className="chips-row" role="group" aria-label="Chuyên mục">
+            <Chip active={cat === ""} onClick={() => setCat("")}>Tất cả</Chip>
+            {newsCategories.map((c) => <Chip key={c} active={cat === c} onClick={() => setCat(c)}>{c}</Chip>)}
+          </div>
+        </div>
+        <div className="results-head"><h2>Bài viết</h2><SampleTag /></div>
+        <AsyncView loading={loading} error={error} data={data} retry={retry} empty={{ title: "Chưa có bài phù hợp", description: "Thử chọn chuyên mục khác." }}>
+          {(items) => (
+            <div className="list">
+              <NewsCard item={items[0]} featured />
+              <div className="cards cards--2">{items.slice(1).map((n) => <NewsCard key={n.id} item={n} />)}</div>
+            </div>
+          )}
+        </AsyncView>
+      </div>
     </main>
   );
 }

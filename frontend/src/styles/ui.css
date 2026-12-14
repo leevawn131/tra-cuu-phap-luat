@@ -55,3 +55,21 @@
 .ui-modal__head h2 { margin: 0; font-size: var(--fs-lg); }
 .ui-modal__body { padding: var(--s-5); }
 @keyframes ui-fade { from { opacity: 0; } }
+
+.ui-field select, .ui-field textarea { min-height: var(--tap); padding: 0 var(--s-3); border: 1px solid var(--c-line); border-radius: var(--r-sm); background: var(--c-surface); font: var(--fs-base) var(--font); color: var(--c-ink); }
+.ui-field textarea { padding: var(--s-3); min-height: 120px; resize: vertical; line-height: 1.5; }
+.ui-field select:hover, .ui-field textarea:hover { border-color: var(--c-muted); }
+.ui-field select:focus-visible, .ui-field textarea:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 1px; border-color: var(--c-focus); }
+.ui-field--error textarea { border-color: var(--c-danger); }
+
+.ui-chip { display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--s-4); border: 1px solid var(--c-line); border-radius: var(--r-pill); background: var(--c-surface); color: var(--c-ink); font: 500 var(--fs-sm) var(--font); cursor: pointer; transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); }
+.ui-chip:hover { border-color: var(--c-emerald); background: var(--c-emerald-50); }
+.ui-chip.is-active { background: var(--c-navy); border-color: var(--c-navy); color: #fff; }
+.ui-chip:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+
+.ui-tabs { display: flex; gap: var(--s-1); overflow-x: auto; border-bottom: 1px solid var(--c-line); }
+.ui-tab { display: inline-flex; align-items: center; gap: var(--s-2); min-height: var(--tap); padding: 0 var(--s-4); border: 0; border-bottom: 3px solid transparent; background: none; color: var(--c-muted); font: 600 var(--fs-base) var(--font); cursor: pointer; white-space: nowrap; }
+.ui-tab:hover { color: var(--c-navy); }
+.ui-tab.is-active { color: var(--c-navy); border-bottom-color: var(--c-emerald); }
+.ui-tab:focus-visible { outline: 3px solid var(--c-focus); outline-offset: -3px; }
+.ui-btn[aria-disabled="true"] { opacity: 0.6; cursor: default; }

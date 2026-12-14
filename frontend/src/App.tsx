@@ -3,9 +3,13 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import HomePage from "./pages/HomePage";
-import ContractPage from "./pages/ContractPage";
-import SamplesPage from "./pages/SamplesPage";
+import ContractLookupPage from "./pages/ContractLookupPage";
+import TemplatesPage from "./pages/TemplatesPage";
+import TemplateEditorPage from "./pages/TemplateEditorPage";
+import DocsPage from "./pages/DocsPage";
+import DocDetailPage from "./pages/DocDetailPage";
 import NewsPage from "./pages/NewsPage";
+import NewsDetailPage from "./pages/NewsDetailPage";
 import ComingSoonPage from "./pages/ComingSoonPage";
 import "./styles.css";
 import "./styles/layout.css";
@@ -25,9 +29,17 @@ export default function App() {
       <div id="main">
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/hop-dong" element={<ContractPage />} />
-          <Route path="/hop-dong-mau" element={<SamplesPage />} />
+          <Route path="/hop-dong" element={<ContractLookupPage />} />
+          <Route path="/hop-dong-mau" element={<TemplatesPage />} />
+          <Route path="/hop-dong-mau/:id" element={<TemplateEditorPage />} />
+          <Route path="/van-ban" element={<DocsPage mode="all" />} />
+          <Route path="/van-ban/luat" element={<DocsPage mode="luat" />} />
+          <Route path="/van-ban/nghi-dinh" element={<DocsPage mode="nghi-dinh" />} />
+          <Route path="/van-ban/thong-tu" element={<DocsPage mode="thong-tu" />} />
+          <Route path="/van-ban/moi" element={<DocsPage mode="moi" />} />
+          <Route path="/van-ban/xem/:id" element={<DocDetailPage />} />
           <Route path="/tin-tuc" element={<NewsPage />} />
+          <Route path="/tin-tuc/:id" element={<NewsDetailPage />} />
           <Route path="*" element={<ComingSoonPage />} />
         </Routes>
       </div>
