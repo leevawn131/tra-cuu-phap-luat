@@ -17,11 +17,11 @@ Nhánh: `vanduc`. Chưa push. Đọc file này đầu phiên mới và làm ti�
 - [x] B3. Lớp client API ở frontend, nối trang, thử bật và tắt backend
 
 ## Giai đoạn C. Mobile (mobile/)
-- [ ] C1. Khung Expo, theme, điều hướng (ngăn kéo + tab)
-- [ ] C2. Trang chủ, Bảng giá, chatbot
-- [ ] C3. Tóm tắt, bôi đen hỏi, Hợp đồng của tôi, Thông báo
-- [ ] C4. Luật sư, đặt lịch, Hợp đồng mẫu, văn bản, tin tức, tiện ích
-- [ ] C5. Đăng nhập, tài khoản, thanh toán mô phỏng, lint và tsc
+- [x] C1. Khung Expo, theme, điều hướng (ngăn kéo + tab)
+- [x] C2. Trang chủ, Bảng giá, chatbot
+- [x] C3. Tóm tắt, bôi đen hỏi, Hợp đồng của tôi, Thông báo
+- [x] C4. Luật sư, đặt lịch, Hợp đồng mẫu, văn bản, tin tức, tiện ích
+- [x] C5. Đăng nhập, tài khoản, thanh toán mô phỏng, lint và tsc
 
 ## Kết thúc
 - [ ] Tắt dev server của mình
@@ -49,3 +49,13 @@ Nhánh: `vanduc`. Chưa push. Đọc file này đầu phiên mới và làm ti�
 - Khách chưa đăng nhập tính hạn mức theo header `X-Client-Id`; người dùng đã đăng nhập tính theo tài khoản.
 - Web: đọc dữ liệu qua API rồi tự quay về dữ liệu mẫu khi backend tắt. Ghi dữ liệu (hợp đồng, tư vấn, hồ sơ luật sư, gói) vẫn lưu cục bộ làm nguồn chính và đẩy lên API kiểu cố gắng hết sức khi đã đăng nhập bằng API. Chưa có đồng bộ hai chiều khi đăng nhập lại ở máy khác.
 - Phần gọi LLM thật (OpenAI, Claude) đã viết nhưng chưa thử vì không có khoá API.
+
+### Quyết định tự chọn (mobile)
+- Dùng Expo SDK 58 (bản `create-expo-app` hiện tại) và expo-router; ngăn kéo tự viết bằng Modal và Animated (không dùng gesture-handler hay reanimated) để dễ chạy trong Expo Go.
+- Dùng chung với web bằng cách sao chép `frontend/src/{types,config/plans,data,lib,state/context}` sang `mobile/src/shared` (`npm run sync-shared`), vì Metro không import trực tiếp từ thư mục ngoài dự án.
+- Lớp API của mobile viết riêng (AsyncStorage thay localStorage): mặc định dữ liệu mẫu, đặt `EXPO_PUBLIC_API_URL` để gọi backend, lỗi thì quay về dữ liệu mẫu. Mobile chưa đẩy dữ liệu ghi (hợp đồng, tư vấn) lên backend.
+- Bôi đen (F3): chạm từ đầu rồi từ cuối để chọn đoạn, hiện bảng trượt từ dưới lên, vì React Native không có sự kiện bôi đen cho Text.
+- Icon dùng `@expo/vector-icons` (MaterialIcons), có bảng đổi tên cho vài icon khác tên so với Material Symbols của web.
+- Font Inter (qua `@expo-google-fonts/inter`) thay cho Google Sans Flex.
+- Mobile mới kiểm tra bằng `tsc`, `eslint` và bản web (Expo web + trình duyệt); chưa thử trên điện thoại thật hay trình giả lập.
+- Đã xoá các file template không cần (`LICENSE`, `.claude/`) sinh ra bởi `create-expo-app`; giữ `AGENTS.md` (hướng dẫn cho AI về Expo).
