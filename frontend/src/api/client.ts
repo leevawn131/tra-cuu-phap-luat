@@ -1,7 +1,7 @@
 import { setSource } from "./status";
 
 /** Địa chỉ backend. Đổi bằng VITE_API_URL (xem frontend/.env.example). */
-export const BASE_URL: string = (import.meta.env.VITE_API_URL as string | undefined) ?? "http://localhost:8010";
+export const BASE_URL: string = (import.meta.env.VITE_API_URL as string | undefined) ?? "/api";
 /** Chế độ demo: không gọi backend, dùng dữ liệu mẫu và đăng nhập mô phỏng. Bật bằng VITE_DEMO_MODE=1. */
 export const DEMO: boolean = import.meta.env.VITE_DEMO_MODE === "1";
 const TIMEOUT_MS = 60000;

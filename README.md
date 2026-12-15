@@ -1,77 +1,90 @@
 # VNeLaw
 
-## 1. Cần cài trước
-- [Git](https://git-scm.com/), [Node.js 20+](https://nodejs.org/), [Python 3.12](https://www.python.org/) (tích "Add to PATH")
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
-- Điện thoại cài [Expo Go](https://expo.dev/go) (nếu chạy mobile)
+Trợ lý pháp lý thông minh: tra cứu văn bản pháp luật, hỏi đáp AI có trích dẫn căn cứ, tóm tắt/quản lý hợp đồng và kết nối luật sư.
 
-## 2. Cài đặt (làm một lần)
+Nếu chưa có mã nguồn, tải dự án bằng Git.
 
-**Tải mã nguồn**
-
-```powershell
-git clone https://github.com/leevawn131/tra-cuu-phap-luat.git
+```sh
+git clone -b vanduc-mvp https://github.com/leevawn131/tra-cuu-phap-luat.git
 cd tra-cuu-phap-luat
 ```
 
-**Bật cơ sở dữ liệu** (mở Docker Desktop trước)
+## Linux
 
-```powershell
-docker compose up -d
+Cài các công cụ sau trước khi chạy.
+
+- [Node.js](https://nodejs.org/) kèm npm. Khuyến nghị bản 24.x từ 24.3 trở lên để dùng cho cả web và mobile.
+- Docker Engine có plugin Compose v2 hỗ trợ `--wait`.
+- [uv](https://docs.astral.sh/uv/) hoặc Python 3.12 có `venv` và `pip`. Với `uv`, script tự tìm hoặc tải Python 3.12 kể cả khi Python hệ thống là phiên bản khác.
+
+Từ thư mục gốc dự án, chạy một lệnh cho cả lần đầu và các lần sau.
+
+```bash
+./dev.sh
 ```
 
-**Cài backend**
+Mở [web](http://localhost:5173), [tài liệu API](http://localhost:8010/docs) hoặc [kiểm tra kết nối CSDL](http://localhost:8010/health). Nhấn **Ctrl+C** để dừng web và API. Chạy `docker compose down` nếu muốn dừng cả PostgreSQL và Mailpit mà vẫn giữ dữ liệu.
+
+- Script chờ PostgreSQL và Mailpit sẵn sàng, cài thư viện vào `backend/.venv-linux` và `frontend/node_modules`, tạo các file `.env` còn thiếu, chạy migration và tạo tài khoản mẫu khi CSDL chưa có người dùng.
+- Chạy `./dev.sh setup` để cài lại thư viện và chuẩn bị CSDL mà không mở web hay API. Giữ lại `backend/.env` để giải mã được hợp đồng đã lưu.
+- Nếu Docker báo thiếu quyền, kiểm tra `docker compose ps` chạy được bằng tài khoản hiện tại. Không cần chạy toàn bộ script bằng `sudo`.
+- Trên Ubuntu/Debian, có thể cài thêm `sudo apt install tesseract-ocr tesseract-ocr-vie` để đọc ảnh và PDF quét.
+- Nếu cổng bị chiếm, dùng `ss -ltnp | grep -E ':(5173|8010) '` để xác định ứng dụng đang chạy.
+
+### Điện thoại cùng Wi-Fi (tùy chọn)
+
+Dừng phiên `./dev.sh` trước đó rồi chạy `API_HOST=0.0.0.0 ./dev.sh` trên mạng tin cậy. Dùng `ip -4 addr` để xem IPv4 của card Wi-Fi. Trong terminal khác, từ thư mục gốc chạy các lệnh sau, thay IP ví dụ bằng IPv4 vừa tìm.
+
+```bash
+cd mobile
+npm ci
+EXPO_PUBLIC_API_URL=http://192.168.1.10:8010 npm start
+```
+
+Quét mã QR bằng [Expo Go](https://expo.dev/go). Nếu máy có tường lửa, kiểm tra quyền truy cập từ điện thoại đến API cổng 8010 và Expo cổng 8081.
+
+## Windows (PowerShell)
+
+Cài Git, Node.js kèm npm, Python 3.12 (chọn Add to PATH) và [Docker Desktop](https://www.docker.com/products/docker-desktop/). Mở Docker Desktop rồi chạy từ thư mục gốc.
 
 ```powershell
+docker compose up -d --wait
 cd backend
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-copy .env.example .env
-.\.venv\Scripts\python.exe -c "from cryptography.fernet import Fernet; print('CONTRACT_ENCRYPTION_KEYS=' + Fernet.generate_key().decode())" | Add-Content .env
-.\.venv\Scripts\alembic.exe upgrade head
-.\.venv\Scripts\python.exe -m app.seed
+.\.venv\Scripts\python.exe -m app.init_dev
+cd ..\frontend
+npm ci
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
 cd ..
 ```
 
-Mở `backend\.env`, điền `GROQ_API_KEY` (tạo miễn phí ở https://console.groq.com/keys) để chatbot trả lời bằng AI.
+Mỗi lần chạy, dùng `docker compose up -d --wait` ở thư mục gốc rồi mở terminal riêng cho từng phần.
 
-**Nạp kho luật**
+| Phần | Thư mục | Lệnh |
+|---|---|---|
+| Backend | `backend` | `.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 0.0.0.0 --port 8010` |
+| Web | `frontend` | `npm run dev` rồi mở http://localhost:5173 |
+| Mobile (tùy chọn) | `mobile` | `npm ci` lần đầu, sau đó `npm start` |
 
-1. Tải [kho-luat.dump](https://drive.google.com/file/d/1NZwqhKVLalrnbCTfB81XFhW2uDgNMUwr/view?usp=drive_link) (158 MB), đặt vào thư mục gốc dự án.
-2. Chạy ở thư mục gốc:
+Với mobile, dùng `ipconfig` để xem IPv4 của Wi-Fi. Sao chép `mobile\.env.example` thành `mobile\.env`, đặt `EXPO_PUBLIC_API_URL=http://<IP>:8010` rồi khởi động lại Expo. Điện thoại cần cùng Wi-Fi với máy tính.
 
-```powershell
+Nếu cổng 8010 bị chiếm, kiểm tra tiến trình bằng `Get-NetTCPConnection -LocalPort 8010 -State Listen`. Nếu điện thoại không kết nối được, kiểm tra Windows Firewall cho phép truy cập API từ mạng Wi-Fi riêng.
+
+## Tài khoản và kho luật trên cả hai hệ điều hành
+
+Dùng tài khoản mẫu **premium** hoặc **doanhnghiep**, mật khẩu **12345678**. Cấu hình này chỉ dùng để phát triển trên máy cá nhân.
+
+Web và API chạy được với dữ liệu mẫu. Để tra cứu kho luật đầy đủ, tải [kho-luat.dump](https://drive.google.com/file/d/1NZwqhKVLalrnbCTfB81XFhW2uDgNMUwr/view?usp=drive_link) (158 MB), đặt ở thư mục gốc rồi chạy một lần sau khi đã khởi tạo CSDL.
+
+```sh
 docker cp kho-luat.dump vnelaw-db:/tmp/kho-luat.dump
 docker exec vnelaw-db pg_restore -U vnelaw -d vnelaw --data-only --disable-triggers /tmp/kho-luat.dump
 ```
 
-**Cài web và mobile**
+Kiểm tra `legalDocuments` và `legalUnits` tại [/health](http://localhost:8010/health). Để chatbot gọi AI, điền [GROQ_API_KEY](https://console.groq.com/keys) trong `backend/.env` rồi khởi động lại API. Xem thêm [hướng dẫn backend](backend/README.md).
 
-```powershell
-cd frontend; npm install; copy .env.example .env; cd ..
-cd mobile; npm install; copy .env.example .env; cd ..
-```
+## Phát triển web (frontend)
 
-## 3. Chạy
-
-Mỗi lệnh chạy trong một cửa sổ terminal riêng. Docker Desktop phải đang mở.
-
-| Phần | Thư mục | Lệnh |
-|---|---|---|
-| Cơ sở dữ liệu | gốc | `docker compose up -d` |
-| Backend | `backend` | `.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 0.0.0.0 --port 8010` |
-| Web | `frontend` | `npm run dev` rồi mở http://localhost:5173 |
-| Mobile | `mobile` | `npx expo start -c` rồi quét QR bằng Expo Go |
-
-**Riêng mobile:** chạy `ipconfig` lấy IPv4 của Wi-Fi, sửa `mobile\.env` thành `EXPO_PUBLIC_API_URL=http://<IP>:8010`. Điện thoại phải cùng Wi-Fi với máy tính.
-
-## 4. Tài khoản dùng thử
-
-Tên đăng nhập `premium` hoặc `doanhnghiep`, mật khẩu `12345678`.
-
-## 5. Lỗi hay gặp
-
-- **Báo cổng 8010 bị chiếm:** chạy `Get-NetTCPConnection -LocalPort 8010 -State Listen | % { Stop-Process -Id $_.OwningProcess -Force }` rồi chạy lại backend.
-- **Điện thoại không kết nối được:** mở PowerShell bằng quyền Administrator, chạy
-  `New-NetFirewallRule -DisplayName "VNeLaw 8010" -Direction Inbound -Protocol TCP -LocalPort 8010 -Action Allow`
-- **Chatbot chỉ trả câu mẫu:** kiểm tra backend đang chạy, rồi đăng xuất và đăng nhập lại.
+- `frontend` dùng `VITE_API_URL=/api` và chuyển tiếp `/api` tới `http://127.0.0.1:8010` qua `frontend/vite.config.ts`.
+- Khi thêm tên icon Material Symbols mới trong `frontend/src`, chạy `npm run icons`, `npm run lint` và `npm run build` trong thư mục `frontend/`.

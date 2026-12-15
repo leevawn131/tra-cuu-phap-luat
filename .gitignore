@@ -18,6 +18,7 @@
 /data/processed/
 /data/cache/
 !/README.md
+!/dev.sh
 # Không bao giờ commit bí mật hay dữ liệu người dùng
 **/.env
 **/.env.*

@@ -1,4 +1,4 @@
 [flake8]
 max-line-length = 170
-exclude = .venv,alembic/versions,__pycache__
+exclude = .venv,.venv-linux,alembic/versions,__pycache__
 extend-ignore = E203,W503
