@@ -5,7 +5,7 @@ import Screen from "../src/components/Screen";
 import { Button, Card, Chip, Field, Row, T } from "../src/components/ui";
 import { EMAIL_RE, registerAccount } from "../src/lib-auth";
 import { AuthError, DEMO, register as apiRegister } from "../src/api/auth";
-import { REFERRAL_BONUS_DAYS, TRIAL_DAYS } from "../src/shared/config/plans";
+import { TRIAL_DAYS } from "../src/shared/config/plans";
 import { useApp } from "../src/shared/state/context";
 import type { Role } from "../src/shared/state/context";
 import { color, font, space, TAP } from "../src/theme";
@@ -15,7 +15,7 @@ export default function Register() {
   const router = useRouter();
   const p = useLocalSearchParams<{ role?: string }>();
   const [role, setRole] = useState<Role>(p.role === "lawyer" ? "lawyer" : "user");
-  const [f, setF] = useState({ name: "", email: "", pw: "", ref: "" });
+  const [f, setF] = useState({ name: "", email: "", pw: "" });
   const [trial, setTrial] = useState(true);
   const [touched, setTouched] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -38,7 +38,7 @@ export default function Register() {
         return;
       }
     } else app.login(await registerAccount(f.name.trim(), f.email, f.pw, role));
-    if (role === "user" && trial) app.startTrial(f.ref.trim().length >= 4 ? REFERRAL_BONUS_DAYS : 0);
+    if (role === "user" && trial) app.startTrial();
     router.replace(role === "lawyer" ? "/lawyers/portal" : "/account");
   };
   return (
@@ -51,7 +51,6 @@ export default function Register() {
         <Field label="Mật khẩu (ít nhất 8 ký tự)" secureTextEntry value={f.pw} onChangeText={(v) => set("pw", v)} error={touched ? errs.pw : undefined} />
         {role === "user" && (
           <>
-            <Field label="Mã giới thiệu (không bắt buộc)" value={f.ref} onChangeText={(v) => set("ref", v)} hint={`Có mã giới thiệu: được thêm ${REFERRAL_BONUS_DAYS} ngày Premium (mô phỏng).`} />
             <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", minHeight: TAP }}>
               <Text style={{ flex: 1, fontFamily: font.medium, color: color.ink }}>Dùng thử Premium {TRIAL_DAYS} ngày (không tự thu phí)</Text>
               <Switch accessibilityLabel="Dùng thử Premium" value={trial} onValueChange={setTrial} trackColor={{ true: color.emerald }} />

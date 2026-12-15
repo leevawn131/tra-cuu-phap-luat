@@ -20,8 +20,8 @@ export function registerAccount(name: string, email: string, password: string, r
 /** Đăng nhập mô phỏng: tài khoản chưa đăng ký sẽ được tạo tạm với vai trò Người dùng. */
 /** Tài khoản demo có sẵn để thử các gói (mật khẩu chung 12345678). Khớp backend/app/seed.py. */
 const PRESET: Record<string, { name: string; role: Role; password: string; plan: "premium" | "business" }> = {
-  premium: { name: "Tài khoản Premium (demo)", role: "user", password: "12345678", plan: "premium" },
-  doanhnghiep: { name: "Tài khoản Doanh nghiệp (demo)", role: "user", password: "12345678", plan: "business" },
+  premium: { name: "Premium", role: "user", password: "12345678", plan: "premium" },
+  doanhnghiep: { name: "Doanh nghiệp", role: "user", password: "12345678", plan: "business" },
 };
 
 export function presetPlan(login: string): ServerPlan | null {
@@ -38,4 +38,3 @@ export function loginAccount(email: string, password: string): { user?: AppUser;
   return { user: { name: email.split("@")[0], email, role: "user" } };
 }
 
-export const referralCodeOf = (email: string) => "VNELAW-" + Array.from(email).reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 99991, 7).toString(36).toUpperCase().padStart(4, "0");

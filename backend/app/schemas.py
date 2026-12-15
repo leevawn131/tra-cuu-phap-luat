@@ -18,6 +18,8 @@ class UserOut(Camel):
     name: str
     username: str | None = None
     email: str
+    birth_date: str | None = None
+    phone: str | None = None
     role: str
     plan: str
     plan_expires: str | None = None
@@ -73,6 +75,15 @@ class ChangePasswordIn(Camel):
 
 class DeleteAccountIn(Camel):
     password: str = Field(min_length=1, max_length=128)
+
+
+class ProfileIn(Camel):
+    """Sửa hồ sơ: chỉ trường nào gửi lên mới đổi. Chuỗi rỗng ở ngày sinh, số điện thoại nghĩa là xoá."""
+
+    name: str | None = Field(default=None, min_length=1, max_length=120)
+    username: str | None = Field(default=None, pattern=r"^[a-zA-Z0-9_.]{3,40}$")
+    birth_date: str | None = Field(default=None, pattern=r"^(\d{4}-\d{2}-\d{2})?$")
+    phone: str | None = Field(default=None, pattern=r"^(\+?\d{9,15})?$")
 
 
 class SettingsIn(Camel):

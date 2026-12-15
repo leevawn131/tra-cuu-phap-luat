@@ -81,10 +81,10 @@ def seed_user_demo_data(db: Session, user_id: int) -> None:
 # Tài khoản demo để thử các gói. Mật khẩu chung 12345678.
 DEMO_PASSWORD = "12345678"
 DEMO_ACCOUNTS = [
-    {"username": "premium", "name": "Tài khoản Premium (demo)", "email": "premium@demo.vnelaw", "plan": "premium"},
+    {"username": "premium", "name": "Premium", "email": "premium@demo.vnelaw", "plan": "premium"},
     {
         "username": "doanhnghiep",
-        "name": "Tài khoản Doanh nghiệp (demo)",
+        "name": "Doanh nghiệp",
         "email": "doanhnghiep@demo.vnelaw",
         "plan": "business",
     },

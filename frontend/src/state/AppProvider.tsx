@@ -18,7 +18,7 @@ const initial = (): AppData => ({
   planExpires: null,
   trialUsed: false,
   usage: { date: todayISO(), count: 0 },
-  contracts: sampleContracts,
+  contracts: DEMO ? sampleContracts : [],
   readAlerts: [],
   consultations: [],
   lawyerProfile: null,
@@ -34,6 +34,8 @@ function load(): AppData {
     if (raw) {
       const d = { ...initial(), ...(JSON.parse(raw) as Partial<AppData>) };
       if (!Array.isArray(d.reminders?.days)) d.reminders = { days: [7, 1], email: !!d.reminders?.email }; // dữ liệu cũ
+      // Phiên cũ chỉ lưu trên máy (đăng nhập mô phỏng) mà không có phiên máy chủ: đăng xuất, bắt đăng nhập thật.
+      if (!DEMO && d.user && !getRefreshToken()) return { ...d, user: null, planId: "free", planExpires: null, chat: [], contracts: [] };
       return d;
     }
   } catch {

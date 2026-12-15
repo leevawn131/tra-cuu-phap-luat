@@ -35,7 +35,7 @@ export default function SecuritySection() {
   }, "Đã tải tệp dữ liệu của bạn.");
 
   return (
-    <div className="ui-card stack">
+    <div id="bao-mat" className="ui-card stack settings-anchor">
       <h2><Icon name="shield" /> Bảo mật và dữ liệu cá nhân</h2>
       <div className="toggle-row">
         <span><strong>Email</strong> {u.emailVerified ? <Badge tone="ok">Đã xác thực</Badge> : <Badge tone="warn">Chưa xác thực</Badge>}<br /><span className="muted small">Cần xác thực để nhận email nhắc hạn và cảnh báo luật mới.</span></span>

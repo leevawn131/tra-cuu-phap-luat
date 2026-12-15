@@ -3,6 +3,7 @@ import { useRouter } from "expo-router";
 import Screen from "../../src/components/Screen";
 import Quota from "../../src/components/ai/Quota";
 import Team from "../../src/components/Team";
+import Icon from "../../src/components/Icon";
 import { Badge, Button, Card, Chip, Empty, H2, Muted, Row, Small } from "../../src/components/ui";
 import { PLANS } from "../../src/shared/config/plans";
 import { daysUntil, fmtDate } from "../../src/shared/lib/format";
@@ -39,7 +40,14 @@ export default function Account() {
           <Switch accessibilityLabel="Gửi qua email" value={email} onValueChange={(v) => app.setReminders({ days, email: v })} trackColor={{ true: color.emerald }} />
         </View>
       </Card>
-      <Card style={{ gap: space[2] }}><H2>Quyền riêng tư</H2><Muted>Nội dung hợp đồng của bạn chỉ dùng để cung cấp các tính năng bạn yêu cầu. Xem đầy đủ ở mục Giới thiệu.</Muted><Button title="Chính sách bảo mật" variant="ghost" icon="lock" onPress={() => router.push("/about")} /></Card>
+      <Card onPress={() => router.push("/settings")} style={{ flexDirection: "row", alignItems: "center", gap: space[3] }}>
+        <Icon name="manage_accounts" size={28} tint={color.emerald700} />
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text style={{ fontFamily: font.semibold, fontSize: 16, color: color.navy }}>Cài đặt và quyền riêng tư</Text>
+          <Muted>Đổi tên đăng nhập, họ và tên, ngày sinh, số điện thoại, mật khẩu.</Muted>
+        </View>
+        <Icon name="chevron_right" tint={color.muted} />
+      </Card>
       <Button title="Đăng xuất" variant="secondary" icon="logout" onPress={() => app.logout()} />
       <Button title="Đặt lại dữ liệu demo" variant="ghost" icon="restart_alt" onPress={() => app.resetDemo()} />
     </Screen>

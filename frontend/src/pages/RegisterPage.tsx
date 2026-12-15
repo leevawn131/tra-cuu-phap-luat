@@ -7,7 +7,7 @@ import { EMAIL_RE, registerAccount } from "../lib/auth";
 import { api } from "../api";
 import { ApiError, DEMO } from "../api/client";
 import { useQueryParam } from "../hooks/useQueryParam";
-import { REFERRAL_BONUS_DAYS, TRIAL_DAYS } from "../config/plans";
+import { TRIAL_DAYS } from "../config/plans";
 import { useApp } from "../state/context";
 import type { Role } from "../state/context";
 
@@ -16,7 +16,7 @@ export default function RegisterPage() {
   const navigate = useNavigate();
   const [roleParam] = useQueryParam("role");
   const [role, setRole] = useState<Role>(roleParam === "lawyer" ? "lawyer" : "user");
-  const [f, setF] = useState({ name: "", email: "", pw: "", ref: "" });
+  const [f, setF] = useState({ name: "", email: "", pw: "" });
   const [trial, setTrial] = useState(true);
   const [terms, setTerms] = useState(false);
   const [aiConsent, setAiConsent] = useState(false);
@@ -41,7 +41,7 @@ export default function RegisterPage() {
         if (r) app.applyServerUser(r.user);
         else if (DEMO) app.login(registerAccount(f.name.trim(), f.email, f.pw, role));
         else { setErr("Không kết nối được máy chủ. Vui lòng thử lại sau."); setBusy(false); return; }
-        if (role === "user" && trial) app.startTrial(f.ref.trim().length >= 4 ? REFERRAL_BONUS_DAYS : 0);
+        if (role === "user" && trial) app.startTrial();
         navigate(role === "lawyer" ? "/ho-tro/danh-cho-luat-su" : "/tai-khoan?moi=1");
       } catch (e) {
         setErr(e instanceof ApiError ? e.message : "Không đăng ký được.");
@@ -67,7 +67,6 @@ export default function RegisterPage() {
           <TextField label="Mật khẩu (ít nhất 8 ký tự)" type="password" autoComplete="new-password" value={f.pw} onChange={(e) => set("pw", e.target.value)} error={touched ? errs.pw : undefined} />
           {role === "user" && (
             <>
-              <TextField label="Mã giới thiệu (không bắt buộc)" value={f.ref} onChange={(e) => set("ref", e.target.value)} hint={`Có mã giới thiệu: được thêm ${REFERRAL_BONUS_DAYS} ngày Premium.`} />
               <label className="toggle-row"><span>Dùng thử Premium {TRIAL_DAYS} ngày (không tự thu phí)</span><input type="checkbox" checked={trial} onChange={(e) => setTrial(e.target.checked)} /></label>
             </>
           )}

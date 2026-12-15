@@ -14,7 +14,7 @@ const KEY = "vnelaw-demo-v1";
 
 const initial = (): AppData => ({
   user: null, planId: "free", planExpires: null, trialUsed: false, usage: { date: todayISO(), count: 0 },
-  contracts: sampleContracts, readAlerts: [], consultations: [], lawyerProfile: null,
+  contracts: DEMO ? sampleContracts : [], readAlerts: [], consultations: [], lawyerProfile: null,
   reminders: { days: [7, 1], email: false }, legalContext: null, chat: [], team: [],
 });
 
@@ -47,6 +47,8 @@ export default function AppProvider({ children }: { children: ReactNode }) {
     void hasSession().then((ok) => {
       if (!live) return;
       setSessionOf(ok ? userEmail : null);
+      // Phiên cũ chỉ lưu trên máy (đăng nhập mô phỏng từ chế độ demo) mà máy chủ không biết: đăng xuất, bắt đăng nhập lại thật.
+      if (!ok) patch({ user: null, planId: "free", planExpires: null, chat: [], contracts: [] });
       if (ok) contractsApi.list().then((list) => { if (live) patch({ contracts: list }); }).catch(() => undefined);
     });
     return () => { live = false; };
@@ -66,7 +68,7 @@ export default function AppProvider({ children }: { children: ReactNode }) {
       logout: () => {
         void authLogout();
         // Hợp đồng thật của tài khoản không để lại trên máy sau khi đăng xuất.
-        patch({ user: null, planId: "free", planExpires: null, ...(server ? { contracts: sampleContracts, chat: [] } : {}) });
+        patch({ user: null, planId: "free", planExpires: null, ...(server ? { contracts: DEMO ? sampleContracts : [], chat: [] } : {}) });
       },
       applyServerUser: (u) => patch({
         user: { name: u.name, email: u.email, role: u.role, emailVerified: u.emailVerified, aiConsent: u.aiConsent },

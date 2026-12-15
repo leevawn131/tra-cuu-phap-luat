@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import Button from "../ui/Button";
 import TextArea from "../ui/TextArea";
 import Icon from "../ui/Icon";
@@ -20,6 +21,7 @@ const MAX_MB = 10;
 
 export default function SummaryPanel() {
   const app = useApp();
+  const navigate = useNavigate();
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -33,6 +35,7 @@ export default function SummaryPanel() {
 
   /** Tóm tắt qua máy chủ (LLM). Khi backend tắt hoặc chế độ demo: dùng bản tóm tắt mẫu theo quy tắc. */
   const run = (source: string, label: string) => {
+    if (!app.user) { navigate("/dang-nhap?next=%2Fai%3Ftab%3Dsummary"); return; }
     setError(""); setResult(null); setBusy(true); setNote(label);
     void (async () => {
       try {
@@ -56,6 +59,7 @@ export default function SummaryPanel() {
 
   const onFile = (f: File | undefined) => {
     if (!f) return;
+    if (!app.user) { navigate("/dang-nhap?next=%2Fai%3Ftab%3Dsummary"); return; }
     if (!OK_EXT.test(f.name)) { setError("Định dạng không được hỗ trợ. Hãy chọn tệp PDF, Word (DOCX), ảnh (JPG, PNG) hoặc TXT."); return; }
     if (f.size > MAX_MB * 1024 * 1024) { setError(`Tài liệu quá lớn (hơn ${MAX_MB} MB). Hãy chọn tệp nhỏ hơn hoặc dán một phần nội dung.`); return; }
     setError(""); setResult(null); setBusy(true); setProgress(30);

@@ -29,6 +29,7 @@ from app.schemas import (
     DeleteAccountIn,
     EmailIn,
     LoginIn,
+    ProfileIn,
     RefreshIn,
     RegisterIn,
     ResetIn,
@@ -51,6 +52,8 @@ def to_out(u: User) -> UserOut:
         name=u.name,
         username=u.username,
         email=u.email,
+        birth_date=u.birth_date.isoformat() if u.birth_date else None,
+        phone=u.phone,
         role=u.role,
         plan=effective_plan(u),
         plan_expires=u.plan_expires.isoformat() if u.plan_expires else None,
@@ -210,6 +213,34 @@ def change_password(body: ChangePasswordIn, user: User = Depends(current_user), 
 
 @router.get("/me", response_model=UserOut)
 def me(user: User = Depends(current_user)):
+    return to_out(user)
+
+
+@router.patch("/me/profile", response_model=UserOut)
+def update_profile(body: ProfileIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    """Đổi tên đăng nhập, họ và tên, ngày sinh, số điện thoại."""
+    if body.name is not None:
+        user.name = body.name.strip()
+    if body.username is not None:
+        uname = body.username.lower()
+        taken = db.query(User).filter(User.username == uname, User.id != user.id).first()
+        if taken or db.query(User).filter(User.email == uname).first():
+            raise AppError(409, "username_taken", "Tên đăng nhập này đã có người dùng")
+        user.username = uname
+    if body.birth_date is not None:
+        if body.birth_date == "":
+            user.birth_date = None
+        else:
+            try:
+                d = date.fromisoformat(body.birth_date)
+            except ValueError as exc:
+                raise AppError(400, "bad_birth_date", "Ngày sinh không hợp lệ") from exc
+            if d > date.today() or d.year < 1900:
+                raise AppError(400, "bad_birth_date", "Ngày sinh không hợp lệ")
+            user.birth_date = d
+    if body.phone is not None:
+        user.phone = body.phone or None
+    db.commit()
     return to_out(user)
 
 

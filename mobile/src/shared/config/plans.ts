@@ -20,7 +20,6 @@ export const PLANS: Record<PlanId, Plan> = {
 };
 
 export const TRIAL_DAYS = 7;
-export const REFERRAL_BONUS_DAYS = 7;
 
 /** Ưu đãi theo số lượng tài khoản của gói Doanh nghiệp. Chưa chốt mức giảm. */
 export const BUSINESS_VOLUME_DISCOUNT = {

@@ -4,7 +4,7 @@ import PlanCard from "../components/common/PlanCard";
 import Disclaimer from "../components/common/Disclaimer";
 import Icon from "../components/ui/Icon";
 import Button from "../components/ui/Button";
-import { BUSINESS_VOLUME_DISCOUNT, LAWYER_FEES, PLANS, REFERRAL_BONUS_DAYS, TRIAL_DAYS, YEAR_PAID_MONTHS, formatVnd } from "../config/plans";
+import { BUSINESS_VOLUME_DISCOUNT, LAWYER_FEES, PLANS, TRIAL_DAYS, YEAR_PAID_MONTHS, formatVnd } from "../config/plans";
 import { useApp } from "../state/context";
 import type { Term } from "../state/context";
 
@@ -35,7 +35,6 @@ export default function PricingPage() {
             <li>Gói Free không giới hạn thời gian, không cần nhập thông tin thanh toán.</li>
             <li>Dùng thử Premium {TRIAL_DAYS} ngày. Hết hạn tự về gói Free, không tự thu phí.</li>
             <li>Gói năm chỉ trả bằng {YEAR_PAID_MONTHS} tháng nhưng dùng 12 tháng: Premium {formatVnd(PLANS.premium.priceYear)} (khoảng {formatVnd(perMonth("premium"))} mỗi tháng), Doanh nghiệp {formatVnd(PLANS.business.priceYear)} (khoảng {formatVnd(perMonth("business"))} mỗi tháng).</li>
-            <li>Giới thiệu bạn bè: cả hai bên được tặng thêm {REFERRAL_BONUS_DAYS} ngày dùng Premium.</li>
             <li>Gói Doanh nghiệp có giá ưu đãi theo số lượng tài khoản (ví dụ từ {BUSINESS_VOLUME_DISCOUNT.minAccounts} tài khoản giảm một mức) {BUSINESS_VOLUME_DISCOUNT.provisional && <strong>(dự kiến)</strong>}.</li>
             <li>Phí tư vấn luật sư tính riêng theo từng vụ việc, không nằm trong các gói.</li>
             <li>Luật sư, công ty luật: đăng ký hồ sơ {formatVnd(LAWYER_FEES.registrationPerMonth)} mỗi tháng, ưu tiên hiển thị thêm {formatVnd(LAWYER_FEES.priorityPerMonth)} mỗi tháng.</li>

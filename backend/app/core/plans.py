@@ -8,7 +8,6 @@ PLAN_PRICES = {
     "business": {"month": 199000, "year": 1990000},
 }
 TRIAL_DAYS = 7
-REFERRAL_BONUS_DAYS = 7
 PAID_FEATURES_PLANS = ("premium", "business")  # hợp đồng của tôi, cảnh báo luật mới
 
 # Luật sư trả phí theo tháng (báo cáo nhóm, mục 9)

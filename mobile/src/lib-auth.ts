@@ -17,8 +17,8 @@ export async function registerAccount(name: string, email: string, password: str
 }
 /** Tài khoản demo có sẵn để thử các gói (mật khẩu chung 12345678), khớp backend/app/seed.py. */
 const PRESET: Record<string, { name: string; role: Role; plan: "premium" | "business" }> = {
-  premium: { name: "Tài khoản Premium (demo)", role: "user", plan: "premium" },
-  doanhnghiep: { name: "Tài khoản Doanh nghiệp (demo)", role: "user", plan: "business" },
+  premium: { name: "Premium", role: "user", plan: "premium" },
+  doanhnghiep: { name: "Doanh nghiệp", role: "user", plan: "business" },
 };
 export const presetPlan = (login: string): ServerPlan | null => {
   const p = PRESET[login.toLowerCase()];

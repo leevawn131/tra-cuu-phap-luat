@@ -16,7 +16,7 @@ const notFound = <T,>(p: Promise<T>) => p.catch((e) => { if (e instanceof ApiErr
 export type DocQuery = { q?: string; kinds?: DocKind[]; field?: string; year?: string; status?: string; onlyNew?: boolean };
 export type Quota = { left: number; limit: number; plan: string };
 export type ServerUser = {
-  id: number; name: string; username?: string | null; email: string; role: "user" | "lawyer"; plan: "free" | "premium" | "business";
+  id: number; name: string; username?: string | null; email: string; birthDate?: string | null; phone?: string | null; role: "user" | "lawyer"; plan: "free" | "premium" | "business";
   planExpires: string | null; trialUsed: boolean; emailVerified: boolean; aiConsent: boolean; settings: { reminderDays?: number[]; emailNotify?: boolean };
 };
 export type AuthResult = { token: string; refreshToken: string; user: ServerUser };
@@ -105,6 +105,7 @@ export const api = {
   verifyEmail: (token: string) => http<ServerUser>("/auth/verify-email", { body: { token } }),
   resendVerify: () => http<void>("/auth/verify-email/request", { method: "POST" }),
   changePassword: (currentPassword: string, newPassword: string) => http<void>("/me/change-password", { body: { currentPassword, newPassword } }),
+  updateProfile: (p: { name?: string; username?: string; birthDate?: string; phone?: string }) => http<ServerUser>("/me/profile", { method: "PATCH", body: p }),
   deleteAccount: (password: string) => http<void>("/me/delete", { body: { password } }),
   exportData: () => http<Record<string, unknown>>("/me/export"),
   setConsent: (aiConsent: boolean) => http<ServerUser>("/me/consent", { body: { aiConsent } }),

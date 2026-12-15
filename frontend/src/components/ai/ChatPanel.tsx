@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import ChatBubble from "../common/ChatBubble";
 import UpgradePrompt from "../common/UpgradePrompt";
 import Button from "../ui/Button";
@@ -13,6 +14,7 @@ import type { ChatMessage } from "../../types";
 
 export default function ChatPanel({ initialQuestion }: { initialQuestion: string }) {
   const app = useApp();
+  const navigate = useNavigate();
   const [input, setInput] = useState(initialQuestion);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState<string | null>(null);
@@ -26,6 +28,7 @@ export default function ChatPanel({ initialQuestion }: { initialQuestion: string
   const send = async (text: string) => {
     const q = text.trim();
     if (!q || busy) return;
+    if (!app.user) { navigate(`/dang-nhap?next=${encodeURIComponent(`/ai?q=${encodeURIComponent(q)}`)}`); return; }
     if (!app.consumeQuestion()) return;
     setInput("");
     setFailed(null);

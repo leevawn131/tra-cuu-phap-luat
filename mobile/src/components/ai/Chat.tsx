@@ -1,5 +1,7 @@
-import { useRef, useState } from "react";
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { useEffect, useRef, useState } from "react";
+import type { ComponentRef } from "react";
+import { Keyboard, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { useRouter } from "expo-router";
 import type { ScrollViewInstance } from "react-native";
 import { Bubble } from "../Cite";
 import Quota from "./Quota";
@@ -20,10 +22,31 @@ export default function Chat({ initialQuestion }: { initialQuestion: string }) {
   const [failed, setFailed] = useState<string | null>(null);
   const scroll = useRef<ScrollViewInstance>(null);
   const out = app.questionsLeft === 0;
+  const router = useRouter();
+  const box = useRef<ComponentRef<typeof View>>(null);
+  const [kbPad, setKbPad] = useState(0);
+  const kbPadRef = useRef(0);
+  kbPadRef.current = kbPad;
+
+  // Đẩy ô nhập lên ngay trên bàn phím. Android (edge-to-edge, Expo Go) không tự co màn hình,
+  // nên tự đo: phần khung chat bị bàn phím che = đáy khung trừ mép trên bàn phím.
+  useEffect(() => {
+    const show = Keyboard.addListener(Platform.OS === "ios" ? "keyboardWillShow" : "keyboardDidShow", (e) => {
+      box.current?.measureInWindow((_x: number, y: number, _w: number, h: number) => {
+        const bottom = y + h + kbPadRef.current;
+        setKbPad(Math.max(0, bottom - e.endCoordinates.screenY));
+      });
+      setTimeout(() => scroll.current?.scrollToEnd({ animated: true }), 60);
+    });
+    const hide = Keyboard.addListener(Platform.OS === "ios" ? "keyboardWillHide" : "keyboardDidHide", () => setKbPad(0));
+    return () => { show.remove(); hide.remove(); };
+  }, []);
 
   const send = async (text: string) => {
     const q = text.trim();
-    if (!q || busy || !app.consumeQuestion()) return;
+    if (!q || busy) return;
+    if (!app.user) { Keyboard.dismiss(); router.push("/login"); return; }
+    if (!app.consumeQuestion()) return;
     setInput(""); setFailed(null);
     app.setChat((p) => [...p, { id: uid("u"), role: "user", text: q }]);
     setBusy(true);
@@ -42,7 +65,7 @@ export default function Chat({ initialQuestion }: { initialQuestion: string }) {
   };
 
   return (
-    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined} keyboardVerticalOffset={Platform.OS === "ios" ? 90 : 0}>
+    <View ref={box} style={{ flex: 1, paddingBottom: kbPad }}>
       <View style={{ paddingBottom: space[2], flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
         <Quota />
         {app.chat.length > 0 && <Button title="Xoá" variant="ghost" icon="delete" onPress={() => app.setChat(() => [])} />}
@@ -69,6 +92,6 @@ export default function Chat({ initialQuestion }: { initialQuestion: string }) {
         <Pressable accessibilityRole="button" accessibilityLabel="Gửi câu hỏi" disabled={out || busy || !input.trim()} onPress={() => void send(input)}
           style={{ width: TAP, height: TAP, borderRadius: TAP / 2, backgroundColor: color.emerald700, alignItems: "center", justifyContent: "center", opacity: out || busy || !input.trim() ? 0.4 : 1 }}><Icon name="send" tint={color.white} size={22} /></Pressable>
       </View>
-    </KeyboardAvoidingView>
+    </View>
   );
 }

@@ -2,11 +2,13 @@ import { Link } from "react-router-dom";
 import SearchBar from "../SearchBar";
 import Icon from "../ui/Icon";
 import heroBg from "../../assets/anhphapluat-background.jpg";
+import drum from "../../assets/trong-dong.png";
 import { popularSearches, trustPoints } from "../../data/homeData";
 
 export default function HomeHero() {
   return (
     <section className="home-hero" style={{ backgroundImage: `url(${heroBg})` }}>
+      <img className="home-hero-drum" src={drum} alt="" aria-hidden="true" />
       <div className="home-hero-inner container">
         <p className="home-hero-eyebrow">Tra cứu dễ dàng – Hiểu luật rõ ràng – Vững vàng pháp lý</p>
         <h1>Đồng hành cùng người dân vào kỷ nguyên mới</h1>

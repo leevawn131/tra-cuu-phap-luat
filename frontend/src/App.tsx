@@ -28,6 +28,7 @@ import PricingPage from "./pages/PricingPage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import AccountPage from "./pages/AccountPage";
+import SettingsPage from "./pages/SettingsPage";
 import PaymentPage from "./pages/PaymentPage";
 import AboutPage from "./pages/AboutPage";
 import { ForgotPasswordPage, ResetPasswordPage, VerifyEmailPage } from "./pages/AuthFlowPages";
@@ -86,6 +87,7 @@ export default function App() {
           <Route path="/dang-nhap" element={<LoginPage />} />
           <Route path="/dang-ky" element={<RegisterPage />} />
           <Route path="/tai-khoan" element={<AccountPage />} />
+          <Route path="/tai-khoan/cai-dat" element={<SettingsPage />} />
           <Route path="/thanh-toan" element={<PaymentPage />} />
           <Route path="/gioi-thieu" element={<AboutPage />} />
           <Route path="/quen-mat-khau" element={<ForgotPasswordPage />} />

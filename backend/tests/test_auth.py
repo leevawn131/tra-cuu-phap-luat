@@ -86,3 +86,20 @@ def test_settings(client):
     h = auth(register(client, "s@vnelaw.test")["token"])
     me = client.patch("/me/settings", json={"reminderDays": [30, 7, 7, 1, 99], "emailNotify": False}, headers=h).json()
     assert me["settings"] == {"reminderDays": [30, 7, 1], "emailNotify": False}
+
+
+def test_update_profile(client):
+    h = auth(register(client, "p@vnelaw.test")["token"])
+    body = {"name": "Nguyễn A", "username": "NguyenA", "birthDate": "2000-05-01", "phone": "0912345678"}
+    me = client.patch("/me/profile", json=body, headers=h).json()
+    assert (me["name"], me["username"], me["birthDate"], me["phone"]) == ("Nguyễn A", "nguyena", "2000-05-01", "0912345678")
+    # đăng nhập được bằng tên đăng nhập mới
+    assert client.post("/auth/login", json={"email": "nguyena", "password": "matkhau123"}).status_code == 200
+    # trùng tên đăng nhập, ngày sinh tương lai, số điện thoại sai thì từ chối
+    h2 = auth(register(client, "q@vnelaw.test")["token"])
+    assert client.patch("/me/profile", json={"username": "nguyena"}, headers=h2).status_code == 409
+    assert client.patch("/me/profile", json={"birthDate": "2999-01-01"}, headers=h2).status_code == 400
+    assert client.patch("/me/profile", json={"phone": "abc"}, headers=h2).status_code == 422
+    # chuỗi rỗng là xoá
+    me = client.patch("/me/profile", json={"birthDate": "", "phone": ""}, headers=h).json()
+    assert me["birthDate"] is None and me["phone"] is None

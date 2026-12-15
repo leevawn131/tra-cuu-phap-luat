@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { View } from "react-native";
+import { useRouter } from "expo-router";
 import * as DocumentPicker from "expo-document-picker";
 import * as ImagePicker from "expo-image-picker";
 import Quota from "./Quota";
@@ -17,6 +18,7 @@ const MAX_MB = 10;
 
 export default function SummaryTab() {
   const app = useApp();
+  const router = useRouter();
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<AiSummary | null>(null);
@@ -25,6 +27,7 @@ export default function SummaryTab() {
   const canUpload = canUse(app.plan, "summarizeUpload");
 
   const run = async (source: string, label: string) => {
+    if (!app.user) { router.push("/login"); return; }
     if (!app.consumeQuestion()) { setError("Bạn đã hết lượt hôm nay. Hãy quay lại vào ngày mai hoặc nâng cấp gói."); return; }
     setError(""); setResult(null); setBusy(true); setNote(label);
     try { setResult(await summarizeText(source)); }
@@ -33,6 +36,7 @@ export default function SummaryTab() {
   };
 
   const fromFile = async (uri: string, name: string, mime: string, size?: number | null) => {
+    if (!app.user) { router.push("/login"); return; }
     if (!/\.(pdf|docx|jpe?g|png)$/i.test(name)) { setError("Định dạng không được hỗ trợ. Hãy chọn PDF, Word (.docx) hoặc ảnh JPG, PNG."); return; }
     if (size && size > MAX_MB * 1024 * 1024) { setError(`Tài liệu quá dài (hơn ${MAX_MB} MB). Hãy chọn tệp nhỏ hơn hoặc dán một phần nội dung.`); return; }
     setError(""); setResult(null); setBusy(true); setNote(`Đang đọc tệp "${name}"`);

@@ -30,6 +30,8 @@ class User(Base):
     email: Mapped[str] = mapped_column(String(200), unique=True, index=True)
     username: Mapped[str | None] = mapped_column(String(60), unique=True, index=True, nullable=True)
     password_hash: Mapped[str] = mapped_column(String(300))
+    birth_date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    phone: Mapped[str | None] = mapped_column(String(20), nullable=True)
     role: Mapped[str] = mapped_column(String(20), default="user")
     plan: Mapped[str] = mapped_column(String(20), default="free")
     plan_expires: Mapped[date | None] = mapped_column(Date, nullable=True)

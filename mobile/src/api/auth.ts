@@ -77,7 +77,14 @@ export async function authed<T>(path: string, init: { method?: string; body?: un
   return (res.status === 204 ? undefined : await res.json()) as T;
 }
 
-export const me = () => authed<ServerUser>("/me");
+export const me = () => authed<ServerUser & Profile>("/me");
+
+export type Profile = { username?: string | null; name: string; birthDate?: string | null; phone?: string | null };
+/** Cài đặt và quyền riêng tư: sửa hồ sơ, đổi mật khẩu, đồng ý xử lý AI, xoá tài khoản. */
+export const updateProfile = (p: Partial<{ name: string; username: string; birthDate: string; phone: string }>) => authed<ServerUser & Profile>("/me/profile", { method: "PATCH", body: p });
+export const changePassword = (currentPassword: string, newPassword: string) => authed<void>("/me/change-password", { body: { currentPassword, newPassword } });
+export const setConsent = (aiConsent: boolean) => authed<ServerUser>("/me/consent", { body: { aiConsent } });
+export const deleteAccount = (password: string) => authed<void>("/me/delete", { body: { password } });
 
 export async function logout() {
   const rt = await SecureStore.getItemAsync(REFRESH);
