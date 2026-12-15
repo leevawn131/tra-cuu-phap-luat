@@ -30,6 +30,16 @@ Cơ sở pháp lý tham khảo: văn bản quy phạm pháp luật không thuộ
 - Có thể có lỗi chép tay. Mỗi trích dẫn kèm đường dẫn nguồn để người dùng đối chiếu.
 - Chưa có nghị định, thông tư hướng dẫn (ví dụ Nghị định 145/2020/NĐ-CP, Nghị định 13/2023/NĐ-CP): cần nhập thủ công.
 
-## Phạm vi đã nạp (MVP)
+## Phạm vi đã nạp
 
-Bộ luật Dân sự 2015, Bộ luật Lao động 2019, Luật Nhà ở 2023, Luật Kinh doanh bất động sản 2023, Luật Bảo vệ quyền lợi người tiêu dùng 2023, Luật Giao dịch điện tử 2023, Luật Bảo vệ dữ liệu cá nhân 2025. Số điều và cảnh báo xem `docs/BAO-CAO-DU-LIEU.md`.
+Cập nhật 15/12/2026: **102 văn bản** (Hiến pháp 2013, 7 bộ luật, 94 luật), khoảng 39.300 đơn vị (điều, khoản). Danh sách đầy đủ ở `data/sources.yaml`, số điều và cảnh báo ở `docs/BAO-CAO-DU-LIEU.md`.
+
+Cách chọn: lấy từ danh mục `Thể loại:Luật Việt Nam` và `Thể loại:Bộ luật Việt Nam` trên Wikisource (chỉ trang `/wiki/`; trang phân trang của danh mục nằm ở `/w/index.php` bị robots.txt chặn nên các luật vần M–Z được dò theo tên trang). Ưu tiên bản mới nhất của mỗi luật, bỏ bản đã bị thay thế (ví dụ Luật Thuế giá trị gia tăng 2008, Luật Giao thông đường bộ 2008).
+
+Ghi chú:
+- Bộ tải đi đệ quy tối đa 3 tầng trang con (Phần, Chương), chỉ theo liên kết xuống trang con, không theo liên kết ngang, tối đa 200 trang mỗi văn bản.
+- Bộ tách nhận cả kiểu tiêu đề "Điều 1." , "Điều 1:" (văn bản cũ) và "Điều 1" (Hiến pháp 2013).
+- Bỏ Luật Phí và lệ phí 2015: trên Wikisource mới có bản quét, chưa có chữ.
+- Một số văn bản có cảnh báo đánh số hở một điều do lỗi định dạng ở trang nguồn (xem báo cáo chất lượng).
+- Trường `keywords` trong `data/sources.yaml` là từ người dân hay dùng (ví dụ "xe máy", "sổ đỏ", "ly hôn") để trang Văn bản pháp luật tìm ra đúng luật dù tên luật không chứa từ đó.
+- Nghị định, thông tư hướng dẫn (ví dụ mức phạt giao thông) phần lớn chưa có trên Wikisource: cần tải thủ công từ vanban.chinhphu.vn rồi nhập bằng `source: file`.

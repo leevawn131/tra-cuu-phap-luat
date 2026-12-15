@@ -68,10 +68,11 @@ export default function SummaryPanel() {
   return (
     <div className="stack" role="tabpanel" id="panel-summary" aria-labelledby="tab-summary">
       <div className="row"><QuotaBar /></div>
+      <div className="sum-input">
       <div className="ui-card stack">
         <h2>Dán văn bản cần tóm tắt</h2>
         <p className="muted" style={{ margin: 0 }}>Dán hợp đồng, điều khoản sử dụng hoặc văn bản pháp luật. Mỗi lần tóm tắt tính vào số câu hỏi trong ngày.</p>
-        <TextArea label="Nội dung văn bản" value={text} onChange={(e) => setText(e.target.value)} placeholder="Dán nội dung tại đây" rows={8} />
+        <TextArea label="Nội dung văn bản" value={text} onChange={(e) => setText(e.target.value)} placeholder="Dán nội dung tại đây" rows={10} />
         <div className="row">
           <Button icon="summarize" loading={busy && progress === 0} disabled={text.trim().length < 20 || busy || app.questionsLeft === 0} onClick={() => run(text, "Nội dung bạn vừa dán")}>Tóm tắt</Button>
           <Button variant="ghost" onClick={() => setText(sampleText)}>Dùng văn bản mẫu</Button>
@@ -79,7 +80,7 @@ export default function SummaryPanel() {
       </div>
 
       {canUpload ? (
-        <div className="ui-card stack">
+        <div className="ui-card stack sum-upload">
           <h2>Hoặc tải tệp lên <Badge tone="brand">Premium</Badge></h2>
           <AiConsent />
           <div className="dropzone">
@@ -94,6 +95,7 @@ export default function SummaryPanel() {
       ) : (
         <UpgradePrompt compact title="Tải tệp hợp đồng để tóm tắt là tính năng Premium" desc="Gói Free dùng được bằng cách dán văn bản. Nâng cấp để tải ảnh, PDF hoặc Word." />
       )}
+      </div>
 
       {error && <p role="alert" className="notice" style={{ borderColor: "var(--c-danger)", color: "var(--c-danger)" }}><Icon name="error" /> {error}</p>}
       {busy && progress === 0 && <p aria-live="polite" className="muted">Đang đọc tài liệu...</p>}

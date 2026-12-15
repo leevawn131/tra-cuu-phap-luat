@@ -12,38 +12,29 @@ export type AiAnswer = Canned & { source?: string; grounded?: boolean; notice?: 
 export type AiSummary = Summary & { sample?: boolean };
 
 const wait = <T,>(v: T, ms: number) => new Promise<T>((res) => setTimeout(() => res(v), ms));
-/** Lỗi do máy chủ trả về (hết lượt, quá nhanh, chưa đồng ý AI...) thì báo cho người dùng; lỗi mạng thì dùng dữ liệu mẫu. */
-const isServerError = (e: unknown) => e instanceof AuthError;
+/** Đã cấu hình máy chủ thì mọi lỗi (mạng, hết lượt, chưa đăng nhập...) đều báo rõ cho người dùng,
+ * không lặng lẽ trả câu mẫu (dễ tưởng AI trả lời sai). Chỉ chế độ demo mới dùng dữ liệu mẫu. */
+async function needSession() {
+  if (!(await accessToken())) throw new AuthError("Hãy đăng nhập để dùng AI pháp luật.");
+}
 
 export async function ask(question: string): Promise<AiAnswer> {
   if (DEMO) return { ...(await wait(cannedAnswer(question), 900)), sample: true };
-  try {
-    return await authed<AiAnswer>("/chat", { body: { question } });
-  } catch (e) {
-    if (isServerError(e)) throw e;
-    return { ...cannedAnswer(question), sample: true };
-  }
+  await needSession();
+  return authed<AiAnswer>("/chat", { body: { question } });
 }
 
 export async function summarizeText(text: string): Promise<AiSummary> {
   if (DEMO) return { ...(await wait(localSummarize(text), 900)), sample: true };
-  try {
-    return await authed<AiSummary>("/ai/summarize", { body: { text } });
-  } catch (e) {
-    if (isServerError(e)) throw e;
-    return { ...localSummarize(text), sample: true };
-  }
+  await needSession();
+  return authed<AiSummary>("/ai/summarize", { body: { text } });
 }
 
 /** F3: giải thích đoạn bôi đen hoặc nêu căn cứ, kèm ngữ cảnh hợp đồng. */
 export async function explain(quote: string, mode: "explain" | "basis", context: string): Promise<AiAnswer> {
   if (DEMO) return { ...(await wait(cannedAnswer(quote), 800)), sample: true };
-  try {
-    return await authed<AiAnswer>("/ai/explain", { body: { quote, mode, context: context.slice(0, 4000) } });
-  } catch (e) {
-    if (isServerError(e)) throw e;
-    return { ...cannedAnswer(quote), sample: true };
-  }
+  await needSession();
+  return authed<AiAnswer>("/ai/explain", { body: { quote, mode, context: context.slice(0, 4000) } });
 }
 
 /** F4: trích xuất thông tin hợp đồng bằng LLM ở máy chủ (chưa lưu). */

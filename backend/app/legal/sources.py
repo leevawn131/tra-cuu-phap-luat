@@ -16,6 +16,7 @@ class SourceDoc:
     field: str
     source: str
     domains: list[str] = field(default_factory=list)
+    keywords: list[str] = field(default_factory=list)  # từ người dân hay dùng, giúp tìm văn bản (vd. "xe máy")
     page: str | None = None
     path: str | None = None
     status: str | None = None

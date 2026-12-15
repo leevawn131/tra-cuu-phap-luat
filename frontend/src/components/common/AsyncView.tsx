@@ -8,7 +8,7 @@ type Props<T> = {
   error: boolean;
   data: T[] | undefined;
   retry: () => void;
-  empty: { title: string; description?: string };
+  empty: { title: string; description?: string; action?: ReactNode };
   rows?: number;
   children: (items: T[]) => ReactNode;
 };
@@ -26,6 +26,6 @@ export default function AsyncView<T>({ loading, error, data, retry, empty, rows 
   if (error) {
     return <EmptyState icon="wifi_off" title="Không tải được dữ liệu" description="Vui lòng kiểm tra kết nối mạng rồi thử lại." action={<Button onClick={retry} icon="refresh">Thử lại</Button>} />;
   }
-  if (!data || data.length === 0) return <EmptyState icon="search_off" title={empty.title} description={empty.description} />;
+  if (!data || data.length === 0) return <EmptyState icon="search_off" title={empty.title} description={empty.description} action={empty.action} />;
   return <>{children(data)}</>;
 }

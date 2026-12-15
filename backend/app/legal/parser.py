@@ -62,10 +62,11 @@ class Article:
 
 
 RE_PART = re.compile(r"^Phần thứ [^.]+(\.|$)", re.I)
-RE_CHAPTER = re.compile(r"^Chương ([IVXLC]+)\b\.?\s*(.*)$")
-RE_SECTION = re.compile(r"^Mục (\d+)\b\.?\s*(.*)$")
-RE_SUBSECTION = re.compile(r"^Tiểu mục (\d+)\b\.?\s*(.*)$")
-RE_ARTICLE = re.compile(r"^Điều (\d+[a-z]?)\.\s*(.*)$")
+RE_CHAPTER = re.compile(r"^Chương ([IVXLC]+)\b[.:]?\s*(.*)$")
+RE_SECTION = re.compile(r"^Mục (\d+)\b[.:]?\s*(.*)$")
+RE_SUBSECTION = re.compile(r"^Tiểu mục (\d+)\b[.:]?\s*(.*)$")
+# "Điều 1. Tên điều", "Điều 1: Tên điều" (văn bản cũ) hoặc chỉ "Điều 1" (Hiến pháp 2013)
+RE_ARTICLE = re.compile(r"^Điều (\d+[a-z]?)(?:\s*[.:]\s*(.*)|\s*)$")
 RE_CLAUSE = re.compile(r"^(\d+[a-z]?)\.\s+(.+)$")
 RE_POINT = re.compile(r"^([a-zđ])\)\s+")
 
@@ -128,7 +129,7 @@ def parse_articles(lines: list[str]) -> tuple[list[Article], list[str]]:
             else:
                 skip = False
                 seen.add(no)
-                cur = Article(no, f"Điều {no}. {m.group(2).strip()}".rstrip(". "), chapter, section)
+                cur = Article(no, f"Điều {no}. {(m.group(2) or '').strip()}".rstrip(". "), chapter, section)
                 arts.append(cur)
             i += 1
             continue

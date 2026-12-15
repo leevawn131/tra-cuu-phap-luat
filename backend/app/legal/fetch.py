@@ -22,6 +22,7 @@ logger = logging.getLogger("vnelaw.legal.fetch")
 BASE = "https://vi.wikisource.org"
 UA = "VNeLaw-MVP/0.1 (do an sinh vien Dai hoc Vinh; https://github.com/leevawn131/tra-cuu-phap-luat)"
 MIN_INTERVAL = 1.0
+MAX_PAGES = 200
 _last = 0.0
 _robots: urllib.robotparser.RobotFileParser | None = None
 
@@ -37,8 +38,12 @@ def _allowed(url: str) -> bool:
     return _robots.can_fetch(UA, url)
 
 
+def page_path(title: str) -> str:
+    return f"/wiki/{quote(title.replace(' ', '_'), safe='/()_,')}"
+
+
 def page_url(title: str) -> str:
-    return f"{BASE}/wiki/{quote(title.replace(' ', '_'), safe='/()_,')}"
+    return BASE + page_path(title)
 
 
 def _get(client: httpx.Client, url: str) -> str:
@@ -70,25 +75,35 @@ def _content(html: str) -> str:
 
 
 def fetch_wikisource(src: SourceDoc) -> Path:
-    """Tải trang chính và các trang con (theo liên kết trên trang chính), lưu HTML gốc vào data/raw/wikisource/<id>/."""
+    """Tải trang chính và các trang con (đệ quy tối đa 3 tầng: Phần, Chương...), lưu HTML gốc vào data/raw/wikisource/<id>/."""
     out = raw_dir(src.id)
     out.mkdir(parents=True, exist_ok=True)
+    for old in out.glob("*.html"):  # bản tải trước có thể nhiều trang hơn: xoá để không lẫn trang cũ
+        old.unlink()
     main = page_url(src.page)
+    manifest = [{"file": "000.html", "url": main}]
     with httpx.Client(headers={"User-Agent": UA}, timeout=60, follow_redirects=True) as c:
-        html = _get(c, main)
-        soup = BeautifulSoup(_content(html), "html.parser")
-        prefix = "/wiki/" + quote(src.page.replace(" ", "_"), safe="/()_,") + "/"
-        subs: list[str] = []
-        for a in soup.select("a[href]"):
-            href = a["href"].split("#")[0]
-            if href.startswith(prefix) and href not in subs:
-                subs.append(href)
-        manifest = [{"file": "000.html", "url": main}]
-        (out / "000.html").write_text(_content(html), encoding="utf-8")
-        for i, href in enumerate(subs, 1):
-            url = BASE + href
-            (out / f"{i:03d}.html").write_text(_content(_get(c, url)), encoding="utf-8")
-            manifest.append({"file": f"{i:03d}.html", "url": url})
+        html = _content(_get(c, main))
+        (out / "000.html").write_text(html, encoding="utf-8")
+        seen = {page_path(src.page)}
+
+        def walk(path: str, page_html: str, depth: int) -> None:
+            # Chỉ đi xuống trang con của chính trang này (Phần -> Chương), không theo liên kết ngang
+            # (trang trước, trang sau) để giữ đúng thứ tự nội dung.
+            if depth > 3 or len(manifest) >= MAX_PAGES:
+                return
+            for a in BeautifulSoup(page_html, "html.parser").select("a[href]"):
+                href = a["href"].split("#")[0]
+                if not href.startswith(path + "/") or href in seen or len(manifest) >= MAX_PAGES:
+                    continue
+                seen.add(href)
+                sub = _content(_get(c, BASE + href))
+                name = f"{len(manifest):03d}.html"
+                (out / name).write_text(sub, encoding="utf-8")
+                manifest.append({"file": name, "url": BASE + href})
+                walk(href, sub, depth + 1)
+
+        walk(page_path(src.page), html, 1)
     meta = {
         "source": "vi.wikisource.org",
         "page": src.page,

@@ -1,6 +1,7 @@
 """Dữ liệu tra cứu công khai: tin tức, văn bản, hợp đồng mẫu, luật sư, từ điển."""
 
 import json
+import re
 import unicodedata
 from datetime import date
 from pathlib import Path
@@ -14,6 +15,8 @@ from app.core.config import get_settings
 from app.db.session import get_db
 from app.deps import current_user
 from app.models import DocRow, LawyerProfileRow, LawyerRow, LegalDocument, LegalUnit, NewsRow, TemplateRow, User
+from app.legal.search import tokens
+from app.legal.sources import load_sources
 from app.schemas import LawyerProfileIn, PromoIn
 
 router = APIRouter(tags=["Tra cứu"])
@@ -29,6 +32,33 @@ def hit(text: str, q: str | None) -> bool:
     return not q or norm(q.strip()) in norm(text)
 
 
+def _fold(s: str, accents: bool) -> str:
+    s = unicodedata.normalize("NFC", s).lower()
+    return s if accents else norm(s)
+
+
+def match_level(text: str, q: str | None) -> int:
+    """2: khớp nguyên cụm; 1: chứa đủ mọi từ khoá quan trọng (bỏ từ chung như luật, văn bản); 0: không khớp.
+
+    So theo nguyên từ. Gõ có dấu thì giữ dấu khi so (tránh "sổ đỏ" khớp nhầm "số", "do");
+    gõ không dấu thì so không dấu.
+    """
+    if not q or not q.strip():
+        return 2
+    accents = norm(q) != unicodedata.normalize("NFC", q).lower()
+    t, qq = _fold(text, accents), _fold(q.strip(), accents)
+    word = lambda w: re.search(rf"(?<!\w){re.escape(w)}(?!\w)", t) is not None  # noqa: E731
+    if word(qq):
+        return 2
+    keep = {norm(w) for w in tokens(q)}
+    toks = [w for w in re.findall(r"\w+", qq) if norm(w) in keep]
+    return 1 if toks and all(word(w) for w in toks) else 0
+
+
+def hit_all(text: str, q: str | None) -> bool:
+    return match_level(text, q) > 0
+
+
 @router.get("/news")
 def list_news(category: str | None = None, q: str | None = None, db: Session = Depends(get_db)):
     rows = db.query(NewsRow).order_by(NewsRow.date.desc(), NewsRow.id.desc()).all()
@@ -41,6 +71,20 @@ def get_news(news_id: int, db: Session = Depends(get_db)):
     if row is None:
         raise HTTPException(404, "Không tìm thấy bài viết")
     return row.data
+
+
+_KW: dict[str, str] | None = None
+
+
+def _keywords(doc_id: str) -> str:
+    """Từ khoá đời thường khai báo trong data/sources.yaml (đọc một lần)."""
+    global _KW
+    if _KW is None:
+        try:
+            _KW = {s.id: " ".join(s.keywords) for s in load_sources()}
+        except Exception:  # noqa: BLE001 - thiếu tệp cấu hình thì chỉ tìm theo tiêu đề
+            _KW = {}
+    return _KW.get(doc_id, "")
 
 
 def _real_doc(d: LegalDocument, outline: list[str]) -> dict:
@@ -98,9 +142,13 @@ def list_documents(
             continue
         if only_new and not d.get("isNew"):
             continue
-        if not hit(" ".join([d["title"], d["number"], d["field"], d["summary"]]), q):
+        level = match_level(" ".join([d["title"], d["number"], d["field"], d["summary"], _keywords(d["id"])]), q)
+        if not level:
             continue
-        out.append(d)
+        out.append((level, d))
+    # Có văn bản khớp nguyên cụm thì bỏ các văn bản chỉ khớp lẻ từng từ (tránh nhiễu, vd. "bản quyền" khớp "quyền").
+    best = max((lv for lv, _ in out), default=0)
+    out = [d for lv, d in out if lv == best]
     # Văn bản thật trước dữ liệu minh hoạ; có từ khoá thì văn bản khớp ở tiêu đề lên trước; sau đó mới đến ngày hiệu lực.
     in_title = (lambda d: 0 if norm(q.strip()) in norm(d["title"]) else 1) if q else (lambda d: 0)
     return sorted(out, key=lambda d: (d["sample"], in_title(d), -int((d["effectiveDate"] or "0").replace("-", ""))))

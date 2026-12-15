@@ -52,6 +52,8 @@ export const documents: LegalDoc[] = [
     summary: "Nội dung mô tả minh hoạ về nghị quyết, thay bằng dữ liệu thật." },
 ];
 
-export const docFields = Array.from(new Set(documents.map((d) => d.field))).sort();
-export const docYears = Array.from(new Set(documents.map((d) => d.year))).sort((a, b) => b - a);
+// Lĩnh vực và năm dùng cho bộ lọc: gồm cả dữ liệu mẫu và các văn bản thật đã nạp ở backend (data/sources.yaml).
+const REAL_FIELDS = ["Giao thông", "Đất đai", "Doanh nghiệp", "Tài chính", "Thuế", "Lao động", "Y tế", "Hành chính", "Dân sự", "Hôn nhân và gia đình", "Tố tụng", "Hình sự", "Sở hữu trí tuệ", "Công nghệ thông tin", "Môi trường", "Xây dựng", "Nhà ở", "Tiêu dùng", "Dữ liệu cá nhân", "Giáo dục", "Hiến pháp"];
+export const docFields = Array.from(new Set([...documents.map((d) => d.field), ...REAL_FIELDS])).sort((a, b) => a.localeCompare(b, "vi"));
+export const docYears = Array.from(new Set([...documents.map((d) => d.year), ...Array.from({ length: 27 }, (_, i) => 2026 - i)])).sort((a, b) => b - a);
 export const docById = (id: string) => documents.find((d) => d.id === id);

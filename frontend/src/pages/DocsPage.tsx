@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+import Icon from "../components/ui/Icon";
 import { useState } from "react";
 import PageHead from "../components/common/PageHead";
 import AsyncView from "../components/common/AsyncView";
@@ -48,7 +50,7 @@ export default function DocsPage({ mode }: { mode: DocsMode }) {
           <h2>{loading ? "Đang tìm..." : `${data?.length ?? 0} văn bản`}</h2>
           <span className="muted small">Một số văn bản là dữ liệu minh hoạ, đã có nhãn. Hãy đối chiếu nguồn chính thức.</span>
         </div>
-        <AsyncView loading={loading} error={error} data={data} retry={retry} empty={{ title: "Không tìm thấy văn bản phù hợp", description: "Thử bỏ bớt bộ lọc hoặc dùng từ khoá khác." }}>
+        <AsyncView loading={loading} error={error} data={data} retry={retry} empty={{ title: "Không tìm thấy văn bản phù hợp", description: "Kho văn bản đang nạp dần nên có thể chưa có nội dung này. Thử bỏ bớt bộ lọc, dùng từ khoá khác, hoặc hỏi trợ lý AI.", action: q ? <Link className="ui-btn ui-btn--secondary" to={`/ai?q=${encodeURIComponent(q)}`}><Icon name="smart_toy" size={20} /> Hỏi AI về &ldquo;{q}&rdquo;</Link> : undefined }}>
           {(items) => <div className="list">{items.map((d) => <DocCard key={d.id} doc={d} />)}</div>}
         </AsyncView>
       </div>

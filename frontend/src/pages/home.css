@@ -6,7 +6,7 @@
 .home-hero { position: relative; padding: var(--s-8) 0; background-color: var(--c-navy); background-size: cover; background-position: center; color: var(--c-white); isolation: isolate; }
 .home-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--c-navy-a90) 0%, var(--c-navy-a82) 60%, var(--c-navy-a94) 100%); }
 .home-hero-inner { text-align: center; }
-.home-hero-eyebrow { margin: 0 0 var(--s-3); font-weight: 600; color: var(--c-mint); letter-spacing: 0.02em; }
+.home-hero-eyebrow { margin: 0 0 var(--s-3); font-weight: 600; color: var(--c-white); letter-spacing: 0.02em; }
 .home-hero h1 { margin: 0 auto var(--s-6); max-width: 18ch; font-size: clamp(30px, 5vw, 52px); line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
 .chips { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s-2); margin-top: var(--s-4); font-size: var(--fs-sm); }
 .chips span { color: var(--c-on-dark-2); }
