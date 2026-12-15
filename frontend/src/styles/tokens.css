@@ -1,0 +1,132 @@
+/* Token thiết kế VNeLaw. Màu lấy từ logo (đã đối chiếu: navy #042656, emerald #028B5F). */
+:root {
+  /* Thương hiệu */
+  --c-navy: #042656;
+  --c-navy-700: #0a3a7a;
+  --c-navy-900: #021a3c;
+  --c-emerald: #028b5f;
+  --c-emerald-700: #02704d;
+  --c-emerald-100: #d9f2e9;
+  --c-emerald-50: #eef9f4;
+
+  /* Nền và chữ */
+  --c-bg: #f4f6fa;
+  --c-surface: #ffffff;
+  --c-surface-2: #eef2f7;
+  --c-ink: #0e1b2e;
+  --c-muted: #55637a;
+  --c-line: #e2e8f0;
+
+  --c-white: #ffffff;
+  --c-navy-600: #07407a;
+  --c-navy-50: #eef3fb;
+  --c-navy-100: #dce7f7;
+  --c-blue-50: #eff6ff;
+  --c-blue-700: #1d4ed8;
+  --c-amber-50: #fffbeb;
+  --c-amber-700: #b45309;
+  --c-purple-50: #f5f3ff;
+  --c-purple-700: #6d28d9;
+  --c-mint: #a8e8cf;
+  --c-on-dark: #dbe6f5;
+  --c-on-dark-2: #c8d6ea;
+  --c-line-2: #edf2f7;
+  --c-warn-border: #f2d08a;
+  --c-info-bg: #e4eefb;
+  --c-mark: #fff6dc;
+  --c-overlay: rgba(2, 26, 60, 0.55);
+  --c-navy-a90: rgba(4, 38, 86, 0.9);
+  --c-navy-a82: rgba(4, 38, 86, 0.82);
+  --c-navy-a94: rgba(2, 26, 60, 0.94);
+  --c-glass-0: rgba(255, 255, 255, 0.08);
+  --c-glass-1: rgba(255, 255, 255, 0.14);
+  --c-glass-2: rgba(255, 255, 255, 0.18);
+  --c-glass-3: rgba(255, 255, 255, 0.26);
+  --c-glass-4: rgba(255, 255, 255, 0.35);
+
+  /* Trạng thái */
+  --c-info: #1d5fb8;
+  --c-warn: #8a5300;
+  --c-warn-bg: #fdf0d5;
+  --c-danger: #b3261e;
+  --c-danger-bg: #fbe3e0;
+  --c-ok: #1b7a4b;
+  --c-ok-bg: #dcf3e6;
+  --c-focus: #1d5fb8;
+
+  /* Khoảng cách, thang 4/8 px */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+
+  /* Góc bo và bóng */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-pill: 999px;
+  --shadow-1: 0 1px 2px rgba(4, 38, 86, 0.04), 0 1px 3px rgba(4, 38, 86, 0.06);
+  --shadow-2: 0 6px 16px rgba(4, 38, 86, 0.08), 0 2px 6px rgba(4, 38, 86, 0.05);
+  --shadow-3: 0 16px 36px rgba(4, 38, 86, 0.14), 0 4px 12px rgba(4, 38, 86, 0.06);
+  --shadow-glow: 0 8px 24px rgba(2, 139, 95, 0.16);
+
+  /* Chữ */
+  --font: "Google Sans Flex Variable", Inter, Roboto, system-ui, sans-serif;
+  --fs-sm: 14px;
+  --fs-base: 16px;
+  --fs-lg: 18px;
+  --fs-xl: 24px;
+  --fs-2xl: 32px;
+
+  /* Chuyển động */
+  --t-fast: 150ms;
+  --t-base: 220ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Vùng bấm tối thiểu và chiều cao thanh đầu */
+  --tap: 44px;
+  --header-h: 68px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast: 0ms;
+    --t-base: 0ms;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Material Symbols Rounded (bản rút gọn, tạo bằng npm run icons) */
+@font-face {
+  font-family: "Material Symbols Rounded";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("../assets/fonts/material-symbols-rounded-subset.woff2") format("woff2");
+}
+.material-symbols-rounded {
+  font-family: "Material Symbols Rounded";
+  font-weight: normal;
+  font-style: normal;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: "liga";
+  font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+  font-size: 24px;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  line-height: 1;
+  user-select: none;
+  flex-shrink: 0;
+}

@@ -1,0 +1,31 @@
+# Môi trường chạy thử trên VPS: PostgreSQL + pgvector, backend, frontend tĩnh và HTTPS qua Caddy.
+# Chuẩn bị: backend/.env (xem .env.example), biến DOMAIN và POSTGRES_PASSWORD trong .env ở thư mục gốc.
+# Chạy: docker compose -f docker-compose.prod.yml up -d --build
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: vnelaw
+      POSTGRES_USER: vnelaw
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?đặt POSTGRES_PASSWORD}
+    volumes: [pgdata:/var/lib/postgresql/data, ./backups:/backups]
+    restart: unless-stopped
+  backend:
+    build: ./backend
+    env_file: ./backend/.env
+    environment:
+      DATABASE_URL: postgresql+psycopg://vnelaw:${POSTGRES_PASSWORD}@db:5432/vnelaw
+      DATA_DIR: /data
+      JOBS_INTERVAL_MINUTES: "60"
+    volumes: [./data:/data, models:/models_cache]
+    depends_on: [db]
+    restart: unless-stopped
+  web:
+    image: caddy:2
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    volumes: [./Caddyfile:/etc/caddy/Caddyfile, ./frontend/dist:/srv, caddy_data:/data]
+    depends_on: [backend]
+    restart: unless-stopped
+volumes: {pgdata: {}, models: {}, caddy_data: {}}

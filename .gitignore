@@ -1,0 +1,28 @@
+# Bỏ qua mọi file ở thư mục gốc (CLAUDE.md, PROGRESS.md, RUN.md, README.md, DATABASE.txt, logo, báo cáo .docx...)
+/*
+# Chỉ giữ lại 3 thư mục mã nguồn và chính file này
+!/.gitignore
+!/backend/
+!/frontend/
+!/mobile/
+
+# Hạ tầng MVP ở thư mục gốc được theo dõi
+!/docker-compose.yml
+!/docker-compose.prod.yml
+!/Caddyfile
+!/docs/
+!/.github/
+!/data/
+/data/raw/*
+!/data/raw/README.md
+/data/processed/
+/data/cache/
+!/README.md
+!/dev.sh
+# Không bao giờ commit bí mật hay dữ liệu người dùng
+**/.env
+**/.env.*
+!**/.env.example
+**/*.db
+**/uploads/
+**/models_cache/

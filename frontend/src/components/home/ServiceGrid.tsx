@@ -5,8 +5,8 @@ export default function ServiceGrid() {
   return (
     <section className="container home-block">
       <div className="home-head">
-        <h3>Dịch vụ pháp lý trực tuyến</h3>
-        <p>Bộ công cụ tra cứu phục vụ người dân, doanh nghiệp và cán bộ.</p>
+        <h2>Quản lý hợp đồng, luật sư &amp; tiện ích mở rộng</h2>
+        <p>Theo dõi hạn hợp đồng, nhận cảnh báo văn bản mới và kết nối chuyên gia khi cần.</p>
       </div>
       <div className="service-grid">
         {services.map((s) => <ServiceCard key={s.title} s={s} />)}

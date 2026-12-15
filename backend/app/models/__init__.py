@@ -1,0 +1,17 @@
+from app.models.entities import (  # noqa: F401
+    ConsultRow,
+    ContractRow,
+    DocRow,
+    EmailToken,
+    LawyerProfileRow,
+    LawyerRow,
+    LegalChange,
+    LegalDocument,
+    LegalUnit,
+    NewsRow,
+    Notification,
+    RefreshToken,
+    TemplateRow,
+    Usage,
+    User,
+)

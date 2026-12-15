@@ -1,0 +1,40 @@
+import type { AppUser, Role, ServerPlan } from "../state/context";
+import { addDays, todayISO } from "./format";
+
+const KEY = "vnelaw-accounts-v1";
+type Acc = Record<string, { name: string; role: Role; password: string }>;
+
+const read = (): Acc => {
+  try { return JSON.parse(localStorage.getItem(KEY) ?? "{}") as Acc; } catch { return {}; }
+};
+
+export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export function registerAccount(name: string, email: string, password: string, role: Role): AppUser {
+  const acc = read();
+  acc[email.toLowerCase()] = { name, role, password };
+  try { localStorage.setItem(KEY, JSON.stringify(acc)); } catch { /* bỏ qua */ }
+  return { name, email, role };
+}
+
+/** Đăng nhập mô phỏng: tài khoản chưa đăng ký sẽ được tạo tạm với vai trò Người dùng. */
+/** Tài khoản demo có sẵn để thử các gói (mật khẩu chung 12345678). Khớp backend/app/seed.py. */
+const PRESET: Record<string, { name: string; role: Role; password: string; plan: "premium" | "business" }> = {
+  premium: { name: "Premium", role: "user", password: "12345678", plan: "premium" },
+  doanhnghiep: { name: "Doanh nghiệp", role: "user", password: "12345678", plan: "business" },
+};
+
+export function presetPlan(login: string): ServerPlan | null {
+  const p = PRESET[login.toLowerCase()];
+  return p ? { plan: p.plan, planExpires: addDays(todayISO(), 365), trialUsed: true } : null;
+}
+
+export function loginAccount(email: string, password: string): { user?: AppUser; error?: string } {
+  const pre = PRESET[email.toLowerCase()];
+  if (pre) return pre.password === password ? { user: { name: pre.name, email: `${email.toLowerCase()}@demo.vnelaw`, role: pre.role } } : { error: "Mật khẩu chưa đúng. Hãy thử lại." };
+  const a = read()[email.toLowerCase()];
+  if (a && a.password !== password) return { error: "Mật khẩu chưa đúng. Hãy thử lại." };
+  if (a) return { user: { name: a.name, email, role: a.role } };
+  return { user: { name: email.split("@")[0], email, role: "user" } };
+}
+

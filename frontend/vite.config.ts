@@ -4,4 +4,14 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  server: {
+    allowedHosts: ['kymberly-nonsubmergible-yahir.ngrok-free.dev'],
+    proxy: {
+      '/api/': {
+        target: 'http://127.0.0.1:8010',
+        changeOrigin: true,
+        rewrite: (path) => path.slice('/api'.length),
+      },
+    },
+  },
 })

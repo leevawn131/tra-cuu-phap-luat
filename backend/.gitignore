@@ -1,5 +1,6 @@
 # Môi trường ảo
 .venv/
+.venv-linux/
 venv/
 env/
 
@@ -33,4 +34,6 @@ tmp/
 # Model AI tải về (rất nặng)
 models_cache/
 .cache/
-huggingface/
+huggingface/*.db
+__pycache__/
+.pytest_cache/

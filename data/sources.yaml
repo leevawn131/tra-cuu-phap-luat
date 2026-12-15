@@ -1,0 +1,863 @@
+# Danh sách văn bản pháp luật nạp vào CSDL (phạm vi MVP). Thêm văn bản mới: thêm một mục rồi chạy
+#   cd backend; .\.venv\Scripts\python.exe -m app.legal.cli update
+#
+# source: wikisource  -> lấy qua API chính thức của vi.wikisource.org (phạm vi công cộng), title là tên trang
+# source: file        -> tệp do bạn tự đặt trong data/raw/files/ (PDF, DOCX, HTML, TXT), path là tên tệp
+# domains: lĩnh vực dùng để đối chiếu với hợp đồng (thue-nha, dan-su, lao-dong, dich-vu-truc-tuyen, du-lieu-ca-nhan, bat-dong-san, tieu-dung)
+# status, replaced_by: ghi đè tình trạng hiệu lực nếu biết chắc (không thì để hệ thống đọc từ nguồn)
+
+documents:
+  - id: blds-2015
+    title: Bộ luật Dân sự 2015
+    kind: Bộ luật
+    field: Dân sự
+    domains: [dan-su, thue-nha, mua-ban, dich-vu-truc-tuyen, vay]
+    source: wikisource
+    page: Bộ luật Dân sự nước Cộng hòa xã hội chủ nghĩa Việt Nam 2015
+
+  - id: blld-2019
+    title: Bộ luật Lao động 2019
+    kind: Bộ luật
+    field: Lao động
+    domains: [lao-dong]
+    source: wikisource
+    page: Bộ luật Lao động nước Cộng hòa xã hội chủ nghĩa Việt Nam 2019
+
+  - id: lnha-2023
+    title: Luật Nhà ở 2023
+    kind: Luật
+    field: Nhà ở
+    domains: [thue-nha, bat-dong-san]
+    source: wikisource
+    page: Luật Nhà ở nước Cộng hòa xã hội chủ nghĩa Việt Nam 2023
+
+  - id: lkdbds-2023
+    title: Luật Kinh doanh bất động sản 2023
+    kind: Luật
+    field: Nhà ở
+    domains: [thue-nha, bat-dong-san]
+    source: wikisource
+    page: Luật Kinh doanh bất động sản nước Cộng hòa xã hội chủ nghĩa Việt Nam 2023
+
+  - id: lbvqlntd-2023
+    title: Luật Bảo vệ quyền lợi người tiêu dùng 2023
+    kind: Luật
+    field: Tiêu dùng
+    domains: [dich-vu-truc-tuyen, tieu-dung, mua-ban]
+    source: wikisource
+    page: Luật Bảo vệ quyền lợi người tiêu dùng nước Cộng hòa xã hội chủ nghĩa Việt Nam 2023
+
+  - id: lgddt-2023
+    title: Luật Giao dịch điện tử 2023
+    kind: Luật
+    field: Dân sự
+    domains: [dich-vu-truc-tuyen]
+    source: wikisource
+    page: Luật Giao dịch điện tử nước Cộng hòa xã hội chủ nghĩa Việt Nam 2023
+
+  - id: lbvdlcn-2025
+    title: Luật Bảo vệ dữ liệu cá nhân 2025
+    kind: Luật
+    field: Dữ liệu cá nhân
+    domains: [du-lieu-ca-nhan, dich-vu-truc-tuyen]
+    source: wikisource
+    page: Luật Bảo vệ dữ liệu cá nhân nước Cộng hòa xã hội chủ nghĩa Việt Nam 2025
+
+# Chưa tìm thấy trên nguồn được phép (cần đặt tệp vào data/raw/files/ rồi bỏ dấu # ở dưới):
+#  - id: nd145-2020
+#    title: Nghị định 145/2020/NĐ-CP hướng dẫn Bộ luật Lao động về điều kiện lao động và quan hệ lao động
+#    kind: Nghị định
+#    field: Lao động
+#    domains: [lao-dong]
+#    source: file
+#    path: nd-145-2020.pdf
+#  - id: nd13-2023
+#    title: Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân
+#    kind: Nghị định
+#    field: Dữ liệu cá nhân
+#    domains: [du-lieu-ca-nhan]
+#    source: file
+#    path: nd-13-2023.pdf
+
+# ---- Mở rộng (15/12/2026): các luật, bộ luật đã kiểm tra có toàn văn trên vi.wikisource.org ----
+# Bỏ Luật Phí và lệ phí 2015: trên Wikisource mới là bản quét, chưa có chữ.
+
+  - id: luat-trat-tu-an-toan-giao-thong-duong-bo-2024
+    title: Luật Trật tự, an toàn giao thông đường bộ 2024
+    kind: Luật
+    field: Giao thông
+    domains: []
+    keywords: [xe máy, mô tô, ô tô, giấy phép lái xe, bằng lái, nồng độ cồn, vượt đèn đỏ, mũ bảo hiểm, tốc độ, trừ điểm]
+    source: wikisource
+    page: Luật Trật tự, an toàn giao thông đường bộ nước Cộng hòa xã hội chủ nghĩa Việt Nam 2024
+
+  - id: luat-duong-bo-2024
+    title: Luật Đường bộ 2024
+    kind: Luật
+    field: Giao thông
+    domains: []
+    keywords: [xe máy, ô tô, đường cao tốc, phí đường bộ, trạm thu phí]
+    source: wikisource
+    page: Luật Đường bộ nước Cộng hòa xã hội chủ nghĩa Việt Nam 2024
+
+  - id: luat-duong-sat-2025
+    title: Luật Đường sắt 2025
+    kind: Luật
+    field: Giao thông
+    domains: []
+    source: wikisource
+    page: Luật Đường sắt nước Cộng hòa xã hội chủ nghĩa Việt Nam 2025
+
+  - id: luat-dat-dai-2024
+    title: Luật Đất đai 2024
+    kind: Luật
+    field: Đất đai
+    domains: [bat-dong-san, thue-nha]
+    keywords: [sổ đỏ, sổ hồng, giấy chứng nhận quyền sử dụng đất, chuyển nhượng đất, thu hồi đất, bồi thường]
+    source: wikisource
+    page: Luật Đất đai nước Cộng hòa xã hội chủ nghĩa Việt Nam 2024
+
+  - id: luat-doanh-nghiep-2020
+    title: Luật Doanh nghiệp 2020
+    kind: Luật
+    field: Doanh nghiệp
+    domains: [dich-vu]
+    keywords: [thành lập công ty, đăng ký kinh doanh, cổ phần, TNHH]
+    source: wikisource
+    page: Luật Doanh nghiệp nước Cộng hòa xã hội chủ nghĩa Việt Nam 2020
+
+  - id: luat-hon-nhan-va-gia-dinh-2014
+    title: Luật Hôn nhân và gia đình 2014
+    kind: Luật
+    field: Hôn nhân và gia đình
+    domains: [dan-su]
+    keywords: [ly hôn, kết hôn, nuôi con, cấp dưỡng, tài sản chung]
+    source: wikisource
+    page: Luật hôn nhân và gia đình nước Cộng hòa xã hội chủ nghĩa Việt Nam 2014
+
+  - id: luat-dau-tu-2020
+    title: Luật Đầu tư 2020
+    kind: Luật
+    field: Doanh nghiệp
+    domains: []
+    source: wikisource
+    page: Luật Đầu tư nước Cộng hòa xã hội chủ nghĩa Việt Nam 2020
+
+  - id: luat-thuong-mai-2005
+    title: Luật Thương mại 2005
+    kind: Luật
+    field: Doanh nghiệp
+    domains: [mua-ban, dich-vu]
+    keywords: [mua bán hàng hóa, khuyến mại, đại lý, phạt vi phạm hợp đồng]
+    source: wikisource
+    page: Luật Thương mại nước Cộng hòa xã hội chủ nghĩa Việt Nam 2005
+
+  - id: luat-hop-tac-xa-2023
+    title: Luật Hợp tác xã 2023
+    kind: Luật
+    field: Doanh nghiệp
+    domains: []
+    source: wikisource
+    page: Luật Hợp tác xã nước Cộng hòa xã hội chủ nghĩa Việt Nam 2023
+
+  - id: luat-pha-san-2014
+    title: Luật Phá sản 2014
+    kind: Luật
+    field: Doanh nghiệp
+    domains: []
+    source: wikisource
+    page: Luật phá sản nước Cộng hòa xã hội chủ nghĩa Việt Nam 2014
+
+  - id: luat-canh-tranh-2018
+    title: Luật Cạnh tranh 2018
+    kind: Luật
+    field: Doanh nghiệp
+    domains: []
+    source: wikisource
+    page: Luật Cạnh tranh nước Cộng hòa xã hội chủ nghĩa Việt Nam 2018
+
+  - id: luat-dau-thau-2023
+    title: Luật Đấu thầu 2023
+    kind: Luật
+    field: Doanh nghiệp
+    domains: []
+    source: wikisource
+    page: Luật Đấu thầu nước Cộng hòa xã hội chủ nghĩa Việt Nam 2023
+
+  - id: luat-ho-tro-doanh-nghiep-nho-va-vua-2017
+    title: Luật Hỗ trợ doanh nghiệp nhỏ và vừa 2017
+    kind: Luật
+    field: Doanh nghiệp
+    domains: []
+    source: wikisource
+    page: Luật Hỗ trợ doanh nghiệp nhỏ và vừa nước Cộng hòa xã hội chủ nghĩa Việt Nam 2017
+
+  - id: luat-trong-tai-thuong-mai-2010
+    title: Luật Trọng tài thương mại 2010
+    kind: Luật
+    field: Doanh nghiệp
+    domains: [mua-ban, dich-vu]
+    source: wikisource
+    page: Luật Trọng tài thương mại nước Cộng hòa xã hội chủ nghĩa Việt Nam 2010
+
+  - id: luat-quang-cao-2012
+    title: Luật Quảng cáo 2012
+    kind: Luật
+    field: Doanh nghiệp
+    domains: []
+    source: wikisource
+    page: Luật Quảng cáo nước Cộng hòa xã hội chủ nghĩa Việt Nam 2012
+
+  - id: luat-chung-khoan-2019
+    title: Luật Chứng khoán 2019
+    kind: Luật
+    field: Tài chính
+    domains: []
+    source: wikisource
+    page: Luật Chứng khoán nước Cộng hòa xã hội chủ nghĩa Việt Nam 2019
+
+  - id: luat-cac-to-chuc-tin-dung-2024
+    title: Luật Các tổ chức tín dụng 2024
+    kind: Luật
+    field: Tài chính
+    domains: [vay]
+    source: wikisource
+    page: Luật Các tổ chức tín dụng nước Cộng hòa xã hội chủ nghĩa Việt Nam 2024
+
+  - id: luat-kinh-doanh-bao-hiem-2022
+    title: Luật Kinh doanh bảo hiểm 2022
+    kind: Luật
+    field: Tài chính
+    domains: []
+    source: wikisource
+    page: Luật Kinh doanh bảo hiểm nước Cộng hòa xã hội chủ nghĩa Việt Nam 2022
+
+  - id: luat-ke-toan-2015
+    title: Luật Kế toán 2015
+    kind: Luật
+    field: Tài chính
+    domains: []
+    source: wikisource
+    page: Luật kế toán nước Cộng hòa xã hội chủ nghĩa Việt Nam 2015
+
+  - id: luat-gia-2023
+    title: Luật Giá 2023
+    kind: Luật
+    field: Tài chính
+    domains: []
+    source: wikisource
+    page: Luật Giá nước Cộng hòa xã hội chủ nghĩa Việt Nam 2023
+
+  - id: luat-ngan-sach-nha-nuoc-2015
+    title: Luật Ngân sách nhà nước 2015
+    kind: Luật
+    field: Tài chính
+    domains: []
+    source: wikisource
+    page: Luật ngân sách nhà nước nước Cộng hòa xã hội chủ nghĩa Việt Nam 2015
+
+  - id: luat-quan-ly-thue-2019
+    title: Luật Quản lý thuế 2019
+    kind: Luật
+    field: Thuế
+    domains: []
+    source: wikisource
+    page: Luật Quản lý thuế nước Cộng hòa xã hội chủ nghĩa Việt Nam 2019
+
+  - id: luat-thue-thu-nhap-ca-nhan-2007
+    title: Luật Thuế thu nhập cá nhân 2007
+    kind: Luật
+    field: Thuế
+    domains: [lao-dong]
+    keywords: [thuế TNCN, quyết toán thuế, giảm trừ gia cảnh, tiền lương]
+    source: wikisource
+    page: Luật Thuế thu nhập cá nhân nước Cộng hòa xã hội chủ nghĩa Việt Nam 2007
+
+  - id: luat-thue-gia-tri-gia-tang-2024
+    title: Luật Thuế giá trị gia tăng 2024
+    kind: Luật
+    field: Thuế
+    domains: [mua-ban, dich-vu]
+    source: wikisource
+    page: Luật Thuế giá trị gia tăng nước Cộng hòa xã hội chủ nghĩa Việt Nam 2024
+
+  - id: luat-thue-thu-nhap-doanh-nghiep-2025
+    title: Luật Thuế thu nhập doanh nghiệp 2025
+    kind: Luật
+    field: Thuế
+    domains: []
+    source: wikisource
+    page: Luật Thuế thu nhập doanh nghiệp nước Cộng hòa xã hội chủ nghĩa Việt Nam 2025
+
+  - id: luat-thue-tieu-thu-dac-biet-2008
+    title: Luật Thuế tiêu thụ đặc biệt 2008
+    kind: Luật
+    field: Thuế
+    domains: []
+    source: wikisource
+    page: Luật Thuế tiêu thụ đặc biệt nước Cộng hòa xã hội chủ nghĩa Việt Nam 2008
+
+  - id: luat-bao-hiem-xa-hoi-2024
+    title: Luật Bảo hiểm xã hội 2024
+    kind: Luật
+    field: Lao động
+    domains: [lao-dong]
+    keywords: [lương hưu, thai sản, ốm đau, BHXH, rút bảo hiểm một lần]
+    source: wikisource
+    page: Luật Bảo hiểm xã hội nước Cộng hòa xã hội chủ nghĩa Việt Nam 2024
+
+  - id: luat-bao-hiem-y-te-2008
+    title: Luật bảo hiểm y tế 2008
+    kind: Luật
+    field: Y tế
+    domains: [lao-dong]
+    keywords: [BHYT, thẻ bảo hiểm y tế, khám chữa bệnh]
+    source: wikisource
+    page: Luật bảo hiểm y tế nước Cộng hòa xã hội chủ nghĩa Việt Nam 2008
+
+  - id: luat-viec-lam-2025
+    title: Luật Việc làm 2025
+    kind: Luật
+    field: Lao động
+    domains: [lao-dong]
+    keywords: [thất nghiệp, trợ cấp thất nghiệp, bảo hiểm thất nghiệp]
+    source: wikisource
+    page: Luật Việc làm nước Cộng hòa xã hội chủ nghĩa Việt Nam 2025
+
+  - id: luat-an-toan-ve-sinh-lao-dong-2015
+    title: Luật an toàn, vệ sinh lao động 2015
+    kind: Luật
+    field: Lao động
+    domains: [lao-dong]
+    source: wikisource
+    page: Luật an toàn, vệ sinh lao động nước Cộng hòa xã hội chủ nghĩa Việt Nam 2015
+
+  - id: luat-cong-doan-2024
+    title: Luật Công đoàn 2024
+    kind: Luật
+    field: Lao động
+    domains: [lao-dong]
+    source: wikisource
+    page: Luật Công đoàn nước Cộng hòa xã hội chủ nghĩa Việt Nam 2024
+
+  - id: luat-can-cuoc-2023
+    title: Luật Căn cước 2023
+    kind: Luật
+    field: Hành chính
+    domains: []
+    keywords: [CCCD, căn cước công dân, thẻ căn cước, chứng minh nhân dân]
+    source: wikisource
+    page: Luật Căn cước nước Cộng hòa xã hội chủ nghĩa Việt Nam 2023
+
+  - id: luat-cu-tru-2020
+    title: Luật Cư trú 2020
+    kind: Luật
+    field: Hành chính
+    domains: [thue-nha]
+    keywords: [tạm trú, thường trú, hộ khẩu, đăng ký tạm trú]
+    source: wikisource
+    page: Luật Cư trú nước Cộng hòa xã hội chủ nghĩa Việt Nam 2020
+
+  - id: luat-ho-tich-2014
+    title: Luật hộ tịch 2014
+    kind: Luật
+    field: Hành chính
+    domains: []
+    keywords: [khai sinh, khai tử, đăng ký kết hôn, giấy khai sinh]
+    source: wikisource
+    page: Luật hộ tịch nước Cộng hòa xã hội chủ nghĩa Việt Nam 2014
+
+  - id: luat-cong-chung-2024
+    title: Luật Công chứng 2024
+    kind: Luật
+    field: Dân sự
+    domains: [dan-su, bat-dong-san, mua-ban]
+    keywords: [công chứng hợp đồng, chứng thực]
+    source: wikisource
+    page: Luật Công chứng nước Cộng hòa xã hội chủ nghĩa Việt Nam 2024
+
+  - id: luat-dau-gia-tai-san-2016
+    title: Luật đấu giá tài sản 2016
+    kind: Luật
+    field: Dân sự
+    domains: [mua-ban]
+    source: wikisource
+    page: Luật đấu giá tài sản nước Cộng hòa xã hội chủ nghĩa Việt Nam 2016
+
+  - id: luat-nuoi-con-nuoi-2010
+    title: Luật Nuôi con nuôi 2010
+    kind: Luật
+    field: Hôn nhân và gia đình
+    domains: []
+    source: wikisource
+    page: Luật Nuôi con nuôi nước Cộng hòa xã hội chủ nghĩa Việt Nam 2010
+
+  - id: luat-thi-hanh-an-dan-su-2008
+    title: Luật Thi hành án dân sự 2008
+    kind: Luật
+    field: Tố tụng
+    domains: []
+    source: wikisource
+    page: Luật Thi hành án dân sự nước Cộng hòa xã hội chủ nghĩa Việt Nam 2008
+
+  - id: luat-luat-su-2006
+    title: Luật Luật sư 2006
+    kind: Luật
+    field: Tố tụng
+    domains: []
+    source: wikisource
+    page: Luật Luật sư nước Cộng hòa xã hội chủ nghĩa Việt Nam 2006
+
+  - id: luat-tro-giup-phap-ly-2017
+    title: Luật Trợ giúp pháp lý 2017
+    kind: Luật
+    field: Tố tụng
+    domains: []
+    source: wikisource
+    page: Luật Trợ giúp pháp lý nước Cộng hòa xã hội chủ nghĩa Việt Nam 2017
+
+  - id: luat-hoa-giai-o-co-so-2013
+    title: Luật Hòa giải ở cơ sở 2013
+    kind: Luật
+    field: Tố tụng
+    domains: []
+    source: wikisource
+    page: Luật Hòa giải ở cơ sở nước Cộng hòa xã hội chủ nghĩa Việt Nam 2013
+
+  - id: luat-hoa-giai-doi-thoai-tai-toa-an-2020
+    title: Luật Hòa giải, đối thoại tại Tòa án 2020
+    kind: Luật
+    field: Tố tụng
+    domains: []
+    source: wikisource
+    page: Luật Hòa giải, đối thoại tại Tòa án nước Cộng hòa xã hội chủ nghĩa Việt Nam 2020
+
+  - id: luat-to-tung-hanh-chinh-2015
+    title: Luật tố tụng hành chính 2015
+    kind: Luật
+    field: Tố tụng
+    domains: []
+    source: wikisource
+    page: Luật tố tụng hành chính nước Cộng hòa xã hội chủ nghĩa Việt Nam 2015
+
+  - id: luat-xu-ly-vi-pham-hanh-chinh-2012
+    title: Luật Xử lý vi phạm hành chính 2012
+    kind: Luật
+    field: Hành chính
+    domains: []
+    keywords: [xử phạt, phạt tiền, phạt hành chính, tạm giữ phương tiện]
+    source: wikisource
+    page: Luật Xử lý vi phạm hành chính nước Cộng hòa xã hội chủ nghĩa Việt Nam 2012
+
+  - id: luat-khieu-nai-2011
+    title: Luật Khiếu nại 2011
+    kind: Luật
+    field: Hành chính
+    domains: []
+    source: wikisource
+    page: Luật Khiếu nại nước Cộng hòa xã hội chủ nghĩa Việt Nam 2011
+
+  - id: luat-to-cao-2018
+    title: Luật Tố cáo 2018
+    kind: Luật
+    field: Hành chính
+    domains: []
+    source: wikisource
+    page: Luật Tố cáo nước Cộng hòa xã hội chủ nghĩa Việt Nam 2018
+
+  - id: luat-thanh-tra-2022
+    title: Luật Thanh tra 2022
+    kind: Luật
+    field: Hành chính
+    domains: []
+    source: wikisource
+    page: Luật Thanh tra nước Cộng hòa xã hội chủ nghĩa Việt Nam 2022
+
+  - id: luat-tiep-can-thong-tin-2016
+    title: Luật tiếp cận thông tin 2016
+    kind: Luật
+    field: Hành chính
+    domains: []
+    source: wikisource
+    page: Luật tiếp cận thông tin nước Cộng hòa xã hội chủ nghĩa Việt Nam 2016
+
+  - id: luat-phong-chong-tham-nhung-2018
+    title: Luật Phòng, chống tham nhũng 2018
+    kind: Luật
+    field: Hành chính
+    domains: []
+    source: wikisource
+    page: Luật Phòng, chống tham nhũng nước Cộng hòa xã hội chủ nghĩa Việt Nam 2018
+
+  - id: luat-phong-chong-rua-tien-2022
+    title: Luật Phòng, chống rửa tiền 2022
+    kind: Luật
+    field: Hành chính
+    domains: []
+    source: wikisource
+    page: Luật Phòng, chống rửa tiền nước Cộng hòa xã hội chủ nghĩa Việt Nam 2022
+
+  - id: luat-phong-chong-ma-tuy-2021
+    title: Luật Phòng, chống ma túy 2021
+    kind: Luật
+    field: Hình sự
+    domains: []
+    source: wikisource
+    page: Luật Phòng, chống ma túy nước Cộng hòa xã hội chủ nghĩa Việt Nam 2021
+
+  - id: luat-phong-chong-bao-luc-gia-dinh-2022
+    title: Luật Phòng, chống bạo lực gia đình 2022
+    kind: Luật
+    field: Hôn nhân và gia đình
+    domains: []
+    source: wikisource
+    page: Luật Phòng, chống bạo lực gia đình nước Cộng hòa xã hội chủ nghĩa Việt Nam 2022
+
+  - id: luat-binh-dang-gioi-2006
+    title: Luật Bình đẳng giới 2006
+    kind: Luật
+    field: Hôn nhân và gia đình
+    domains: []
+    source: wikisource
+    page: Luật Bình đẳng giới nước Cộng hòa xã hội chủ nghĩa Việt Nam 2006
+
+  - id: luat-tre-em-2016
+    title: Luật trẻ em 2016
+    kind: Luật
+    field: Hôn nhân và gia đình
+    domains: []
+    source: wikisource
+    page: Luật trẻ em nước Cộng hòa xã hội chủ nghĩa Việt Nam 2016
+
+  - id: luat-nguoi-cao-tuoi-2009
+    title: Luật Người cao tuổi 2009
+    kind: Luật
+    field: Hôn nhân và gia đình
+    domains: []
+    source: wikisource
+    page: Luật Người cao tuổi nước Cộng hòa xã hội chủ nghĩa Việt Nam 2009
+
+  - id: luat-nguoi-khuyet-tat-2010
+    title: Luật người khuyết tật 2010
+    kind: Luật
+    field: Hôn nhân và gia đình
+    domains: []
+    source: wikisource
+    page: Luật người khuyết tật nước Cộng hòa xã hội chủ nghĩa Việt Nam 2010
+
+  - id: luat-so-huu-tri-tue-2005
+    title: Luật Sở hữu trí tuệ 2005
+    kind: Luật
+    field: Sở hữu trí tuệ
+    domains: [dich-vu-truc-tuyen]
+    keywords: [bản quyền, nhãn hiệu, sáng chế, quyền tác giả]
+    source: wikisource
+    page: Luật Sở hữu trí tuệ nước Cộng hòa xã hội chủ nghĩa Việt Nam 2005
+
+  - id: luat-chuyen-giao-cong-nghe-2017
+    title: Luật Chuyển giao công nghệ 2017
+    kind: Luật
+    field: Sở hữu trí tuệ
+    domains: []
+    source: wikisource
+    page: Luật Chuyển giao công nghệ nước Cộng hòa xã hội chủ nghĩa Việt Nam 2017
+
+  - id: luat-an-ninh-mang-2018
+    title: Luật An ninh mạng 2018
+    kind: Luật
+    field: Công nghệ thông tin
+    domains: [dich-vu-truc-tuyen, du-lieu-ca-nhan]
+    keywords: [mạng xã hội, thông tin sai sự thật, an ninh mạng]
+    source: wikisource
+    page: Luật An ninh mạng nước Cộng hòa xã hội chủ nghĩa Việt Nam 2018
+
+  - id: luat-an-toan-thong-tin-mang-2015
+    title: Luật an toàn thông tin mạng 2015
+    kind: Luật
+    field: Công nghệ thông tin
+    domains: [dich-vu-truc-tuyen, du-lieu-ca-nhan]
+    source: wikisource
+    page: Luật an toàn thông tin mạng nước Cộng hòa xã hội chủ nghĩa Việt Nam 2015
+
+  - id: luat-cong-nghe-thong-tin-2006
+    title: Luật Công nghệ thông tin 2006
+    kind: Luật
+    field: Công nghệ thông tin
+    domains: [dich-vu-truc-tuyen]
+    source: wikisource
+    page: Luật Công nghệ thông tin nước Cộng hòa xã hội chủ nghĩa Việt Nam 2006
+
+  - id: luat-du-lieu-2024
+    title: Luật Dữ liệu 2024
+    kind: Luật
+    field: Công nghệ thông tin
+    domains: [du-lieu-ca-nhan]
+    source: wikisource
+    page: Luật Dữ liệu nước Cộng hòa xã hội chủ nghĩa Việt Nam 2024
+
+  - id: luat-vien-thong-2023
+    title: Luật Viễn thông 2023
+    kind: Luật
+    field: Công nghệ thông tin
+    domains: [dich-vu-truc-tuyen]
+    source: wikisource
+    page: Luật Viễn thông nước Cộng hòa xã hội chủ nghĩa Việt Nam 2023
+
+  - id: luat-cong-nghiep-cong-nghe-so-2025
+    title: Luật Công nghiệp công nghệ số 2025
+    kind: Luật
+    field: Công nghệ thông tin
+    domains: []
+    source: wikisource
+    page: Luật Công nghiệp công nghệ số nước Cộng hòa xã hội chủ nghĩa Việt Nam 2025
+
+
+  - id: luat-bao-ve-moi-truong-2020
+    title: Luật Bảo vệ môi trường 2020
+    kind: Luật
+    field: Môi trường
+    domains: []
+    source: wikisource
+    page: Luật Bảo vệ môi trường nước Cộng hòa xã hội chủ nghĩa Việt Nam 2020
+
+  - id: luat-tai-nguyen-nuoc-2023
+    title: Luật Tài nguyên nước 2023
+    kind: Luật
+    field: Môi trường
+    domains: []
+    source: wikisource
+    page: Luật Tài nguyên nước nước Cộng hòa xã hội chủ nghĩa Việt Nam 2023
+
+  - id: luat-xay-dung-2014
+    title: Luật xây dựng 2014
+    kind: Luật
+    field: Xây dựng
+    domains: [thue-nha, bat-dong-san]
+    source: wikisource
+    page: Luật xây dựng nước Cộng hòa xã hội chủ nghĩa Việt Nam 2014
+
+  - id: luat-quy-hoach-2017
+    title: Luật Quy hoạch 2017
+    kind: Luật
+    field: Xây dựng
+    domains: []
+    source: wikisource
+    page: Luật Quy hoạch nước Cộng hòa xã hội chủ nghĩa Việt Nam 2017
+
+  - id: luat-dien-luc-2024
+    title: Luật Điện lực 2024
+    kind: Luật
+    field: Xây dựng
+    domains: []
+    source: wikisource
+    page: Luật Điện lực nước Cộng hòa xã hội chủ nghĩa Việt Nam 2024
+
+  - id: luat-an-toan-thuc-pham-2010
+    title: Luật An toàn thực phẩm 2010
+    kind: Luật
+    field: Y tế
+    domains: [tieu-dung]
+    source: wikisource
+    page: Luật An toàn thực phẩm nước Cộng hòa xã hội chủ nghĩa Việt Nam 2010
+
+  - id: luat-kham-benh-chua-benh-2023
+    title: Luật Khám bệnh, chữa bệnh 2023
+    kind: Luật
+    field: Y tế
+    domains: []
+    source: wikisource
+    page: Luật Khám bệnh, chữa bệnh nước Cộng hòa xã hội chủ nghĩa Việt Nam 2023
+
+  - id: luat-duoc-2016
+    title: Luật dược 2016
+    kind: Luật
+    field: Y tế
+    domains: [tieu-dung]
+    source: wikisource
+    page: Luật dược nước Cộng hòa xã hội chủ nghĩa Việt Nam 2016
+
+  - id: luat-giao-duc-2019
+    title: Luật Giáo dục 2019
+    kind: Luật
+    field: Giáo dục
+    domains: []
+    source: wikisource
+    page: Luật Giáo dục nước Cộng hòa xã hội chủ nghĩa Việt Nam 2019
+
+  - id: luat-nha-giao-2025
+    title: Luật Nhà giáo 2025
+    kind: Luật
+    field: Giáo dục
+    domains: []
+    source: wikisource
+    page: Luật Nhà giáo nước Cộng hòa xã hội chủ nghĩa Việt Nam 2025
+
+  - id: luat-du-lich-2017
+    title: Luật Du lịch 2017
+    kind: Luật
+    field: Doanh nghiệp
+    domains: [dich-vu]
+    source: wikisource
+    page: Luật Du lịch nước Cộng hòa xã hội chủ nghĩa Việt Nam 2017
+
+  - id: luat-xuat-ban-2012
+    title: Luật Xuất bản 2012
+    kind: Luật
+    field: Hành chính
+    domains: []
+    source: wikisource
+    page: Luật Xuất bản nước Cộng hòa xã hội chủ nghĩa Việt Nam 2012
+
+  - id: luat-bao-chi-2016
+    title: Luật báo chí 2016
+    kind: Luật
+    field: Hành chính
+    domains: []
+    source: wikisource
+    page: Luật báo chí nước Cộng hòa xã hội chủ nghĩa Việt Nam 2016
+
+  - id: luat-tin-nguong-ton-giao-2016
+    title: Luật tín ngưỡng, tôn giáo 2016
+    kind: Luật
+    field: Hành chính
+    domains: []
+    source: wikisource
+    page: Luật tín ngưỡng, tôn giáo nước Cộng hòa xã hội chủ nghĩa Việt Nam 2016
+
+  - id: luat-thanh-nien-2020
+    title: Luật Thanh niên 2020
+    kind: Luật
+    field: Hành chính
+    domains: []
+    source: wikisource
+    page: Luật Thanh niên nước Cộng hòa xã hội chủ nghĩa Việt Nam 2020
+
+  - id: luat-to-chuc-chinh-quyen-dia-phuong-2015
+    title: Luật tổ chức chính quyền địa phương 2015
+    kind: Luật
+    field: Hành chính
+    domains: []
+    source: wikisource
+    page: Luật tổ chức chính quyền địa phương nước Cộng hòa xã hội chủ nghĩa Việt Nam 2015
+
+  - id: luat-to-chuc-chinh-phu-2015
+    title: Luật Tổ chức Chính phủ 2015
+    kind: Luật
+    field: Hành chính
+    domains: []
+    source: wikisource
+    page: Luật Tổ chức Chính phủ nước Cộng hòa xã hội chủ nghĩa Việt Nam 2015
+
+  - id: luat-quan-ly-su-dung-tai-san-cong-2017
+    title: Luật Quản lý, sử dụng tài sản công 2017
+    kind: Luật
+    field: Hành chính
+    domains: []
+    source: wikisource
+    page: Luật Quản lý, sử dụng tài sản công nước Cộng hòa xã hội chủ nghĩa Việt Nam 2017
+
+  - id: luat-thue-xuat-khau-thue-nhap-khau-2016
+    title: Luật thuế xuất khẩu, thuế nhập khẩu 2016
+    kind: Luật
+    field: Thuế
+    domains: []
+    source: wikisource
+    page: Luật thuế xuất khẩu, thuế nhập khẩu nước Cộng hòa xã hội chủ nghĩa Việt Nam 2016
+
+  - id: luat-hai-quan-2014
+    title: Luật hải quan 2014
+    kind: Luật
+    field: Thuế
+    domains: []
+    source: wikisource
+    page: Luật hải quan nước Cộng hòa xã hội chủ nghĩa Việt Nam 2014
+
+  - id: luat-quan-ly-ngoai-thuong-2017
+    title: Luật Quản lý ngoại thương 2017
+    kind: Luật
+    field: Doanh nghiệp
+    domains: []
+    source: wikisource
+    page: Luật Quản lý ngoại thương nước Cộng hòa xã hội chủ nghĩa Việt Nam 2017
+
+  - id: luat-thuy-san-2017
+    title: Luật Thủy sản 2017
+    kind: Luật
+    field: Môi trường
+    domains: []
+    source: wikisource
+    page: Luật Thủy sản nước Cộng hòa xã hội chủ nghĩa Việt Nam 2017
+
+  - id: luat-trong-trot-2018
+    title: Luật Trồng trọt 2018
+    kind: Luật
+    field: Môi trường
+    domains: []
+    source: wikisource
+    page: Luật Trồng trọt nước Cộng hòa xã hội chủ nghĩa Việt Nam 2018
+
+  - id: luat-lam-nghiep-2017
+    title: Luật Lâm nghiệp 2017
+    kind: Luật
+    field: Môi trường
+    domains: []
+    source: wikisource
+    page: Luật Lâm nghiệp nước Cộng hòa xã hội chủ nghĩa Việt Nam 2017
+
+  - id: luat-bao-ve-bi-mat-nha-nuoc-2018
+    title: Luật Bảo vệ bí mật nhà nước 2018
+    kind: Luật
+    field: Hành chính
+    domains: []
+    source: wikisource
+    page: Luật Bảo vệ bí mật nhà nước nước Cộng hòa xã hội chủ nghĩa Việt Nam 2018
+
+  - id: luat-ban-hanh-van-ban-quy-pham-phap-luat-2025
+    title: Luật Ban hành văn bản quy phạm pháp luật 2025
+    kind: Luật
+    field: Hành chính
+    domains: []
+    source: wikisource
+    page: Luật Ban hành văn bản quy phạm pháp luật nước Cộng hòa xã hội chủ nghĩa Việt Nam 2025
+
+  - id: hien-phap-2013
+    title: Hiến pháp 2013
+    kind: Hiến pháp
+    field: Hiến pháp
+    domains: []
+    source: wikisource
+    page: Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam 2013
+
+  - id: bo-luat-hinh-su-2015
+    title: Bộ luật Hình sự 2015
+    kind: Bộ luật
+    field: Hình sự
+    domains: []
+    keywords: [tội phạm, hình phạt, tù, trộm cắp, lừa đảo, ma túy]
+    source: wikisource
+    page: Bộ luật Hình sự nước Cộng hòa xã hội chủ nghĩa Việt Nam 2015
+
+  - id: bo-luat-to-tung-dan-su-2015
+    title: Bộ luật Tố tụng dân sự 2015
+    kind: Bộ luật
+    field: Tố tụng
+    domains: [dan-su]
+    keywords: [khởi kiện, tòa án, kiện đòi, án phí]
+    source: wikisource
+    page: Bộ luật Tố tụng dân sự nước Cộng hòa xã hội chủ nghĩa Việt Nam 2015
+
+  - id: bo-luat-to-tung-hinh-su-2015
+    title: Bộ luật Tố tụng hình sự 2015
+    kind: Bộ luật
+    field: Tố tụng
+    domains: []
+    source: wikisource
+    page: Bộ luật Tố tụng hình sự nước Cộng hòa xã hội chủ nghĩa Việt Nam 2015
+
+  - id: bo-luat-hang-hai-2015
+    title: Bộ luật Hàng hải 2015
+    kind: Bộ luật
+    field: Giao thông
+    domains: []
+    source: wikisource
+    page: Bộ luật Hàng hải Việt Nam 2015

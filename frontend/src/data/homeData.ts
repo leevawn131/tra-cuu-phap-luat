@@ -1,7 +1,27 @@
-export type Service = {
-  icon: string; title: string; desc: string;
-  metaLeft: string; metaRight: string; href: string; badge?: string;
+export type AccentTone = "emerald" | "blue" | "navy" | "amber";
+
+export type QuickTask = {
+  icon: string;
+  title: string;
+  desc: string;
+  href: string;
+  tag: string;
+  tone: AccentTone;
 };
+
+export type Service = {
+  icon: string;
+  title: string;
+  desc: string;
+  href: string;
+  note: string;
+  tone: AccentTone;
+  premium?: boolean;
+};
+
+export const popularSearches = ["Luật Đất đai", "Bộ luật Dân sự 2015", "Bộ luật Lao động 2019", "Luật Nhà ở 2023"];
+
+export const popularTemplateSearches = ["Hợp đồng thuê nhà", "Hợp đồng lao động", "Hợp đồng đặt cọc", "Hợp đồng dịch vụ"];
 
 export const aiQuestions = [
   "Rà soát hợp đồng thuê nhà",
@@ -9,32 +29,30 @@ export const aiQuestions = [
   "Quy định thử việc theo Bộ luật Lao động",
 ];
 
-export const services: Service[] = [
-  { icon: "description", title: "Hợp đồng mẫu", href: "/hop-dong", metaLeft: "Kho biểu mẫu", metaRight: "Word / PDF",
-    desc: "Biểu mẫu chuẩn hóa theo pháp luật thương mại, dân sự và lao động." },
-  { icon: "menu_book", title: "Văn bản pháp luật", href: "/van-ban", metaLeft: "Đồng bộ tự động", metaRight: "Cập nhật hằng ngày",
-    desc: "Hệ thống luật, nghị định, thông tư được cập nhật từ nguồn chính thống." },
-  { icon: "auto_fix_high", title: "AI pháp lý", href: "/ai", badge: "Mới", metaLeft: "Rà soát tức thì", metaRight: "Có dẫn điều luật",
-    desc: "Phân tích hợp đồng, cảnh báo điều khoản bất lợi và rủi ro pháp lý." },
-  { icon: "support_agent", title: "Hỗ trợ pháp lý", href: "/ho-tro", metaLeft: "Hỏi đáp trực tiếp", metaRight: "Trợ giúp pháp lý",
-    desc: "Kết nối với luật sư và kênh trợ giúp pháp lý cho người dân." },
-  { icon: "gavel", title: "Án lệ & Nghị quyết", href: "/an-le", metaLeft: "Toàn văn án lệ", metaRight: "Nghị quyết HĐTP",
-    desc: "Tra cứu án lệ của Tòa án nhân dân tối cao và các nghị quyết liên quan." },
-  { icon: "account_balance", title: "Thủ tục hành chính", href: "/thu-tuc", metaLeft: "Nộp hồ sơ trực tuyến", metaRight: "Liên thông",
-    desc: "Hướng dẫn thủ tục hành chính công, liên kết Cổng Dịch vụ công quốc gia." },
-  { icon: "calculate", title: "Tính thuế & lệ phí", href: "/tien-ich/thue", metaLeft: "Tính nhanh", metaRight: "Kết quả ngay",
-    desc: "Công cụ tính thuế thu nhập cá nhân, lệ phí trước bạ, phí công chứng." },
-  { icon: "play_lesson", title: "Hướng dẫn tra cứu", href: "/huong-dan", metaLeft: "Video & cẩm nang", metaRight: "Dễ sử dụng",
-    desc: "Cẩm nang số và video hướng dẫn sử dụng cổng tra cứu pháp luật." },
+export const trustPoints = [
+  { icon: "link", text: "Luôn có nguồn trích dẫn để tự kiểm chứng" },
+  { icon: "lock", text: "Bảo mật thông tin hợp đồng của bạn" },
+  { icon: "schedule", text: "Hỗ trợ mọi lúc, mọi nơi" },
 ];
 
-// Dữ liệu mẫu – thay bằng API sau này
-export type HomeDoc = { no: string; title: string; desc: string; issuer: string; effective: string };
-export const homeDocs: HomeDoc[] = [
-  { no: "Số: 00/0000/NĐ-CP", title: "[Mẫu] Nghị định quy định chi tiết thi hành luật", issuer: "Chính phủ", effective: "Hôm nay",
-    desc: "Nội dung mô tả ngắn của văn bản, thay bằng dữ liệu thật từ API." },
-  { no: "Số: 00/0000/TT-BTP", title: "[Mẫu] Thông tư hướng dẫn biểu mẫu hồ sơ", issuer: "Bộ Tư pháp", effective: "01/11/2026",
-    desc: "Nội dung mô tả ngắn của văn bản, thay bằng dữ liệu thật từ API." },
-  { no: "Số: 00/NQ-CP", title: "[Mẫu] Nghị quyết về nhiệm vụ, giải pháp trọng tâm", issuer: "Chính phủ", effective: "Toàn quốc",
-    desc: "Nội dung mô tả ngắn của văn bản, thay bằng dữ liệu thật từ API." },
+export const quickTasks: QuickTask[] = [
+  { icon: "smart_toy", title: "Hỏi AI pháp luật", href: "/ai", tag: "Phổ biến", tone: "emerald",
+    desc: "Đặt câu hỏi bằng lời thường, nhận giải đáp kèm căn cứ điều luật cụ thể." },
+  { icon: "summarize", title: "Tóm tắt & lọc rủi ro", href: "/ai?tab=summary", tag: "Nhanh", tone: "blue",
+    desc: "Dán nội dung hoặc tải PDF, Word, ảnh chụp hợp đồng để phát hiện điều khoản cần lưu ý." },
+  { icon: "menu_book", title: "Tra cứu văn bản", href: "/van-ban", tag: "Miễn phí", tone: "navy",
+    desc: "Tìm Luật, Nghị định, Thông tư theo tên, số hiệu, lĩnh vực và tình trạng hiệu lực." },
+  { icon: "edit_note", title: "Soạn hợp đồng mẫu", href: "/hop-dong-mau", tag: "Từng bước", tone: "amber",
+    desc: "Điền thông tin theo mẫu chuẩn, có giải thích ý nghĩa từng điều khoản trước khi lưu." },
+];
+
+export const services: Service[] = [
+  { icon: "folder_managed", title: "Hợp đồng của tôi", href: "/hop-dong-cua-toi", note: "Gói Premium", premium: true, tone: "emerald",
+    desc: "Lưu trữ tập trung, theo dõi dòng thời gian các mốc và nhận nhắc khi sắp đến hạn." },
+  { icon: "notifications_active", title: "Cảnh báo luật mới", href: "/thong-bao", note: "Gói Premium", premium: true, tone: "amber",
+    desc: "Tự động báo khi có văn bản pháp luật mới có thể ảnh hưởng đến hợp đồng đang lưu." },
+  { icon: "gavel", title: "Kết nối luật sư", href: "/ho-tro/luat-su", note: "Phí tư vấn riêng", tone: "navy",
+    desc: "Tìm luật sư theo lĩnh vực và khu vực, gửi câu hỏi kèm tóm tắt hoặc đặt lịch hẹn." },
+  { icon: "apps", title: "Tiện ích pháp lý", href: "/tien-ich", note: "Miễn phí", tone: "blue",
+    desc: "Tra cứu phạt nguội, mức phạt giao thông, tính thời hiệu và từ điển pháp lý dễ hiểu." },
 ];
