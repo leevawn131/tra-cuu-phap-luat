@@ -1,9 +1,27 @@
-export type Service = {
-  icon: string; title: string; desc: string; href: string;
-  note: string; premium?: boolean;
+export type AccentTone = "emerald" | "blue" | "navy" | "amber";
+
+export type QuickTask = {
+  icon: string;
+  title: string;
+  desc: string;
+  href: string;
+  tag: string;
+  tone: AccentTone;
 };
 
-export const popularSearches = ["Luật Đất đai", "Hợp đồng thuê nhà", "Mức phạt nồng độ cồn", "Bộ luật Lao động"];
+export type Service = {
+  icon: string;
+  title: string;
+  desc: string;
+  href: string;
+  note: string;
+  tone: AccentTone;
+  premium?: boolean;
+};
+
+export const popularSearches = ["Luật Đất đai", "Bộ luật Dân sự 2015", "Bộ luật Lao động 2019", "Luật Nhà ở 2023"];
+
+export const popularTemplateSearches = ["Hợp đồng thuê nhà", "Hợp đồng lao động", "Hợp đồng đặt cọc", "Hợp đồng dịch vụ"];
 
 export const aiQuestions = [
   "Rà soát hợp đồng thuê nhà",
@@ -17,33 +35,24 @@ export const trustPoints = [
   { icon: "schedule", text: "Hỗ trợ mọi lúc, mọi nơi" },
 ];
 
-// Các dịch vụ theo chức năng F1 đến F12 (CLAUDE.md mục 4 và 6).
-export const services: Service[] = [
-  { icon: "smart_toy", title: "AI pháp luật", href: "/ai", note: "Hỏi đáp có dẫn căn cứ",
-    desc: "Hỏi pháp luật bằng lời thường, tóm tắt hợp đồng và giải thích điều khoản." },
-  { icon: "search", title: "Tra cứu hợp đồng", href: "/hop-dong", note: "Miễn phí",
-    desc: "Tra cứu và rà soát hợp đồng, biết mình đang ký điều gì." },
-  { icon: "description", title: "Hợp đồng mẫu", href: "/hop-dong-mau", note: "Xem và điền thử miễn phí",
-    desc: "Soạn hợp đồng từ mẫu chuẩn, có giải thích từng điều khoản." },
-  { icon: "menu_book", title: "Văn bản pháp luật", href: "/van-ban", note: "Miễn phí",
-    desc: "Tra cứu luật, nghị định, thông tư và tình trạng hiệu lực." },
-  { icon: "folder_managed", title: "Hợp đồng của tôi", href: "/hop-dong-cua-toi", note: "Gói Premium", premium: true,
-    desc: "Lưu hợp đồng một nơi và nhận nhắc khi sắp đến hạn." },
-  { icon: "notifications_active", title: "Cảnh báo luật mới", href: "/thong-bao", note: "Gói Premium", premium: true,
-    desc: "Được báo khi văn bản mới ảnh hưởng đến hợp đồng bạn đang có." },
-  { icon: "gavel", title: "Hỗ trợ pháp lý", href: "/ho-tro", note: "Phí tư vấn tính riêng",
-    desc: "Kết nối luật sư theo lĩnh vực và khu vực, đặt lịch tư vấn." },
-  { icon: "apps", title: "Tiện ích", href: "/tien-ich", note: "Miễn phí",
-    desc: "Tra cứu phạt nguội và các công cụ nhỏ tiện dụng khác." },
+export const quickTasks: QuickTask[] = [
+  { icon: "smart_toy", title: "Hỏi AI pháp luật", href: "/ai", tag: "Phổ biến", tone: "emerald",
+    desc: "Đặt câu hỏi bằng lời thường, nhận giải đáp kèm căn cứ điều luật cụ thể." },
+  { icon: "summarize", title: "Tóm tắt & lọc rủi ro", href: "/ai?tab=summary", tag: "Nhanh", tone: "blue",
+    desc: "Dán nội dung hoặc tải PDF, Word, ảnh chụp hợp đồng để phát hiện điều khoản cần lưu ý." },
+  { icon: "menu_book", title: "Tra cứu văn bản", href: "/van-ban", tag: "Miễn phí", tone: "navy",
+    desc: "Tìm Luật, Nghị định, Thông tư theo tên, số hiệu, lĩnh vực và tình trạng hiệu lực." },
+  { icon: "edit_note", title: "Soạn hợp đồng mẫu", href: "/hop-dong-mau", tag: "Từng bước", tone: "amber",
+    desc: "Điền thông tin theo mẫu chuẩn, có giải thích ý nghĩa từng điều khoản trước khi lưu." },
 ];
 
-// Dữ liệu minh hoạ. Thay bằng API sau này.
-export type HomeDoc = { no: string; title: string; desc: string; issuer: string; effective: string };
-export const homeDocs: HomeDoc[] = [
-  { no: "Số: 00/0000/NĐ-CP", title: "Nghị định quy định chi tiết thi hành luật", issuer: "Chính phủ", effective: "Hôm nay",
-    desc: "Nội dung mô tả ngắn của văn bản, thay bằng dữ liệu thật từ API." },
-  { no: "Số: 00/0000/TT-BTP", title: "Thông tư hướng dẫn biểu mẫu hồ sơ", issuer: "Bộ Tư pháp", effective: "01/11/2026",
-    desc: "Nội dung mô tả ngắn của văn bản, thay bằng dữ liệu thật từ API." },
-  { no: "Số: 00/NQ-CP", title: "Nghị quyết về nhiệm vụ, giải pháp trọng tâm", issuer: "Chính phủ", effective: "Toàn quốc",
-    desc: "Nội dung mô tả ngắn của văn bản, thay bằng dữ liệu thật từ API." },
+export const services: Service[] = [
+  { icon: "folder_managed", title: "Hợp đồng của tôi", href: "/hop-dong-cua-toi", note: "Gói Premium", premium: true, tone: "emerald",
+    desc: "Lưu trữ tập trung, theo dõi dòng thời gian các mốc và nhận nhắc khi sắp đến hạn." },
+  { icon: "notifications_active", title: "Cảnh báo luật mới", href: "/thong-bao", note: "Gói Premium", premium: true, tone: "amber",
+    desc: "Tự động báo khi có văn bản pháp luật mới có thể ảnh hưởng đến hợp đồng đang lưu." },
+  { icon: "gavel", title: "Kết nối luật sư", href: "/ho-tro/luat-su", note: "Phí tư vấn riêng", tone: "navy",
+    desc: "Tìm luật sư theo lĩnh vực và khu vực, gửi câu hỏi kèm tóm tắt hoặc đặt lịch hẹn." },
+  { icon: "apps", title: "Tiện ích pháp lý", href: "/tien-ich", note: "Miễn phí", tone: "blue",
+    desc: "Tra cứu phạt nguội, mức phạt giao thông, tính thời hiệu và từ điển pháp lý dễ hiểu." },
 ];

@@ -1,8 +1,10 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import PageHead from "../components/common/PageHead";
 import AsyncView from "../components/common/AsyncView";
 import LawyerCard from "../components/common/LawyerCard";
 import SelectField from "../components/ui/SelectField";
+import Icon from "../components/ui/Icon";
 import { useAsync } from "../hooks/useAsync";
 import { api } from "../api";
 import { lawyerAreas, lawyerFields } from "../data/lawyers";
@@ -17,7 +19,18 @@ export default function LawyersPage() {
   const list = data ? withMine(data, app.lawyerProfile, { field, area }) : undefined;
   return (
     <main>
-      <PageHead title="Tìm luật sư" desc="Chọn luật sư theo lĩnh vực và khu vực. Phí tư vấn tính riêng theo từng vụ việc, không nằm trong các gói." crumbs={[{ label: "Hỗ trợ pháp lý", to: "/ho-tro/luat-su" }, { label: "Tìm luật sư" }]} />
+      <PageHead
+        icon="gavel"
+        title="Tìm luật sư"
+        desc="Chọn luật sư theo lĩnh vực và khu vực. Phí tư vấn tính riêng theo từng vụ việc, không nằm trong các gói."
+        crumbs={[{ label: "Hỗ trợ pháp lý", to: "/ho-tro/luat-su" }, { label: "Tìm luật sư" }]}
+        actions={
+          <div className="row">
+            <Link className="ui-btn ui-btn--primary" to="/ho-tro/hoi-luat-su"><Icon name="chat" size={20} /> Hỏi / đặt lịch luật sư</Link>
+            <Link className="ui-btn ui-btn--secondary" to="/ho-tro/lich-tu-van"><Icon name="event" size={20} /> Lịch tư vấn của tôi</Link>
+          </div>
+        }
+      />
       <div className="container page-body">
         <div className="toolbar">
           <SelectField label="Lĩnh vực" value={field} onChange={(e) => setField(e.target.value)} placeholder="Tất cả" options={lawyerFields.map((f) => ({ value: f, label: f }))} />

@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import SelectField from "../ui/SelectField";
 import Icon from "../ui/Icon";
+import Button from "../ui/Button";
 import UpgradePrompt from "../common/UpgradePrompt";
 import Disclaimer from "../common/Disclaimer";
 import CitationCard from "../common/CitationCard";
-import QuotaBar from "./QuotaBar";
 import { api } from "../../api";
 import { ApiError } from "../../api/client";
 import { canUse } from "../../config/plans";
@@ -59,16 +59,15 @@ export default function ReaderPanel({ initialContractId, focusClause }: { initia
     setSel({ text, clauseId: el.dataset.clause ?? "", x: r.left - w.left + r.width / 2, y: r.top - w.top });
   };
 
-  const ask = async (mode: Mode) => {
-    if (!sel) return;
-    const base: Answer = { mode, quote: sel.text, clauseId: sel.clauseId };
+  const askDirect = async (mode: Mode, quote: string, clauseId: string) => {
+    const base: Answer = { mode, quote, clauseId };
     setErr("");
     if (mode === "related") { setAnswer(base); setSel(null); return; }
     if (app.questionsLeft <= 0) { setErr("Bạn đã hết lượt hỏi hôm nay."); setSel(null); return; }
     setBusy(true); setAnswer(base); setSel(null);
-    const clauseText = contract.clauses.find((c) => c.id === base.clauseId)?.text ?? "";
+    const clauseText = contract.clauses.find((c) => c.id === clauseId)?.text ?? "";
     try {
-      const canned = await api.explain(base.quote, mode, clauseText);
+      const canned = await api.explain(quote, mode, clauseText);
       if (canned.quota) app.syncUsage(canned.quota.limit - canned.quota.left);
       else app.consumeQuestion();
       setAnswer({ ...base, canned });
@@ -79,33 +78,60 @@ export default function ReaderPanel({ initialContractId, focusClause }: { initia
     }
   };
 
+  const ask = (mode: Mode) => {
+    if (!sel) return;
+    void askDirect(mode, sel.text, sel.clauseId);
+  };
+
   const relatedClauses = contract.clauses.filter((c) => related.has(c.id));
 
   return (
     <div className="stack" role="tabpanel" id="panel-reader" aria-labelledby="tab-reader">
-      <div className="row"><QuotaBar /><span className="spacer" /></div>
-      <SelectField label="Chọn hợp đồng" value={contract.id} onChange={(e) => { setContractId(e.target.value); setAnswer(null); setSel(null); }} options={app.contracts.map((c) => ({ value: c.id, label: c.name }))} />
-      <p className="muted small" style={{ margin: 0 }}><Icon name="text_select_start" size={18} /> Bôi đen một thuật ngữ hoặc câu trong hợp đồng, thanh công cụ sẽ hiện ra.</p>
+      <div className="reader-guide">
+        <SelectField label="Hợp đồng đang mở" value={contract.id} onChange={(e) => { setContractId(e.target.value); setAnswer(null); setSel(null); }} options={app.contracts.map((c) => ({ value: c.id, label: c.name }))} />
+        <p className="reader-hint">
+          <Icon name="text_select_start" size={20} />
+          <span><strong>Cách dùng:</strong> Bôi đen bất kỳ cụm từ nào để hiện thanh công cụ, hoặc bấm nút thao tác nhanh ngay bên dưới mỗi điều khoản.</span>
+        </p>
+      </div>
+
       <div className="split split--wide-aside">
         <div ref={wrap} className="reader" style={{ position: "relative" }} onMouseUp={capture} onKeyUp={capture} onTouchEnd={() => setTimeout(capture, 50)}>
           {sel && (
-            <div className="sel-toolbar" style={{ left: Math.max(100, sel.x), top: sel.y }} role="toolbar" aria-label="Hỏi về đoạn đã chọn" onMouseDown={(e) => e.preventDefault()}>
-              {(Object.keys(modeLabel) as Mode[]).map((m) => <button key={m} type="button" onClick={() => void ask(m)}>{modeLabel[m]}</button>)}
+            <div className="sel-toolbar" style={{ left: Math.max(110, sel.x), top: sel.y }} role="toolbar" aria-label="Hỏi về đoạn đã chọn" onMouseDown={(e) => e.preventDefault()}>
+              {(Object.keys(modeLabel) as Mode[]).map((m) => <button key={m} type="button" onClick={() => ask(m)}>{modeLabel[m]}</button>)}
             </div>
           )}
           <h2 style={{ marginTop: 0 }}>{contract.name}</h2>
-          {contract.clauses.map((c) => (
-            <section key={c.id} data-clause={c.id} className={`clause ${related.has(c.id) ? "is-related" : ""} ${answer?.clauseId === c.id || (!answer && focusClause === c.id) ? "is-focus" : ""}`}>
-              {/* Hợp đồng lưu trước đây có thể dồn cả nội dung vào tiêu đề ("Điều 1. Thời hạn từ ngày..."): tách ra để vẫn bôi đen được */}
-              <h3>{c.text ? c.title : (c.title.match(/^Điều\s+\d+[a-z]?/i)?.[0] ?? c.title)}</h3>
-              <p>{c.text || c.title.replace(/^Điều\s+\d+[a-z]?\s*[.:]?\s*/i, "")}</p>
-            </section>
-          ))}
+          {contract.clauses.map((c) => {
+            const title = c.text ? c.title : (c.title.match(/^Điều\s+\d+[a-z]?/i)?.[0] ?? c.title);
+            const body = c.text || c.title.replace(/^Điều\s+\d+[a-z]?\s*[.:]?\s*/i, "");
+            return (
+              <section key={c.id} data-clause={c.id} className={`clause ${related.has(c.id) ? "is-related" : ""} ${answer?.clauseId === c.id || (!answer && focusClause === c.id) ? "is-focus" : ""}`}>
+                <h3>{title}</h3>
+                <p>{body}</p>
+                <div className="clause-actions">
+                  <Button variant="ghost" size="sm" icon="lightbulb" onClick={() => void askDirect("explain", body || title, c.id)}>Giải thích</Button>
+                  <Button variant="ghost" size="sm" icon="menu_book" onClick={() => void askDirect("basis", body || title, c.id)}>Căn cứ</Button>
+                  <Button variant="ghost" size="sm" icon="link" onClick={() => void askDirect("related", body || title, c.id)}>Liên quan</Button>
+                </div>
+              </section>
+            );
+          })}
         </div>
+
         <aside className={`aside ${answer ? "answer-sheet" : ""}`} aria-live="polite">
           {err && <p role="alert" className="notice" style={{ borderColor: "var(--c-danger)", color: "var(--c-danger)" }}><Icon name="error" /> {err}</p>}
           {!answer ? (
-            <div className="answer-panel"><h3 style={{ margin: 0 }}>Ngăn trả lời</h3><p className="muted">Chưa chọn đoạn nào. Hãy bôi đen một đoạn trong hợp đồng.</p></div>
+            <div className="answer-panel stack-sm">
+              <h3 style={{ margin: 0 }}>Trợ lý đọc điều khoản</h3>
+              <p className="muted small" style={{ margin: 0 }}>Chọn một đoạn văn bản hoặc chạm vào các nút dưới mỗi điều khoản để xem phân tích tại đây:</p>
+              <ul className="answer-guide">
+                <li><Icon name="lightbulb" size={18} /><div><strong>Giải thích</strong><small>Diễn giải nghĩa điều khoản bằng lời thường, nêu quyền và rủi ro.</small></div></li>
+                <li><Icon name="menu_book" size={18} /><div><strong>Căn cứ pháp lý</strong><small>Đối chiếu điều luật tương ứng để tự kiểm chứng nguồn.</small></div></li>
+                <li><Icon name="link" size={18} /><div><strong>Điều khoản liên quan</strong><small>Tô sáng các điều khác trong hợp đồng có liên hệ trực tiếp.</small></div></li>
+              </ul>
+            </div>
           ) : (
             <div className="answer-panel stack-sm">
               <div className="row"><h3 style={{ margin: 0 }}>{modeLabel[answer.mode]}</h3><span className="spacer" /><button type="button" className="ui-iconbtn" aria-label="Đóng ngăn trả lời" onClick={() => setAnswer(null)}><Icon name="close" /></button></div>
@@ -128,5 +154,4 @@ export default function ReaderPanel({ initialContractId, focusClause }: { initia
       </div>
     </div>
   );
-
 }

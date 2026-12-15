@@ -4,7 +4,21 @@ import Icon from "../ui/Icon";
 
 export type Crumb = { label: string; to?: string };
 
-export default function PageHead({ title, desc, crumbs = [], children }: { title: string; desc?: string; crumbs?: Crumb[]; children?: ReactNode }) {
+export default function PageHead({
+  title,
+  desc,
+  crumbs = [],
+  icon,
+  actions,
+  children,
+}: {
+  title: string;
+  desc?: string;
+  crumbs?: Crumb[];
+  icon?: string;
+  actions?: ReactNode;
+  children?: ReactNode;
+}) {
   return (
     <div className="page-head">
       <div className="container">
@@ -17,8 +31,20 @@ export default function PageHead({ title, desc, crumbs = [], children }: { title
             </span>
           ))}
         </nav>
-        <h1>{title}</h1>
-        {desc && <p className="page-desc">{desc}</p>}
+        <div className="page-head-row">
+          <div className="page-head-main">
+            {icon && (
+              <span className="page-head-icon" aria-hidden="true">
+                <Icon name={icon} size={28} />
+              </span>
+            )}
+            <div className="page-head-text">
+              <h1>{title}</h1>
+              {desc && <p className="page-desc">{desc}</p>}
+            </div>
+          </div>
+          {actions && <div className="page-head-actions">{actions}</div>}
+        </div>
         {children}
       </div>
     </div>

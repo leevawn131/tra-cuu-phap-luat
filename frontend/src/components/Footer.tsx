@@ -3,8 +3,8 @@ import { useDataSource } from "../api/status";
 import logoSlogan from "../assets/VNeLaw_logo_slogan.png";
 
 const cols = [
-  { title: "Tra cứu", links: [["Tra cứu hợp đồng", "/hop-dong"], ["Hợp đồng mẫu", "/hop-dong-mau"], ["Văn bản pháp luật", "/van-ban"], ["Tin tức", "/tin-tuc"]] },
-  { title: "Trợ lý và hỗ trợ", links: [["AI pháp luật", "/ai"], ["Tìm luật sư", "/ho-tro/luat-su"], ["Dành cho luật sư", "/ho-tro/danh-cho-luat-su"], ["Tiện ích", "/tien-ich"]] },
+  { title: "Tra cứu & hợp đồng", links: [["Văn bản pháp luật", "/van-ban"], ["Hợp đồng mẫu", "/hop-dong-mau"], ["Hợp đồng của tôi", "/hop-dong-cua-toi"], ["Tra cứu hợp đồng", "/hop-dong"], ["Tin tức pháp luật", "/tin-tuc"]] },
+  { title: "Trợ lý và hỗ trợ", links: [["AI pháp luật", "/ai"], ["Tìm luật sư", "/ho-tro/luat-su"], ["Dành cho luật sư", "/ho-tro/danh-cho-luat-su"], ["Thông báo & nhắc hạn", "/thong-bao"], ["Tiện ích", "/tien-ich"]] },
   { title: "Tài khoản", links: [["Đăng nhập", "/dang-nhap"], ["Đăng ký", "/dang-ky"], ["Bảng giá", "/bang-gia"], ["Giới thiệu", "/gioi-thieu"]] },
 ];
 
@@ -29,9 +29,16 @@ export default function Footer() {
       </div>
       <div className="footer-bottom">
         <div className="container">
-          <p>Thông tin chỉ mang tính tham khảo, không thay thế tư vấn của luật sư.</p>
-          {source !== "unknown" && <p>Nguồn dữ liệu: {source === "api" ? "máy chủ VNeLaw (backend đang bật)" : "dữ liệu mẫu có sẵn trong ứng dụng (backend chưa bật)"}.</p>}
-          <p>© 2026 VNeLaw. Đồ án nhóm 03, môn Sáng tạo và khởi nghiệp, Đại học Vinh.</p>
+          <div className="footer-bottom-row">
+            <p style={{ margin: 0 }}>Thông tin chỉ mang tính tham khảo, không thay thế tư vấn của luật sư.</p>
+            {source !== "unknown" && (
+              <span className="footer-status">
+                <span className={`footer-dot ${source === "api" ? "is-api" : "is-mock"}`} aria-hidden="true" />
+                {source === "api" ? "Kết nối máy chủ VNeLaw" : "Đang dùng dữ liệu mẫu có sẵn"}
+              </span>
+            )}
+          </div>
+          <p style={{ margin: 0 }}>© 2026 VNeLaw. Đồ án nhóm 03, môn Sáng tạo và khởi nghiệp, Đại học Vinh.</p>
         </div>
       </div>
     </footer>

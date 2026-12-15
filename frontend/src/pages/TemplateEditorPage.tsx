@@ -63,8 +63,10 @@ export default function TemplateEditorPage() {
       <div className="container page-body">
         <ol className="stepper" aria-label="Các bước">
           {steps.map((s, i) => (
-            <li key={s} className={i === step ? "is-active" : i < step ? "is-done" : ""} aria-current={i === step ? "step" : undefined}>
-              <Icon name={i < step ? "check_circle" : "radio_button_unchecked"} size={20} /> {s}
+            <li key={s} className={i === step ? "is-active" : i < step ? "is-done" : ""}>
+              <button type="button" className="stepper-btn" aria-current={i === step ? "step" : undefined} onClick={() => setStep(i)}>
+                <Icon name={i < step ? "check_circle" : "radio_button_unchecked"} size={20} /> {s}
+              </button>
             </li>
           ))}
         </ol>

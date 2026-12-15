@@ -3,7 +3,7 @@ import Icon from "./Icon";
 
 type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: "primary" | "secondary" | "ghost" | "danger";
-  size?: "md" | "lg";
+  size?: "sm" | "md" | "lg";
   icon?: string;
   loading?: boolean;
   children?: ReactNode;

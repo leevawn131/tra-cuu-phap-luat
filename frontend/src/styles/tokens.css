@@ -10,19 +10,27 @@
   --c-emerald-50: #eef9f4;
 
   /* Nền và chữ */
-  --c-bg: #f6f8fb;
+  --c-bg: #f4f6fa;
   --c-surface: #ffffff;
   --c-surface-2: #eef2f7;
   --c-ink: #0e1b2e;
   --c-muted: #55637a;
-  --c-line: #d9e0ea;
+  --c-line: #e2e8f0;
 
   --c-white: #ffffff;
   --c-navy-600: #07407a;
+  --c-navy-50: #eef3fb;
+  --c-navy-100: #dce7f7;
+  --c-blue-50: #eff6ff;
+  --c-blue-700: #1d4ed8;
+  --c-amber-50: #fffbeb;
+  --c-amber-700: #b45309;
+  --c-purple-50: #f5f3ff;
+  --c-purple-700: #6d28d9;
   --c-mint: #a8e8cf;
   --c-on-dark: #dbe6f5;
   --c-on-dark-2: #c8d6ea;
-  --c-line-2: #e3e9f1;
+  --c-line-2: #edf2f7;
   --c-warn-border: #f2d08a;
   --c-info-bg: #e4eefb;
   --c-mark: #fff6dc;
@@ -61,9 +69,10 @@
   --r-md: 12px;
   --r-lg: 16px;
   --r-pill: 999px;
-  --shadow-1: 0 1px 2px rgba(4, 38, 86, 0.06), 0 1px 3px rgba(4, 38, 86, 0.08);
-  --shadow-2: 0 4px 12px rgba(4, 38, 86, 0.1);
-  --shadow-3: 0 12px 32px rgba(4, 38, 86, 0.16);
+  --shadow-1: 0 1px 2px rgba(4, 38, 86, 0.04), 0 1px 3px rgba(4, 38, 86, 0.06);
+  --shadow-2: 0 6px 16px rgba(4, 38, 86, 0.08), 0 2px 6px rgba(4, 38, 86, 0.05);
+  --shadow-3: 0 16px 36px rgba(4, 38, 86, 0.14), 0 4px 12px rgba(4, 38, 86, 0.06);
+  --shadow-glow: 0 8px 24px rgba(2, 139, 95, 0.16);
 
   /* Chữ */
   --font: "Google Sans Flex Variable", Inter, Roboto, system-ui, sans-serif;
@@ -78,8 +87,9 @@
   --t-base: 220ms;
   --ease: cubic-bezier(0.2, 0, 0, 1);
 
-  /* Vùng bấm tối thiểu */
+  /* Vùng bấm tối thiểu và chiều cao thanh đầu */
   --tap: 44px;
+  --header-h: 68px;
 }
 
 @media (prefers-reduced-motion: reduce) {
